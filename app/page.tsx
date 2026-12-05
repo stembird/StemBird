@@ -7,6 +7,7 @@ import { getActiveJobsByCounty } from "@/lib/jobsByCounty";
 import { getActiveJobsByFunction } from "@/lib/jobsByFunction";
 import { getActiveJobsByIndustry } from "@/lib/jobsByIndustry";
 import { getLatestJobCards, getRecentBlogPosts } from "@/lib/latestJobs";
+import { getCareerPathCounts } from "@/lib/careerPathCounts";
 
 export const revalidate = 300;
 
@@ -17,6 +18,7 @@ export default async function Page() {
     jobsByCounty,
     jobsByFunction,
     jobsByIndustry,
+    careerPathCounts,
     latestJobs,
     recentPosts,
   ] = await Promise.all([
@@ -25,6 +27,7 @@ export default async function Page() {
     getActiveJobsByCounty(),
     getActiveJobsByFunction(),
     getActiveJobsByIndustry(),
+    getCareerPathCounts(),
     getLatestJobCards(6),
     getRecentBlogPosts(3),
   ]);
@@ -41,6 +44,7 @@ export default async function Page() {
       jobsByCounty={jobsByCounty}
       jobsByFunction={jobsByFunction}
       jobsByIndustry={jobsByIndustry}
+      careerPathCounts={careerPathCounts}
       latestJobs={latestJobs}
       recentPosts={recentPosts}
     />

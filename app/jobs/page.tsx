@@ -22,6 +22,11 @@ import {
   ACTIVE_INDUSTRY_NAMES,
   ACTIVE_JOB_FUNCTION_NAMES,
 } from "@/lib/stemBird.taxonomy";
+import {
+  buildCareerPathFilter,
+  getCareerPathCategory,
+} from "@/lib/careerPathCategories";
+import { applyLiveJobFilters } from "@/lib/liveJobFilters";
 
 interface SearchFilters {
   searchTerm: string;
@@ -34,6 +39,7 @@ interface SearchFilters {
   remoteOnly: boolean;
   educationLevel: string;
   industry: string;
+  careerCategory: string;
   sortBy: string;
 }
 
@@ -48,8 +54,10 @@ const JOBS_PER_PAGE = 12;
 const SEARCH_DEBOUNCE_MS = 300;
 
 function applyJobListingFilters(query: any, filters: SearchFilters, withKind = true) {
-  query = query.eq("status", "active");
-  if (withKind) query = query.eq("listing_kind", "job");
+  const categoryFilter = filters.careerCategory
+    ? buildCareerPathFilter(filters.careerCategory)
+    : undefined;
+  query = applyLiveJobFilters(query, withKind, new Date(), categoryFilter || undefined);
 
   if (filters.searchTerm) {
     query = query.ilike("title", `%${filters.searchTerm}%`);
@@ -132,6 +140,7 @@ const Jobs = () => {
     remoteOnly: false,
     educationLevel: "",
     industry: "",
+    careerCategory: "",
     sortBy: "newest"
   });
   const [debouncedFilters, setDebouncedFilters] = useState(filters);
@@ -155,20 +164,27 @@ const Jobs = () => {
   
   const [currentPage, setCurrentPage] = useState(1);
   const [totalJobs, setTotalJobs] = useState(0);
+  const [urlParamsReady, setUrlParamsReady] = useState(false);
   const { data: jobsContent } = usePageContent("jobs");
-  const heroTitle = getContentValue(
-    jobsContent,
-    "hero_title",
-    "Find STEM Jobs in Kenya"
-  );
-  const heroSubtitle = getContentValue(
-    jobsContent,
-    "hero_subtitle",
-    "Explore opportunities across science, healthcare, technology, engineering, mathematics, and technical education."
-  );
+  const careerCategory = getCareerPathCategory(debouncedFilters.careerCategory);
+  const heroTitle = careerCategory
+    ? `${careerCategory.label} jobs in Kenya`
+    : getContentValue(
+        jobsContent,
+        "hero_title",
+        "Find STEM Jobs in Kenya"
+      );
+  const heroSubtitle = careerCategory
+    ? `Browse live, unexpired opportunities in ${careerCategory.label.toLowerCase()}.`
+    : getContentValue(
+        jobsContent,
+        "hero_subtitle",
+        "Explore opportunities across science, healthcare, technology, engineering, mathematics, and technical education."
+      );
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["jobs", debouncedFilters, currentPage],
+    enabled: urlParamsReady,
     queryFn: async () => {
       try {
         const countQuery = applyJobListingFilters(
@@ -264,6 +280,8 @@ const Jobs = () => {
     if (params.get("industry") && INDUSTRIES.some((i) => i.name === params.get("industry"))) {
       next.industry = params.get("industry") || "";
     }
+    const careerCategory = params.get("careerCategory") || "";
+    next.careerCategory = getCareerPathCategory(careerCategory)?.slug || "";
     const employmentType = params.get("employmentType") || "";
     if (
       employmentType &&
@@ -283,6 +301,7 @@ const Jobs = () => {
       next.sortBy = sortBy;
     }
     setFilters(next);
+    setUrlParamsReady(true);
   }, [filters]);
 
   const urlParamsInitializedRef = useRef(false);
@@ -332,6 +351,7 @@ const Jobs = () => {
       remoteOnly: false,
       educationLevel: "",
       industry: "",
+      careerCategory: "",
       sortBy: "newest"
     });
   };
@@ -642,7 +662,7 @@ const Jobs = () => {
           <div className="flex-grow">
             {/* Job Listings */}
             <div id="job-listings">
-              {isLoading ? (
+              {isLoading || !urlParamsReady ? (
                 <div className="flex flex-col items-center justify-center py-32">
                   <Loader2 className="h-16 w-16 animate-spin text-primary mb-4" />
                   <p className="text-muted-foreground">Loading opportunities...</p>

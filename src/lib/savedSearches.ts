@@ -1,4 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
+import { buildCareerPathFilter } from "@/lib/careerPathCategories";
+import { applyLiveJobFilters } from "@/lib/liveJobFilters";
 
 export interface SavedSearch {
   id: string;
@@ -113,19 +115,25 @@ export const deleteSavedSearch = async (searchId: string) => {
 };
 
 export const getJobsForSavedSearch = async (searchParams: Record<string, any>) => {
-  let query = supabase
-    .from("jobs")
-    .select(`
-      *,
-      companies (
-        id,
-        name,
-        logo,
-        website
-      )
-    `)
-    .eq("status", "active")
-    .eq("listing_kind", "job");
+  const categoryFilter = searchParams.careerCategory
+    ? buildCareerPathFilter(searchParams.careerCategory)
+    : undefined;
+  let query = applyLiveJobFilters(
+    supabase
+      .from("jobs")
+      .select(`
+        *,
+        companies (
+          id,
+          name,
+          logo,
+          website
+        )
+      `),
+    true,
+    new Date(),
+    categoryFilter || undefined
+  );
 
   // Apply search filters
   if (searchParams.searchTerm) {

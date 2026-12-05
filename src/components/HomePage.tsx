@@ -20,6 +20,7 @@ import type { FunctionJobCount } from "@/lib/jobsByFunction";
 import type { IndustryJobCount } from "@/lib/jobsByIndustry";
 import type { JobCardRow } from "@/lib/jobCardSelect";
 import type { HomeBlogPost } from "@/lib/latestJobs";
+import type { CareerPathCount } from "@/lib/careerPathCounts";
 import { ExploreJobsByFunction } from "@/components/ExploreJobsByFunction";
 import { ExploreJobsByIndustry } from "@/components/ExploreJobsByIndustry";
 import { ExploreJobsByCountyTeaser } from "@/components/ExploreJobsByCounty";
@@ -57,6 +58,7 @@ type HomePageProps = {
   jobsByCounty: CountyJobCount[];
   jobsByFunction: FunctionJobCount[];
   jobsByIndustry: IndustryJobCount[];
+  careerPathCounts: CareerPathCount[];
   latestJobs: JobCardRow[];
   recentPosts: HomeBlogPost[];
 };
@@ -68,6 +70,7 @@ export default function HomePage({
   jobsByCounty,
   jobsByFunction,
   jobsByIndustry,
+  careerPathCounts,
   latestJobs = [],
   recentPosts = [],
 }: HomePageProps) {
@@ -385,55 +388,80 @@ export default function HomePage({
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {[
               {
+                slug: "science",
                 title: "Science & research",
                 description: "Laboratory analysis, field research, agriculture, and life sciences.",
                 image: "/assets/job-thumbnails/science-professional.jpg",
                 alt: "African laboratory scientist in a lab coat",
               },
               {
+                slug: "healthcare",
                 title: "Healthcare & medical sciences",
                 description: "Clinical practice, diagnostics, nursing, and public health.",
                 image: "/assets/job-thumbnails/healthcare-professional.jpg",
                 alt: "African healthcare professional wearing medical scrubs",
               },
               {
+                slug: "technology",
                 title: "Technology & data",
                 description: "Software, IT, cybersecurity, telecommunications, and analytics.",
                 image: "/assets/job-thumbnails/technology-professional.jpg",
                 alt: "African technology professional working at a computer",
               },
               {
+                slug: "engineering",
                 title: "Engineering & architecture",
                 description: "Civil, mechanical, electrical, process, and built-environment roles.",
                 image: "/assets/job-thumbnails/engineering-professional.jpg",
                 alt: "African engineer wearing a hard hat at a construction site",
               },
               {
+                slug: "mathematics",
                 title: "Mathematics & analytics",
                 description: "Statistics, actuarial work, quantitative research, and operations.",
                 image: "/assets/job-thumbnails/finance-professional.jpg",
                 alt: "African analytics professional reviewing work at a computer",
               },
               {
+                slug: "education",
                 title: "STEM education & training",
                 description: "Teaching, technical training, research, and workforce development.",
                 image: "/assets/job-thumbnails/education-professional.jpg",
                 alt: "African educator supporting learners in a classroom",
               },
-            ].map((pathway) => (
-              <Card key={pathway.title} className="overflow-hidden">
-                <img
-                  src={pathway.image}
-                  alt={pathway.alt}
-                  className="h-48 w-full object-cover"
-                  loading="lazy"
-                />
-                <CardContent className="p-5">
-                  <h3 className="font-semibold text-lg mb-2">{pathway.title}</h3>
-                  <p className="text-sm text-muted-foreground">{pathway.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+            ].map((pathway) => {
+              const count = careerPathCounts.find(
+                (item) => item.slug === pathway.slug
+              )?.count;
+              return (
+                <Link
+                  key={pathway.slug}
+                  href={`/jobs?careerCategory=${pathway.slug}`}
+                  className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  <Card className="h-full overflow-hidden transition-all group-hover:-translate-y-1 group-hover:shadow-lg">
+                    <img
+                      src={pathway.image}
+                      alt={pathway.alt}
+                      className="h-48 w-full object-cover"
+                      loading="lazy"
+                    />
+                    <CardContent className="p-5">
+                      <h3 className="mb-2 text-lg font-semibold group-hover:text-primary">
+                        {pathway.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">{pathway.description}</p>
+                      <p className="mt-4 flex items-center justify-between border-t pt-3 text-sm font-medium text-primary">
+                        {count === null || count === undefined
+                          ? "Live openings unavailable"
+                          : `${count} live ${count === 1 ? "position" : "positions"}`}
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

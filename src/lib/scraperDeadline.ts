@@ -194,11 +194,11 @@ export function resolveScrapedDeadline(
  * Freshness cap. StemBird lists RECENTLY advertised roles only: a job the
  * employer posted more than this many days ago is never published, even when
  * it states no (or a future) deadline. Override without a code change via
- * STEMBIRD_MAX_POSTING_AGE_DAYS (e.g. "3" to tighten, "14" to loosen).
- * 
- * DEFAULT: 3 days (to focus on the freshest STEM opportunities)
+ * STEMBIRD_MAX_POSTING_AGE_DAYS (e.g. "3" to loosen, "14" for a wider window).
+ *
+ * DEFAULT: 1 day (to focus on the freshest STEM opportunities)
  */
-export const MAX_POSTING_AGE_DAYS = 3
+export const MAX_POSTING_AGE_DAYS = 1
 
 /** Effective posting-age cap (env override wins when a sane number). */
 export function maxPostingAgeDays(): number {
@@ -218,6 +218,17 @@ export function isStalePosting(
   maxAgeDays = maxPostingAgeDays(),
   now = new Date()
 ): boolean {
+  const trimmed = datePosted?.trim()
+  if (!trimmed) return false
+
+  // Use the source timestamp when available; date-only values can only be
+  // compared by calendar day because the source did not provide a time.
+  if (/^\d{4}-\d{2}-\d{2}T/i.test(trimmed)) {
+    const postedAt = new Date(trimmed)
+    if (Number.isNaN(postedAt.getTime())) return false
+    return postedAt.getTime() < now.getTime() - maxAgeDays * 86_400_000
+  }
+
   const day = parseDeadlineDate(datePosted)
   if (!day) return false
   const cutoff = new Date(now.getTime() - maxAgeDays * 86_400_000)

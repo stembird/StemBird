@@ -516,6 +516,7 @@ export function normalizeTaleoBeJob(
     apply_link: job.detailUrl,
     application_url: job.detailUrl,
     valid_through: null,
+    date_posted: job.datePosted || null,
     salary_min: null,
     salary_max: null,
     salary_currency: 'KES',

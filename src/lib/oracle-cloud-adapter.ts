@@ -217,7 +217,10 @@ async function fetchJson<T>(url: string): Promise<T> {
 export async function discoverOracleCloudJobs(
   config: OracleCloudSourceConfig,
   baseUrl?: string
-): Promise<Array<{ job_url: string; partial_data: { title: string; location: string } }>> {
+): Promise<Array<{
+  job_url: string
+  partial_data: { title: string; location: string; date_posted?: string }
+}>> {
   const { host, siteNumber } = resolveBoard(config, baseUrl)
   const all: OracleCloudJobListing[] = []
   const seen = new Set<string>()
@@ -262,6 +265,7 @@ export async function discoverOracleCloudJobs(
     partial_data: {
       title: job.title,
       location: job.location,
+      ...(job.postedDate ? { date_posted: job.postedDate } : {}),
     },
   }))
 }
@@ -355,6 +359,7 @@ export function normalizeOracleCloudJob(
     apply_link: job.detailUrl,
     application_url: job.detailUrl,
     valid_through: job.validThrough || null,
+    date_posted: job.postedDate || null,
     salary_min: null,
     salary_max: null,
     salary_currency: 'KES',

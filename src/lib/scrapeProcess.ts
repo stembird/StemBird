@@ -608,7 +608,7 @@ export async function runScrapeProcessOne(
     }
 
     // Freshness cap: never publish a role posted more than maxPostingAgeDays()
-    // ago (default 7 days), regardless of any stated deadline. Runs before the
+    // ago (default 1 day), regardless of any stated deadline. Runs before the
     // AI parse so stale roles cost nothing. Missing/unparseable posting dates
     // are kept (isStalePosting returns false).
     const postingAgeCap = maxPostingAgeDays()

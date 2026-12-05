@@ -222,7 +222,7 @@ export async function publishScrapedJob(
     }
 
     // Freshness cap: never publish a role posted more than maxPostingAgeDays()
-    // ago (default 7 days), regardless of any stated deadline.
+    // ago (default 1 day), regardless of any stated deadline.
     // Missing/unparseable posting dates are kept (isStalePosting false).
     const postingAgeCap = maxPostingAgeDays()
     if (isStalePosting(normalized.date_posted, postingAgeCap)) {

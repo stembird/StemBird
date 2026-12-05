@@ -133,6 +133,7 @@ export async function discoverWorkableJobs(
       partial_data: {
         title: job.title,
         location: locationStr,
+        date_posted: job.published,
       },
     }
   })
@@ -194,6 +195,7 @@ export function normalizeWorkableJob(
     // Workable exposes `published` (posting date), NOT a closing deadline.
     // Leave null so resolveScrapedDeadline defaults to publication + 30 days.
     valid_through: null,
+    date_posted: detail.published || null,
     salary_min: null,
     salary_max: null,
     salary_currency: 'KES',

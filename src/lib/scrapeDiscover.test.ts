@@ -3,6 +3,7 @@ import {
   summarizeDiscoverResults,
   shouldAbortAfterConsecutiveFailures,
   scrapeQueueRowIsKnownToDiscover,
+  filterDiscoveredByPostingAge,
   DiscoverSourceResult,
 } from './scrapeDiscover'
 import { filterDiscoveredByTitle, matchesSubjectFocus } from './scrapeSubjectFilter'
@@ -100,6 +101,22 @@ assert.equal(
 assert.equal(scrapeQueueRowIsKnownToDiscover('pending'), true)
 assert.equal(scrapeQueueRowIsKnownToDiscover('processing'), true)
 assert.equal(scrapeQueueRowIsKnownToDiscover('done'), true)
+
+// Discovery can reject stale jobs only when a source listing supplies its
+// original posting date; undated listings stay eligible for detail-page checks.
+{
+  const now = new Date('2026-09-01T12:00:00Z')
+  const discovered = [
+    { job_url: 'https://a/stale', partial_data: { date_posted: '2026-08-30T12:00:00Z' } },
+    { job_url: 'https://a/fresh', partial_data: { date_posted: '2026-08-31T12:00:01Z' } },
+    { job_url: 'https://a/undated', partial_data: {} },
+    { job_url: 'https://a/unknown-date', partial_data: { date_posted: 'unknown' } },
+  ]
+  assert.deepEqual(
+    filterDiscoveredByPostingAge(discovered, 1, now).map(job => job.job_url),
+    ['https://a/fresh', 'https://a/undated', 'https://a/unknown-date']
+  )
+}
 
 // ── STEM subject filter (deep publish gate + optional discover cost gate) ──
 

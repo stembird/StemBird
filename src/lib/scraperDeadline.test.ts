@@ -67,8 +67,20 @@ assert.equal(expiresAtFromValidThrough('2026-08-17'), '2026-08-17T23:59:59.999Z'
 
 // --- Posting-age cap (only publish roles posted within MAX_POSTING_AGE_DAYS) ---
 const auditNow = new Date('2026-09-01T12:00:00Z')
-// Freshness default is 7 days: cutoff = 2026-09-01 minus 7d = 2026-08-25
-assert.equal(MAX_POSTING_AGE_DAYS, 7)
+// Freshness default is 1 day.
+assert.equal(MAX_POSTING_AGE_DAYS, 1)
+assert.equal(isStalePosting('2026-08-30', 1, auditNow), true, '2 calendar days old is stale')
+assert.equal(isStalePosting('2026-08-31', 1, auditNow), false, 'yesterday is kept')
+assert.equal(
+  isStalePosting('2026-08-31T12:00:00.000Z', 1, auditNow),
+  false,
+  'exactly 24 hours old is kept'
+)
+assert.equal(
+  isStalePosting('2026-08-31T11:59:59.000Z', 1, auditNow),
+  true,
+  'more than 24 hours old is stale'
+)
 assert.equal(isStalePosting('2026-08-24', 7, auditNow), true, '8 days old is stale')
 assert.equal(isStalePosting('2026-08-25', 7, auditNow), false, 'exactly 7 days is kept')
 assert.equal(isStalePosting('2026-08-31', 7, auditNow), false, 'recent is kept')
@@ -78,7 +90,7 @@ assert.equal(isStalePosting('not-a-date', 7, auditNow), false, 'unparseable is k
 // ISO datetime from a board JSON-LD still counts
 assert.equal(isStalePosting('2026-08-20T09:00:00Z', 7, auditNow), true, 'old ISO datetime is stale')
 // default maxAgeDays resolves to the constant when no env override is set
-assert.equal(maxPostingAgeDays(), 7, 'default cap is 7 days')
+assert.equal(maxPostingAgeDays(), 1, 'default cap is 1 day')
 assert.equal(isStalePosting('2026-08-10', undefined, new Date(auditNow)), true)
 // STEMBIRD_MAX_POSTING_AGE_DAYS overrides the cap without a code change
 process.env.STEMBIRD_MAX_POSTING_AGE_DAYS = '14'

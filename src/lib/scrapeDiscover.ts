@@ -17,7 +17,11 @@ import {
 } from './brightermonday-adapter'
 import { discoverFuzuJobs, FuzuSourceConfig } from './fuzu-adapter'
 import { discoverMyJobMagJobs, MyJobMagSourceConfig } from './myjobmag-adapter'
-import { normalizeJobUrl } from './scraperDeadline'
+import {
+  isStalePosting,
+  maxPostingAgeDays,
+  normalizeJobUrl,
+} from './scraperDeadline'
 import { filterDiscoveredByTitle } from './scrapeSubjectFilter'
 import { reclaimStuckScrapeQueueItems, STALE_PROCESSING_MS } from './scrapeQueueStats'
 
@@ -147,6 +151,23 @@ export function scrapeQueueRowIsKnownToDiscover(
   _status?: string | null
 ): boolean {
   return true
+}
+
+export function filterDiscoveredByPostingAge<T extends {
+  job_url: string
+  partial_data: Record<string, unknown>
+}>(
+  discovered: T[],
+  maxAgeDays = maxPostingAgeDays(),
+  now = new Date()
+): T[] {
+  return discovered.filter(job => {
+    const datePosted = job.partial_data.date_posted
+    return (
+      typeof datePosted !== 'string' ||
+      !isStalePosting(datePosted, maxAgeDays, now)
+    )
+  })
 }
 
 async function lookupKnownJobUrls(
@@ -317,6 +338,11 @@ export async function runScrapeDiscover(
         const html = await fetchHtml(source.base_url)
         discovered = extractJobLinks(html, source.base_url, source.selectors as ScraperSelectors)
       }
+
+      // Some listing APIs expose the employer's original posting timestamp.
+      // Drop stale jobs here when available; sources without a reliable date
+      // remain eligible and are checked again after their detail page is read.
+      discovered = filterDiscoveredByPostingAge(discovered)
 
       // STEM title pre-filter: off-topic listing titles never enter
       // scrape_queue, so process spends zero fetches / zero AI tokens on

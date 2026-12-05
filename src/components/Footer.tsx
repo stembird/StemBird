@@ -49,10 +49,10 @@ export function Footer() {
   return (
     <footer className="w-full bg-background border-t border-border/40 mt-auto">
       {/* Section 1: Subscribe */}
-      <div className="w-full bg-gradient-to-br from-[#0A66C2]/10 via-background to-[#E8712B]/10 py-12">
+      <div className="w-full bg-gradient-to-br from-brand-teal/10 via-background to-brand-amber/10 py-12">
         <div className="container mx-auto px-4 max-w-xl text-center space-y-4">
           <h2 className="text-2xl md:text-3xl font-bold">
-            Subscribe & <span className="text-[#0A66C2]">Get Hired Faster</span>
+            Subscribe & <span className="text-primary">Get Hired Faster</span>
           </h2>
           <p className="text-sm text-muted-foreground">
             Grab Free Career Toolkit:
@@ -72,7 +72,7 @@ export function Footer() {
             <Button
               type="submit"
               size="lg"
-              className="h-11 px-7 bg-orange-500 hover:bg-orange-600 text-white font-semibold whitespace-nowrap"
+              className="h-11 px-7 bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold whitespace-nowrap"
               disabled={subscribing}
             >
               {subscribing ? 'Subscribing\u2026' : 'Get Instant Access'}

@@ -125,7 +125,7 @@ export default function ScholarshipDetailsHeader({ job }: ScholarshipDetailsHead
             )}
           </div>
 
-          <h1 className="col-span-2 col-start-1 row-start-1 min-w-0 text-2xl font-bold leading-tight tracking-tight text-[#0A66C2] sm:col-span-1 sm:col-start-2 sm:text-3xl">
+          <h1 className="col-span-2 col-start-1 row-start-1 min-w-0 text-2xl font-bold leading-tight tracking-tight text-primary sm:col-span-1 sm:col-start-2 sm:text-3xl">
             {job.title}
           </h1>
 
@@ -133,7 +133,7 @@ export default function ScholarshipDetailsHeader({ job }: ScholarshipDetailsHead
             {job.company_id && job.companies ? (
               <Link
                 href={`/companies/${job.company_id}`}
-                className="font-medium text-foreground transition-colors hover:text-[#0A66C2]"
+                className="font-medium text-foreground transition-colors hover:text-primary"
               >
                 {job.companies.name}
               </Link>

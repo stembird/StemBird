@@ -206,10 +206,10 @@ export default function ScholarshipsPage() {
       <Navbar />
 
       <section className="relative overflow-hidden border-b border-border/40 min-h-[min(56vh,480px)] flex items-center">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0A66C2]/15 via-background to-[#E8712B]/10" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-teal/15 via-background to-brand-amber/10" aria-hidden />
         <div className="container relative z-10 mx-auto py-12 md:py-16 px-4">
           <div className="max-w-4xl md:mx-auto md:text-center">
-            <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-[#0A66C2] leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-primary leading-[1.1]">
               {heroTitle}
             </h1>
             <p className="text-base md:text-lg text-muted-foreground mb-6 max-w-2xl leading-relaxed md:mx-auto">

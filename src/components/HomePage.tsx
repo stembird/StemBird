@@ -45,7 +45,7 @@ function homeJobHref(job: { id: string; job_slug?: string | null }) {
 }
 
 /** Shared with Latest Job Openings — keep every homepage section header identical. */
-const SECTION_HEADING_CLASS = "text-3xl md:text-4xl font-bold mb-2 text-[#0A66C2]";
+const SECTION_HEADING_CLASS = "text-3xl md:text-4xl font-bold mb-2 text-primary";
 const SECTION_SUBCOPY_CLASS = "text-muted-foreground";
 const SECTION_HEADER_WRAP_CLASS = "mb-4 md:mb-6 text-center";
 /** Final CTA sits on primary gradient — keep heading light for contrast. */
@@ -194,7 +194,7 @@ export default function HomePage({
             <p className="text-[11px] uppercase tracking-[0.22em] text-sky-200 mb-3 font-semibold drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]">
               StemBird · STEM Careers in Kenya
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-[3.25rem] font-bold mb-4 text-[#0A66C2] leading-[1.1] drop-shadow-[0_1px_10px_rgba(255,255,255,0.75)]">
+            <h1 className="text-4xl sm:text-5xl md:text-[3.25rem] font-bold mb-4 text-white leading-[1.1] drop-shadow-[0_1px_10px_rgba(0,0,0,0.65)]">
               {heroTitle}
             </h1>
             <p className="text-base md:text-lg text-white mb-6 max-w-xl leading-relaxed md:mx-auto drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)]">
@@ -513,7 +513,7 @@ export default function HomePage({
                             </span>
                           ) : null}
                         </div>
-                        <h3 className="text-xl font-semibold mb-2 line-clamp-1 text-foreground transition-colors group-hover:text-[#0A66C2] group-active:text-[#0A66C2]">
+                        <h3 className="text-xl font-semibold mb-2 line-clamp-1 text-foreground transition-colors group-hover:text-primary group-active:text-primary">
                           {formatJobSeoTitle(job.title, companyName, {
                             city: job.job_location_city,
                             county: job.job_location_county,

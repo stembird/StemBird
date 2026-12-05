@@ -42,6 +42,10 @@ export default {
           foreground: "hsl(var(--accent-foreground))",
           glow: "hsl(var(--accent-glow))",
         },
+        brand: {
+          teal: "hsl(var(--brand-teal))",
+          amber: "hsl(var(--brand-amber))",
+        },
         success: {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",

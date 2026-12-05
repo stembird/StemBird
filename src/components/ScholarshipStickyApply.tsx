@@ -37,7 +37,7 @@ export default function ScholarshipStickyApply({ job, expired = false }: Props) 
             className={`flex h-12 w-full items-center justify-center gap-2 rounded-lg text-base font-semibold shadow-md transition-colors ${
               expired
                 ? "cursor-not-allowed bg-muted text-muted-foreground"
-                : "bg-[#0A66C2] text-white hover:bg-[#004182] active:bg-[#003166]"
+                : "bg-secondary text-secondary-foreground hover:bg-secondary/90 active:bg-secondary/80"
             }`}
           >
             {expired ? "Scholarship Closed" : "Apply Now"}
@@ -53,7 +53,7 @@ export default function ScholarshipStickyApply({ job, expired = false }: Props) 
             className="max-h-[88vh] overflow-y-auto rounded-t-2xl p-4 sm:p-6"
           >
             <SheetHeader className="mb-3 text-left">
-              <SheetTitle className="text-lg text-[#0A66C2]">
+              <SheetTitle className="text-lg text-primary">
                 Apply for this scholarship
               </SheetTitle>
             </SheetHeader>

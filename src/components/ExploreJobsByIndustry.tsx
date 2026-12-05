@@ -7,7 +7,7 @@ import { IndustryCard } from "@/components/IndustryCard";
 import { getIndustryCardImage } from "@/lib/industryCardImages";
 import type { IndustryJobCount } from "@/lib/jobsByIndustry";
 
-const SECTION_HEADING_CLASS = "text-3xl md:text-4xl font-bold mb-2 text-[#0A66C2]";
+const SECTION_HEADING_CLASS = "text-3xl md:text-4xl font-bold mb-2 text-primary";
 const SECTION_SUBCOPY_CLASS = "text-muted-foreground";
 
 const TEASER_COUNT = 6;

@@ -204,10 +204,10 @@ export function JobSocialCardTemplate2(data: OgJobCardData) {
         position: 'relative',
         overflow: 'hidden',
         fontFamily: 'Inter',
-        backgroundColor: '#F7FAFF',
+        backgroundColor: '#F7FAFC',
       }}
     >
-      {/* Crisp split background: airy editorial left, premium blue right. */}
+      {/* Crisp split background: Cloud White left, Midnight Navy right. */}
       <svg
         width={width}
         height={height}
@@ -217,11 +217,11 @@ export function JobSocialCardTemplate2(data: OgJobCardData) {
         <defs>
           <linearGradient id="t2-light" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#EEF5FF" />
+            <stop offset="100%" stopColor="#F7FAFC" />
           </linearGradient>
           <linearGradient id="t2-blue" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#1565C0" />
-            <stop offset="100%" stopColor="#06439A" />
+            <stop offset="0%" stopColor="#102A43" />
+            <stop offset="100%" stopColor="#0B1E30" />
           </linearGradient>
         </defs>
         <rect x="0" y="0" width={width} height={height} fill="url(#t2-light)" />
@@ -642,8 +642,8 @@ export function JobSocialCardTemplate2(data: OgJobCardData) {
               letterSpacing: '-0.02em',
             }}
           >
-            <span style={{ color: OG_COLORS.primaryBlue }}>Career</span>
-            <span style={{ color: OG_COLORS.accentOrange }}>Sasa</span>
+            <span style={{ color: '#102A43' }}>Stem</span>
+            <span style={{ color: '#0D9488' }}>Bird</span>
           </div>
         </div>
 

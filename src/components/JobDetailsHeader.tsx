@@ -165,13 +165,13 @@ export default function JobDetailsHeader({
       {(job.is_featured || job.is_promoted) && (
         <div className="mb-3 flex flex-wrap gap-1.5">
           {job.is_featured && (
-            <Badge className="gap-1 bg-amber-500 px-2.5 py-1 text-white hover:bg-amber-500">
-              <Star className="h-3.5 w-3.5 fill-white" />
+            <Badge className="gap-1 bg-brand-amber px-2.5 py-1 text-[#102A43] hover:bg-brand-amber">
+              <Star className="h-3.5 w-3.5 fill-[#102A43]" />
               Featured
             </Badge>
           )}
           {job.is_promoted && (
-            <Badge className="gap-1 bg-sky-600 px-2.5 py-1 text-white hover:bg-sky-600">
+            <Badge className="gap-1 bg-secondary px-2.5 py-1 text-secondary-foreground hover:bg-secondary">
               <TrendingUp className="h-3.5 w-3.5" />
               Promoted{job.promotion_tier ? ` · ${job.promotion_tier}` : ""}
             </Badge>

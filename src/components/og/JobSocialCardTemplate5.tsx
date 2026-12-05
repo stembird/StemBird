@@ -66,7 +66,7 @@ export function JobSocialCardTemplate5(data: OgJobCardData) {
   const meta = buildMeta(data);
 
   return (
-    <div style={{ width: `${width}px`, height: `${height}px`, display: 'flex', position: 'relative', overflow: 'hidden', fontFamily: 'Inter', background: 'linear-gradient(145deg, #0D47A1 0%, #1565C0 50%, #1E88E5 100%)' }}>
+    <div style={{ width: `${width}px`, height: `${height}px`, display: 'flex', position: 'relative', overflow: 'hidden', fontFamily: 'Inter', background: 'linear-gradient(145deg, #0B1E30 0%, #102A43 55%, #0D9488 100%)' }}>
 
       {/* Radial glow top-right */}
       <div style={{ position: 'absolute', right: `${Math.round(-80 * s)}px`, top: `${Math.round(-80 * s)}px`, width: `${Math.round(500 * s)}px`, height: `${Math.round(500 * s)}px`, borderRadius: '50%', background: 'radial-gradient(circle, rgba(100,181,246,0.24), transparent 65%)', display: 'flex' }} />
@@ -156,8 +156,8 @@ export function JobSocialCardTemplate5(data: OgJobCardData) {
         <div style={{ display: 'flex', alignItems: 'center', gap: `${Math.round(10 * s)}px` }}>
           {data.brandLogoSrc ? <img src={data.brandLogoSrc} alt="" width={Math.round(44 * s)} height={Math.round(44 * s)} style={{ width: `${Math.round(44 * s)}px`, height: `${Math.round(44 * s)}px`, objectFit: 'contain' }} /> : null}
           <div style={{ display: 'flex', fontSize: `${Math.round(26 * s)}px`, fontWeight: 800, letterSpacing: '-0.02em' }}>
-            <span style={{ color: OG_COLORS.primaryBlue }}>Career</span>
-            <span style={{ color: OG_COLORS.accentOrange }}>Sasa</span>
+            <span style={{ color: '#102A43' }}>Stem</span>
+            <span style={{ color: '#0D9488' }}>Bird</span>
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: `${Math.round(14 * s)}px` }}>

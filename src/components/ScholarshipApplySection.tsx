@@ -28,7 +28,7 @@ export default function ScholarshipApplySection({
 
   const closed = (
     <div className="space-y-3">
-      <p className="text-sm font-medium text-orange-700">
+      <p className="text-sm font-medium text-amber-700 dark:text-brand-amber">
         Applications are closed — this scholarship has expired.
       </p>
       <p className="text-sm text-muted-foreground">
@@ -46,7 +46,8 @@ export default function ScholarshipApplySection({
     <div className="space-y-3">
       {applyUrl && (
         <Button
-          className="w-full bg-[#0A66C2] hover:bg-[#004182]"
+          variant="secondary"
+          className="w-full"
           onClick={() => window.open(applyUrl, "_blank", "noopener,noreferrer")}
         >
           <ExternalLink className="mr-2 h-4 w-4" />
@@ -87,7 +88,7 @@ export default function ScholarshipApplySection({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg text-[#0A66C2]">How to apply</CardTitle>
+        <CardTitle className="text-lg text-primary">How to apply</CardTitle>
       </CardHeader>
       <CardContent>{body}</CardContent>
     </Card>

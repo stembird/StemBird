@@ -167,13 +167,13 @@ export function LeadMagnetPopup() {
             </p>
           </div>
         ) : (
-          <div className="px-4 pt-5 pb-4 text-center space-y-2.5 bg-gradient-to-br from-[#0A66C2]/10 via-background to-[#E8712B]/10">
+          <div className="px-4 pt-5 pb-4 text-center space-y-2.5 bg-gradient-to-br from-brand-teal/10 via-background to-brand-amber/10">
             <h2
               id="lead-magnet-title"
               className="text-lg font-bold leading-snug pr-6"
             >
               Subscribe &{" "}
-              <span className="text-[#0A66C2]">Get Hired Faster</span>
+              <span className="text-primary">Get Hired Faster</span>
             </h2>
             <p className="text-xs text-muted-foreground">
               Grab Free Career Toolkit:
@@ -194,7 +194,8 @@ export function LeadMagnetPopup() {
               />
               <Button
                 type="submit"
-                className="w-full h-9 text-sm font-semibold bg-orange-500 hover:bg-orange-600 text-white"
+                variant="secondary"
+                className="w-full h-9 text-sm font-semibold"
                 disabled={isSubmitting || !email}
               >
                 {isSubmitting ? (

@@ -65,7 +65,7 @@ const Navbar = () => {
   const handleSignOut = useCallback(async () => {
     try {
       // Use local scope so sign-out succeeds even if the server session is already expired
-      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => { });
     } catch {
       // Swallow all errors — the user should always be able to sign out
     } finally {
@@ -89,11 +89,11 @@ const Navbar = () => {
               }}
             />
           ) : (
-            <div className="p-2 md:p-2.5 rounded-xl bg-gradient-primary shadow-glow transition-all duration-300 group-hover:shadow-xl group-hover:scale-110">
+            <div className="p-2 md:p-2.5 rounded-xl bg-primary shadow-sm transition-all duration-300 group-hover:scale-105">
               <Briefcase className="h-5 w-5 md:h-6 md:w-6 text-primary-foreground" />
             </div>
           )}
-          <span className="text-xl md:text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+          <span className="text-xl md:text-2xl font-bold tracking-tight text-primary">
             {siteName}
           </span>
         </Link>

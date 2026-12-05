@@ -400,7 +400,7 @@ export default function ApplySection({
   if (jobIsExpired) {
     const closedBody = (
       <div className="space-y-3">
-        <p className="text-sm font-medium text-orange-700">
+        <p className="text-sm font-medium text-amber-700 dark:text-brand-amber">
           Applications are closed — this job has expired.
         </p>
         <p className="text-sm text-muted-foreground">
@@ -421,7 +421,7 @@ export default function ApplySection({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg text-[#0A66C2]">Apply for this Job</CardTitle>
+          <CardTitle className="text-lg text-primary">Apply for this Job</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">{closedBody}</CardContent>
       </Card>
@@ -431,13 +431,13 @@ export default function ApplySection({
   const successBody = (
     <div className="space-y-4">
       {!embedded && (
-        <div className="flex items-center gap-2 text-lg font-semibold text-green-600">
+        <div className="flex items-center gap-2 text-lg font-semibold text-secondary">
           <CheckCircle className="h-6 w-6" />
           Application Submitted!
         </div>
       )}
       {embedded && (
-        <div className="flex items-center gap-2 text-base font-semibold text-green-600">
+        <div className="flex items-center gap-2 text-base font-semibold text-secondary">
           <CheckCircle className="h-5 w-5" />
           Application Submitted!
         </div>
@@ -632,7 +632,7 @@ export default function ApplySection({
                           Choosing a saved letter fills the cover letter box so you can still edit it before sending.
                         </p>
                       </div>
-                      <Link href={`/dashboard/career-tools?jobId=${encodeURIComponent(job.id)}`} className="inline-flex items-center text-sm text-[#0A66C2] hover:underline">
+                      <Link href={`/dashboard/career-tools?jobId=${encodeURIComponent(job.id)}`} className="inline-flex items-center text-sm text-primary hover:underline">
                         <FileText className="h-4 w-4 mr-1" />
                         Edit CVs and letters
                       </Link>
@@ -653,7 +653,7 @@ export default function ApplySection({
                     required={formData.applicationMethod === 'cv'}
                   />
                   {formData.cvFile && (
-                    <span className="text-sm text-green-600 flex items-center gap-1">
+                    <span className="text-sm text-secondary flex items-center gap-1">
                       <CheckCircle className="h-4 w-4" />
                       {formData.cvFile.name}
                     </span>
@@ -666,7 +666,8 @@ export default function ApplySection({
               <div className="pt-2">
                 <Button 
                   type="submit"
-                  className="w-full bg-gradient-primary hover:opacity-90"
+                  variant="secondary"
+                  className="w-full"
                   disabled={
                     isSubmitting
                     || (formData.applicationMethod === 'cv' && !formData.cvFile)
@@ -714,7 +715,7 @@ export default function ApplySection({
               <Button 
                 onClick={() => { if (typeof window !== 'undefined') window.open(job.application_url, "_blank"); }} 
                 className="w-full"
-                variant={hasDirectApply ? "outline" : "default"}
+                variant={hasDirectApply ? "outline" : "secondary"}
               >
                 <ExternalLink className="mr-2 h-5 w-5" /> Apply on Company Site
               </Button>
@@ -762,7 +763,7 @@ export default function ApplySection({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg text-[#0A66C2]">Apply for this Job</CardTitle>
+        <CardTitle className="text-lg text-primary">Apply for this Job</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">{applyChrome}</CardContent>
     </Card>

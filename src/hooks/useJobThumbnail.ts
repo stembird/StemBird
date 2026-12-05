@@ -98,28 +98,21 @@ export const useJobThumbnail = (): UseJobThumbnailReturn => {
     ctx.restore();
   }, []); // drawTextContent doesn't depend on any external values
 
-  const drawLogoPlaceholder = (
+  const drawBrandLogo = (
     ctx: CanvasRenderingContext2D,
     width: number,
-    height: number
+    height: number,
+    logo: HTMLImageElement,
   ) => {
-    // Draw a simple logo placeholder in the top right
     const logoSize = 80;
     const x = width * 0.85;
     const y = height * 0.1;
     
-    // Circle background
     ctx.beginPath();
     ctx.arc(x + logoSize/2, y + logoSize/2, logoSize/2, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+    ctx.fillStyle = '#F7FAFC';
     ctx.fill();
-    
-    // Letter "C" to represent StemBird
-    ctx.font = 'bold 48px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = 'white';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('C', x + logoSize/2, y + logoSize/2);
+    ctx.drawImage(logo, x + 8, y + 8, logoSize - 16, logoSize - 16);
   };
 
   const drawApplyButton = (
@@ -133,10 +126,10 @@ export const useJobThumbnail = (): UseJobThumbnailReturn => {
     const buttonX = width * 0.1;
     const buttonY = height * 0.75;
     
-    // Button background with brand colors
+    // Button background with StemBird Scientific Teal
     const gradient = ctx.createLinearGradient(buttonX, buttonY, buttonX + buttonWidth, buttonY + buttonHeight);
-    gradient.addColorStop(0, 'hsl(210 89% 40%)'); // Primary blue
-    gradient.addColorStop(1, 'hsl(199 89% 48%)'); // Accent blue
+    gradient.addColorStop(0, '#0D9488'); // Scientific Teal
+    gradient.addColorStop(1, '#0F766E'); // Deep Teal
     
     // Add shadow for depth
     ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
@@ -207,10 +200,10 @@ export const useJobThumbnail = (): UseJobThumbnailReturn => {
       // Clear canvas
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      // Draw background gradient (using brand colors)
+      // Draw background gradient (Midnight Navy -> Scientific Teal)
       const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      gradient.addColorStop(0, 'hsl(210 89% 40%)'); // Primary blue
-      gradient.addColorStop(1, 'hsl(199 89% 48%)'); // Accent blue
+      gradient.addColorStop(0, '#102A43'); // Midnight Navy
+      gradient.addColorStop(1, '#0D9488'); // Scientific Teal
       
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -261,9 +254,9 @@ export const useJobThumbnail = (): UseJobThumbnailReturn => {
           centerX + diameter / 2,
           centerY + diameter / 2,
         );
-        ringGradient.addColorStop(0, 'hsl(25 95% 53%)'); // orange
-        ringGradient.addColorStop(0.55, 'hsl(188 94% 70%)'); // light teal
-        ringGradient.addColorStop(1, '#ffffff');
+        ringGradient.addColorStop(0, '#F4B942'); // Discovery Amber
+        ringGradient.addColorStop(0.55, '#38BDF8'); // Electric Cyan
+        ringGradient.addColorStop(1, '#F7FAFC'); // Cloud White
 
         ctx.save();
         ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
@@ -305,7 +298,7 @@ export const useJobThumbnail = (): UseJobThumbnailReturn => {
         const accentY = centerY + Math.sin(accentAngle) * accentR;
         ctx.beginPath();
         ctx.arc(accentX, accentY, 10, 0, Math.PI * 2);
-        ctx.fillStyle = 'hsl(25 95% 53%)';
+        ctx.fillStyle = '#F4B942';
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#ffffff';
@@ -317,8 +310,13 @@ export const useJobThumbnail = (): UseJobThumbnailReturn => {
       // Draw text content with improved positioning and no duplication
       drawTextContent(ctx, canvas.width, canvas.height, data.jobTitle, data.company, data.location);
       
-      // Draw logo placeholder
-      drawLogoPlaceholder(ctx, canvas.width, canvas.height);
+      const brandLogo = new Image();
+      await new Promise<void>((resolve, reject) => {
+        brandLogo.onload = () => resolve();
+        brandLogo.onerror = () => reject(new Error('Failed to load StemBird logo'));
+        brandLogo.src = '/stembird-icon.png';
+      });
+      drawBrandLogo(ctx, canvas.width, canvas.height, brandLogo);
       
       // Convert to blob
       return new Promise((resolve, reject) => {

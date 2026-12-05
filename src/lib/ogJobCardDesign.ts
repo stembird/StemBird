@@ -7,17 +7,19 @@ import { OG_FETCH_TIMEOUT_MS, fetchWithTimeout } from '@/lib/ogFetch';
 import { SITE_URL } from '@/lib/siteUrl';
 
 export const OG_COLORS = {
-  /** StemBird primary — LinkedIn / corporate blue family */
-  primaryBlue: '#1565C0',
-  linkedinBlue: '#0077B5',
-  primaryBlueDeep: '#0D47A1',
-  primaryBlueMid: '#1976D2',
-  /** StemBird secondary */
-  accentOrange: '#FF7A00',
-  accentOrangeDeep: '#E86A00',
+  /** StemBird primary — Midnight Navy */
+  primaryBlue: '#102A43',
+  linkedinBlue: '#0D9488',
+  primaryBlueDeep: '#0B1E30',
+  primaryBlueMid: '#0D9488',
+  /** StemBird accent — Discovery Amber & Scientific Teal */
+  accentOrange: '#0D9488',
+  accentOrangeDeep: '#0F766E',
+  accentAmber: '#F4B942',
+  accentCyan: '#38BDF8',
   white: '#FFFFFF',
-  lightBlue: '#EAF3FF',
-  textMuted: '#5B6B7C',
+  lightBlue: '#F7FAFC',
+  textMuted: '#52606D',
   borderSubtle: 'rgba(255,255,255,0.35)',
   chipBg: 'rgba(255,255,255,0.10)',
 } as const;
@@ -53,40 +55,40 @@ export function getCategoryStripColor(jobFunction?: string | null, title?: strin
   if (
     /health|medical|nurse|doctor|clinical|pharma|physio|hospital|wellness/.test(hay)
   ) {
-    return '#2E7D32'; // green
+    return '#0D9488'; // Scientific Teal
   }
   if (/engineer(?!ing manager)|mechanical|electrical|civil|architect|construction/.test(hay)) {
-    return '#FF7A00'; // orange
+    return '#F4B942'; // Discovery Amber
   }
-  if (/finance|bank|account|audit|invest|insurance|credit|treasury/.test(hay)) {
-    return '#7B1FA2'; // purple
+  if (/finance|bank|account|audit|invest|insurance|credit|treasury|math|stat|actuar/.test(hay)) {
+    return '#102A43'; // Midnight Navy
   }
-  if (/educat|teach|lectur|train|research|academic|school|university/.test(hay)) {
-    return '#00897B'; // teal
+  if (/educat|teach|lectur|train|research|academic|school|university|science|lab|chem|bio/.test(hay)) {
+    return '#0D9488'; // Scientific Teal
   }
   if (/market|communicat|media|pr |brand|content|creative|design/.test(hay)) {
-    return '#C62828'; // red
+    return '#1B3B5A';
   }
   if (/sales|customer|retail|commercial/.test(hay)) {
-    return '#EF6C00'; // deep orange
+    return '#F4B942'; // Discovery Amber
   }
   if (/hr |human resource|people|recruit|talent/.test(hay)) {
-    return '#6A1B9A'; // violet
+    return '#102A43';
   }
   if (/legal|law|compliance|govern|public|policy/.test(hay)) {
-    return '#455A64'; // blue-grey
+    return '#334E68';
   }
   if (
     /it |software|tech|cyber|data|developer|engineer|digital|information|computer|network|cloud|ai /.test(
       hay,
     )
   ) {
-    return '#1565C0'; // brand blue — IT
+    return '#38BDF8'; // Electric Cyan
   }
   if (/driv|logistics|transport|fleet|warehouse|supply/.test(hay)) {
-    return '#5D4037'; // brown
+    return '#102A43';
   }
-  return '#1565C0';
+  return '#0D9488';
 }
 
 export function formatEmploymentType(raw?: string | null): string | null {

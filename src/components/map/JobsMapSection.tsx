@@ -7,7 +7,7 @@ import { KenyaJobsMap } from "@/components/map/KenyaJobsMap";
 import type { CountyJobCount } from "@/lib/jobsByCounty";
 import { KENYA_COUNTIES } from "@/lib/counties";
 
-const SECTION_HEADING_CLASS = "text-3xl md:text-4xl font-bold mb-2 text-[#0A66C2]";
+const SECTION_HEADING_CLASS = "text-3xl md:text-4xl font-bold mb-2 text-primary";
 const SECTION_SUBCOPY_CLASS = "text-muted-foreground";
 
 type JobsMapSectionProps = {
@@ -105,12 +105,12 @@ export function JobsMapSection({
       <div className="container mx-auto">
         {showHeading ? (
           <div className="mb-4 md:mb-6 text-center">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-green-50 px-3 py-1 dark:bg-green-950/40">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary/10 px-3 py-1">
               <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-60" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-secondary" />
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-green-700 dark:text-green-400">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-secondary">
                 Live
               </span>
             </div>
@@ -118,7 +118,7 @@ export function JobsMapSection({
               Live Jobs Across Kenya
             </h2>
             <p className={`${SECTION_SUBCOPY_CLASS} flex flex-wrap items-center justify-center gap-x-2 gap-y-1`}>
-              <span className="inline-flex items-center font-semibold text-green-700 dark:text-green-400">
+              <span className="inline-flex items-center font-semibold text-secondary">
                 {total.toLocaleString()} live jobs · {activeCounties} counties
               </span>
               <span className="text-muted-foreground">— tap a county to explore</span>
@@ -170,14 +170,14 @@ export function JobsMapSection({
                       <span className="w-5 flex-shrink-0 text-right text-sm font-bold text-primary">
                         {index + 1}.
                       </span>
-                      <span className="min-w-0 text-sm font-medium leading-snug group-hover:text-[#0A66C2]">
+                      <span className="min-w-0 text-sm font-medium leading-snug group-hover:text-primary">
                         {county.name}
                       </span>
                     </span>
                     <span className="flex flex-shrink-0 items-center gap-1 text-sm font-semibold tabular-nums">
                       {county.count.toLocaleString()}
                       <ArrowRight
-                        className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-[#0A66C2]"
+                        className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
                         aria-hidden="true"
                       />
                     </span>

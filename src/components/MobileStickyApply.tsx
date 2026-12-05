@@ -16,7 +16,7 @@ type MobileStickyApplyProps = {
 };
 
 /**
- * LinkedIn-blue sticky Apply Now bar for mobile job details.
+ * Scientific Teal sticky Apply Now bar for mobile job details.
  * Opens the application area in a bottom sheet.
  */
 export default function MobileStickyApply({
@@ -40,7 +40,7 @@ export default function MobileStickyApply({
             className={`flex h-12 w-full items-center justify-center gap-2 rounded-lg text-base font-semibold shadow-md transition-colors ${
               expired
                 ? "cursor-not-allowed bg-muted text-muted-foreground"
-                : "bg-[#0A66C2] text-white hover:bg-[#004182] active:bg-[#003166]"
+                : "bg-secondary text-secondary-foreground hover:bg-secondary/90 active:bg-secondary/80"
             }`}
           >
             {expired ? "Job Closed" : "Apply Now"}
@@ -58,7 +58,7 @@ export default function MobileStickyApply({
             className="max-h-[88vh] overflow-y-auto rounded-t-2xl p-4 sm:p-6"
           >
             <SheetHeader className="mb-3 text-left">
-              <SheetTitle className="text-lg text-[#0A66C2]">
+              <SheetTitle className="text-lg text-primary">
                 Apply for this Job
               </SheetTitle>
             </SheetHeader>

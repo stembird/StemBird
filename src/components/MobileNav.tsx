@@ -68,7 +68,7 @@ const MobileNav = () => {
   const handleSignOut = async () => {
     try {
       // Use local scope so sign-out succeeds even if the server session is already expired
-      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => { });
     } catch {
       // Swallow all errors — the user should always be able to sign out
     } finally {
@@ -114,11 +114,11 @@ const MobileNav = () => {
                   }}
                 />
               ) : (
-                <div className="p-1.5 rounded-lg bg-gradient-primary shadow-glow">
+                <div className="p-1.5 rounded-lg bg-primary shadow-sm">
                   <Briefcase className="h-4 w-4 text-primary-foreground" />
                 </div>
               )}
-              <span className="text-lg font-bold bg-gradient-primary bg-clip-text text-transparent">
+              <span className="text-lg font-bold tracking-tight text-primary">
                 {siteName}
               </span>
             </div>
@@ -136,9 +136,8 @@ const MobileNav = () => {
               >
                 {browseLabel}
                 <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-200 ${
-                    browseOpen ? "rotate-180" : ""
-                  }`}
+                  className={`h-4 w-4 transition-transform duration-200 ${browseOpen ? "rotate-180" : ""
+                    }`}
                 />
               </button>
               {browseOpen && (
@@ -184,9 +183,8 @@ const MobileNav = () => {
               >
                 Career Boost
                 <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-200 ${
-                    boostOpen ? "rotate-180" : ""
-                  }`}
+                  className={`h-4 w-4 transition-transform duration-200 ${boostOpen ? "rotate-180" : ""
+                    }`}
                 />
               </button>
               {boostOpen && (

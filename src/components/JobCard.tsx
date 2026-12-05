@@ -169,20 +169,20 @@ const JobCard = ({
     <Link href={jobUrl} className="block h-full" prefetch={true}>
       <Card
         className={`group h-full overflow-hidden border-border/50 transition-all duration-300 hover:border-primary/50 hover:shadow-xl ${
-          isFeatured ? "border-2 border-yellow-500/50 shadow-lg" : ""
-        } ${isPromoted ? "border-2 border-blue-500/50" : ""}`}
+          isFeatured ? "border-2 border-brand-amber/70 shadow-lg" : ""
+        } ${isPromoted ? "border-2 border-accent/60" : ""}`}
       >
         <CardHeader className="space-y-0 p-4 pb-3 sm:p-6 sm:pb-3">
           {(isFeatured || isPromoted) && (
             <div className="mb-2.5 flex flex-wrap gap-1.5">
               {isFeatured && (
-                <Badge className="gap-1 bg-amber-500 text-white hover:bg-amber-500">
-                  <Star className="h-3 w-3 fill-white" />
+                <Badge className="gap-1 bg-brand-amber text-[#102A43] hover:bg-brand-amber">
+                  <Star className="h-3 w-3 fill-[#102A43]" />
                   Featured
                 </Badge>
               )}
               {isPromoted && (
-                <Badge className="gap-1 bg-sky-600 text-white hover:bg-sky-600">
+                <Badge className="gap-1 bg-secondary text-secondary-foreground hover:bg-secondary">
                   <TrendingUp className="h-3 w-3" />
                   Promoted{promotionTier ? ` · ${promotionTier}` : ""}
                 </Badge>
@@ -286,7 +286,7 @@ const JobCard = ({
           )}
 
           <div className="mt-2.5 flex items-center gap-1.5">
-            <DollarSign className="h-4 w-4 text-success" />
+            <DollarSign className="h-4 w-4 text-secondary" />
             <span className="text-sm font-semibold text-foreground">{salaryDisplay}</span>
           </div>
         </CardHeader>

@@ -191,7 +191,7 @@ export default function HomePage({
 
         <div className="container relative z-10 mx-auto py-12 md:py-16 px-4">
           <div className="max-w-2xl animate-fade-in md:mx-auto md:text-center">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-sky-200 mb-3 font-semibold drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#38BDF8] mb-3 font-semibold drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]">
               StemBird · STEM Careers in Kenya
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-[3.25rem] font-bold mb-4 text-white leading-[1.1] drop-shadow-[0_1px_10px_rgba(0,0,0,0.65)]">
@@ -488,20 +488,20 @@ export default function HomePage({
                   return (
                     <Card
                       key={job.id}
-                      className={`group glass hover:shadow-xl transition-all duration-300 hover:scale-105 ${job.is_featured ? "border-2 border-yellow-500/50 shadow-lg" : ""
-                        } ${job.is_promoted ? "border-2 border-blue-500/50" : ""}`}
+                      className={`group glass hover:shadow-xl transition-all duration-300 hover:scale-[1.02] ${job.is_featured ? "border-2 border-brand-amber/70 shadow-lg" : ""
+                        } ${job.is_promoted ? "border-2 border-accent/60" : ""}`}
                     >
                       <CardContent className="p-5">
                         <div className="flex justify-between items-start mb-4">
                           <div className="flex gap-2">
                             {job.is_featured && (
-                              <Badge className="bg-yellow-500 text-white gap-1">
-                                <Star className="h-3 w-3 fill-white" />
+                              <Badge className="bg-brand-amber text-[#102A43] hover:bg-brand-amber gap-1">
+                                <Star className="h-3 w-3 fill-[#102A43]" />
                                 Featured
                               </Badge>
                             )}
                             {job.is_promoted && (
-                              <Badge className="bg-blue-500 text-white">Promoted</Badge>
+                              <Badge className="bg-secondary text-secondary-foreground hover:bg-secondary">Promoted</Badge>
                             )}
                             {!job.is_featured && !job.is_promoted && (
                               <Badge variant="secondary">New</Badge>
@@ -538,7 +538,7 @@ export default function HomePage({
                           <div className="text-primary font-semibold mb-4">{job.salary}</div>
                         )}
                         <Link href={homeJobHref(job)} prefetch={true}>
-                          <Button className="w-full">Apply Now</Button>
+                          <Button variant="secondary" className="w-full">Apply Now</Button>
                         </Link>
                       </CardContent>
                     </Card>
@@ -608,7 +608,7 @@ export default function HomePage({
       )}
 
       {/* Final CTA */}
-      <section className="py-8 md:py-10 px-4 bg-gradient-primary text-primary-foreground">
+      <section className="py-8 md:py-10 px-4 bg-primary text-primary-foreground">
         <div className="container mx-auto text-center">
           <h2 className={CTA_HEADING_CLASS}>{ctaTitle}</h2>
           <p className="mb-6 max-w-2xl mx-auto opacity-90">

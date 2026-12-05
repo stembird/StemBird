@@ -287,14 +287,14 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
           </div>
 
           {jobExpired && (
-            <div className="mb-4 rounded-md border border-orange-300 bg-orange-50 px-3 py-2.5 text-sm text-orange-800">
+            <div className="mb-4 rounded-md border border-brand-amber/40 bg-brand-amber/10 px-3 py-2.5 text-sm text-primary">
               This job has expired.{" "}
               {hasRelatedJobs ? (
                 <>
                   Browse{" "}
                   <a
                     href="#related-opportunities"
-                    className="font-semibold underline underline-offset-2 hover:text-orange-950"
+                    className="font-semibold underline underline-offset-2 hover:text-secondary"
                   >
                     related opportunities
                   </a>{" "}
@@ -304,7 +304,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
               <Link
                 href="/jobs"
                 prefetch={true}
-                className="font-semibold underline underline-offset-2 hover:text-orange-950"
+                className="font-semibold underline underline-offset-2 hover:text-secondary"
               >
                 {hasRelatedJobs ? "view all open jobs" : "browse open jobs"}
               </Link>
@@ -327,7 +327,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
                   <CVAdBanner jobId={job.id} />
 
                   <div>
-                    <h3 className="mb-2.5 flex items-center gap-2 text-xl font-semibold text-[#0A66C2] sm:mb-3">
+                    <h3 className="mb-2.5 flex items-center gap-2 text-xl font-semibold text-primary sm:mb-3">
                       <Briefcase className="h-5 w-5" />
                       Job Description
                     </h3>
@@ -338,7 +338,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
                     <>
                       <Separator />
                       <div>
-                        <h3 className="mb-2.5 flex items-center gap-2 text-xl font-semibold text-[#0A66C2] sm:mb-3">
+                        <h3 className="mb-2.5 flex items-center gap-2 text-xl font-semibold text-primary sm:mb-3">
                           <FileText className="h-5 w-5" />
                           Key Responsibilities
                         </h3>
@@ -351,7 +351,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
                     <>
                       <Separator />
                       <div>
-                        <h3 className="mb-2.5 flex items-center gap-2 text-xl font-semibold text-[#0A66C2] sm:mb-3">
+                        <h3 className="mb-2.5 flex items-center gap-2 text-xl font-semibold text-primary sm:mb-3">
                           <Award className="h-5 w-5" />
                           Required Qualifications
                         </h3>
@@ -364,7 +364,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
                     <>
                       <Separator />
                       <div>
-                        <h3 className="mb-2.5 flex items-center gap-2 text-xl font-semibold text-[#0A66C2] sm:mb-3">
+                        <h3 className="mb-2.5 flex items-center gap-2 text-xl font-semibold text-primary sm:mb-3">
                           <Code className="h-5 w-5" />
                           Required Skills & Software
                         </h3>
@@ -384,7 +384,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
               {additionalInfoHtml && (
                 <Card className="border-border">
                   <CardHeader className="pb-3 pt-4 sm:pb-4 sm:pt-5">
-                    <CardTitle className="flex items-center gap-2 text-lg text-[#0A66C2]">
+                    <CardTitle className="flex items-center gap-2 text-lg text-primary">
                       <Lightbulb className="h-5 w-5" />
                       Additional Information
                     </CardTitle>
@@ -437,7 +437,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
               {job?.tags && (
                 <Card className="hidden lg:block">
                   <CardHeader className="pb-2 pt-4">
-                    <CardTitle className="text-base text-[#0A66C2]">Tags</CardTitle>
+                    <CardTitle className="text-base text-primary">Tags</CardTitle>
                   </CardHeader>
                   <CardContent className="pb-4 pt-0">
                     <div className="flex flex-wrap gap-1.5">
@@ -466,7 +466,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
             {job?.tags && (
               <Card>
                 <CardHeader className="pb-2 pt-4">
-                  <CardTitle className="text-base text-[#0A66C2]">Tags</CardTitle>
+                  <CardTitle className="text-base text-primary">Tags</CardTitle>
                 </CardHeader>
                 <CardContent className="pb-4 pt-0">
                   <div className="flex flex-wrap gap-1.5">
@@ -490,7 +490,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
           {/* Related Opportunities Section */}
           {hasRelatedJobs && (
             <div id="related-opportunities" className="mt-8 scroll-mt-24 sm:mt-10">
-              <h2 className="mb-4 text-2xl font-bold text-[#0A66C2] sm:mb-5">Related Opportunities</h2>
+              <h2 className="mb-4 text-2xl font-bold text-primary sm:mb-5">Related Opportunities</h2>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 sm:gap-5">
                 {relatedJobs.slice(0, 6).map((relatedJob: JobCardRow) => {
                   const company = jobCardCompany(relatedJob);
@@ -670,7 +670,7 @@ const RoleDetails = ({
     <div className="flex items-start gap-3">
       {item.icon}
       <div>
-        <p className="text-sm font-medium" style={{ color: '#0b66c3' }}>{item.label}</p>
+        <p className="text-sm font-medium text-primary">{item.label}</p>
         <p className={`font-medium ${item.label === 'Featured Job' ? 'text-yellow-600' : ''}`}>
           {item.value}
           {item.subtext && <span className="text-sm text-muted-foreground ml-1">{item.subtext}</span>}
@@ -682,7 +682,7 @@ const RoleDetails = ({
   return (
     <Card>
       <CardHeader className="pb-3 pt-4 sm:pb-4 sm:pt-5">
-        <CardTitle className="text-lg text-[#0A66C2]">Job Details</CardTitle>
+        <CardTitle className="text-lg text-primary">Job Details</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 pb-4 pt-0 sm:space-y-5 sm:pb-5">
         {salaryDetails.length > 0 && (

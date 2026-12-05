@@ -19,34 +19,34 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 205 61% 16%;
+    --background: 204 45% 98%;
+    --foreground: 209 61% 16%;
 
     --card: 0 0% 100%;
-    --card-foreground: 205 61% 16%;
+    --card-foreground: 209 61% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 205 61% 16%;
+    --popover-foreground: 209 61% 16%;
 
-    --primary: 205 61% 16%;
+    --primary: 209 61% 16%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 205 61% 23%;
+    --primary-glow: 209 61% 24%;
 
-    --secondary: 175 84% 25%;
+    --secondary: 175 84% 32%;
     --secondary-foreground: 0 0% 100%;
-    --secondary-glow: 175 84% 32%;
+    --secondary-glow: 175 84% 38%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 204 35% 95%;
+    --muted-foreground: 215 16% 44%;
 
-    --accent: 199 92% 60%;
-    --accent-foreground: 205 61% 16%;
-    --accent-glow: 199 92% 68%;
+    --accent: 199 93% 60%;
+    --accent-foreground: 209 61% 16%;
+    --accent-glow: 199 93% 68%;
 
     --brand-teal: 175 84% 32%;
-    --brand-amber: 42 89% 61%;
+    --brand-amber: 40 89% 61%;
 
-    --success: 142 76% 36%;
+    --success: 175 84% 32%;
     --success-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -58,53 +58,53 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
 
-    /* Modern SaaS Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(205 61% 16%), hsl(175 84% 25%));
-    --gradient-secondary: linear-gradient(135deg, hsl(205 61% 16%), hsl(175 84% 32%));
-    --gradient-hero: linear-gradient(135deg, hsl(205 61% 16%) 0%, hsl(175 84% 25%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(210 40% 98%), hsl(210 40% 96%));
-    --gradient-mesh: radial-gradient(at 40% 20%, hsl(175 84% 32% / 0.18) 0px, transparent 50%),
-                      radial-gradient(at 80% 0%, hsl(199 92% 60% / 0.16) 0px, transparent 50%),
-                      radial-gradient(at 0% 50%, hsl(205 61% 16% / 0.12) 0px, transparent 50%);
+    /* StemBird restrained brand gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(209 61% 16%), hsl(175 84% 32%));
+    --gradient-secondary: linear-gradient(135deg, hsl(209 61% 16%), hsl(175 84% 32%));
+    --gradient-hero: linear-gradient(135deg, hsl(209 61% 16%) 0%, hsl(175 84% 32%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(204 45% 98%), hsl(204 35% 96%));
+    --gradient-mesh: radial-gradient(at 40% 20%, hsl(175 84% 32% / 0.14) 0px, transparent 50%),
+                      radial-gradient(at 80% 0%, hsl(199 93% 60% / 0.14) 0px, transparent 50%),
+                      radial-gradient(at 0% 50%, hsl(209 61% 16% / 0.10) 0px, transparent 50%);
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(205 61% 16% / 0.08);
-    --shadow-md: 0 4px 6px -1px hsl(205 61% 16% / 0.08), 0 2px 4px -2px hsl(205 61% 16% / 0.08);
-    --shadow-lg: 0 10px 15px -3px hsl(205 61% 16% / 0.08), 0 4px 6px -4px hsl(205 61% 16% / 0.08);
-    --shadow-xl: 0 20px 25px -5px hsl(205 61% 16% / 0.08), 0 8px 10px -6px hsl(205 61% 16% / 0.08);
+    --shadow-sm: 0 1px 2px 0 hsl(209 61% 16% / 0.08);
+    --shadow-md: 0 4px 6px -1px hsl(209 61% 16% / 0.08), 0 2px 4px -2px hsl(209 61% 16% / 0.08);
+    --shadow-lg: 0 10px 15px -3px hsl(209 61% 16% / 0.08), 0 4px 6px -4px hsl(209 61% 16% / 0.08);
+    --shadow-xl: 0 20px 25px -5px hsl(209 61% 16% / 0.08), 0 8px 10px -6px hsl(209 61% 16% / 0.08);
     --shadow-glow: 0 0 20px hsl(175 84% 32% / 0.22);
-    --shadow-glow-accent: 0 0 20px hsl(199 92% 60% / 0.22);
+    --shadow-glow-accent: 0 0 20px hsl(199 93% 60% / 0.22);
   }
 
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    --background: 210 56% 8%;
+    --foreground: 204 45% 98%;
 
-    --card: 222 47% 9%;
-    --card-foreground: 210 40% 98%;
+    --card: 210 52% 11%;
+    --card-foreground: 204 45% 98%;
 
-    --popover: 222 47% 9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 210 52% 11%;
+    --popover-foreground: 204 45% 98%;
 
-    --primary: 199 92% 60%;
-    --primary-foreground: 205 61% 16%;
-    --primary-glow: 199 92% 68%;
+    --primary: 199 93% 60%;
+    --primary-foreground: 209 61% 16%;
+    --primary-glow: 199 93% 68%;
 
-    --secondary: 175 84% 25%;
+    --secondary: 175 84% 32%;
     --secondary-foreground: 0 0% 100%;
-    --secondary-glow: 175 84% 32%;
+    --secondary-glow: 175 84% 40%;
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 210 38% 17%;
+    --muted-foreground: 215 20% 68%;
 
-    --accent: 199 92% 60%;
-    --accent-foreground: 205 61% 16%;
-    --accent-glow: 199 92% 68%;
+    --accent: 199 93% 60%;
+    --accent-foreground: 209 61% 16%;
+    --accent-glow: 199 93% 68%;
 
     --brand-teal: 175 84% 40%;
-    --brand-amber: 42 89% 61%;
+    --brand-amber: 40 89% 61%;
 
-    --success: 142 76% 45%;
+    --success: 175 84% 40%;
     --success-foreground: 0 0% 100%;
 
     --destructive: 0 63% 50%;
@@ -419,11 +419,11 @@ All colors MUST be HSL.
   }
   .kenya-marker-pill {
     fill: hsl(0 0% 100%);
-    stroke: hsl(142 76% 36%);
+    stroke: hsl(175 84% 32%);
     stroke-width: 1.5;
   }
   .kenya-marker-count {
-    fill: hsl(142 72% 26%);
+    fill: hsl(175 84% 25%);
     font-size: 13px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -471,11 +471,11 @@ All colors MUST be HSL.
     outline-color: hsl(175 84% 40%);
   }
   .dark .kenya-marker-pill {
-    fill: hsl(222 47% 14%);
-    stroke: hsl(142 76% 40%);
+    fill: hsl(210 52% 14%);
+    stroke: hsl(175 84% 40%);
   }
   .dark .kenya-marker-count {
-    fill: hsl(142 80% 66%);
+    fill: hsl(199 93% 68%);
   }
   .dark .kenya-marker-label {
     fill: hsl(210 40% 92%);

@@ -83,7 +83,7 @@ export function JobSocialCardTemplate4(data: OgJobCardData) {
   const meta = buildMeta(data);
 
   return (
-    <div style={{ width: `${width}px`, height: `${height}px`, display: 'flex', position: 'relative', overflow: 'hidden', fontFamily: 'Inter', background: 'linear-gradient(160deg, #FFFFFF 0%, #EEF5FF 60%, #E2EEFA 100%)' }}>
+    <div style={{ width: `${width}px`, height: `${height}px`, display: 'flex', position: 'relative', overflow: 'hidden', fontFamily: 'Inter', background: 'linear-gradient(160deg, #FFFFFF 0%, #F7FAFC 65%, #EDF5F8 100%)' }}>
 
       {/* Dot grid top-center */}
       {[0, 1, 2, 3].map((row) =>
@@ -185,8 +185,8 @@ export function JobSocialCardTemplate4(data: OgJobCardData) {
         <div style={{ display: 'flex', alignItems: 'center', gap: `${Math.round(10 * s)}px` }}>
           {data.brandLogoSrc ? <img src={data.brandLogoSrc} alt="" width={Math.round(44 * s)} height={Math.round(44 * s)} style={{ width: `${Math.round(44 * s)}px`, height: `${Math.round(44 * s)}px`, objectFit: 'contain' }} /> : null}
           <div style={{ display: 'flex', fontSize: `${Math.round(26 * s)}px`, fontWeight: 800, letterSpacing: '-0.02em' }}>
-            <span style={{ color: OG_COLORS.primaryBlue }}>Career</span>
-            <span style={{ color: OG_COLORS.accentOrange }}>Sasa</span>
+            <span style={{ color: '#102A43' }}>Stem</span>
+            <span style={{ color: '#0D9488' }}>Bird</span>
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: `${Math.round(14 * s)}px` }}>

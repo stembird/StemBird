@@ -181,9 +181,9 @@ export default function JobTargetingPanel({
   const attachedHeadline = workingCv?.target_jd_text ? targetingHeadline(workingCv.target_jd_text) : '';
 
   return (
-    <div className="rounded-xl border border-[#0A66C2]/20 bg-[#0A66C2]/5 p-3 space-y-3">
+    <div className="rounded-xl border border-secondary/25 bg-secondary/5 p-3 space-y-3">
       <div className="flex flex-wrap items-center justify-start gap-x-2 gap-y-1 text-left">
-        <h3 className="text-sm font-semibold text-[#0A66C2]">Attach a Job?</h3>
+        <h3 className="text-sm font-semibold text-primary">Attach a Job?</h3>
         <div className="flex items-center gap-1.5">
           <Checkbox
             id={targetingToggleId}

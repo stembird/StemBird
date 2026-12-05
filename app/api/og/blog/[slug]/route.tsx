@@ -7,10 +7,11 @@ export const runtime = 'edge';
 export const revalidate = 900;
 
 const COLORS = {
-  primary: '#0b66c3',
-  teal: '#0ea5e9',
-  orange: '#f97316',
-  white: '#ffffff',
+  primary: '#102A43',
+  teal: '#0D9488',
+  amber: '#F4B942',
+  cyan: '#38BDF8',
+  white: '#F7FAFC',
 };
 
 export async function GET(
@@ -18,6 +19,7 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
+  const logoUrl = new URL('/stembird-icon.png', request.url).toString();
   
   try {
     if (!slug) {
@@ -33,7 +35,7 @@ export async function GET(
       .single();
 
     if (error || !post) {
-      return getDefaultImage();
+      return getDefaultImage(logoUrl);
     }
 
     const title = post.title || 'Blog Post';
@@ -123,16 +125,13 @@ export async function GET(
               width: '80px',
               height: '80px',
               borderRadius: '50%',
-              backgroundColor: COLORS.orange,
+              backgroundColor: COLORS.white,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '48px',
-              fontWeight: 'bold',
-              color: 'white',
             }}
           >
-            C
+            <img src={logoUrl} width={64} height={64} />
           </div>
           
           {/* Category Badge - Top Right */}
@@ -143,8 +142,8 @@ export async function GET(
               right: '50px',
               padding: '15px 30px',
               borderRadius: '25px',
-              backgroundColor: COLORS.orange,
-              color: 'white',
+              backgroundColor: COLORS.amber,
+              color: COLORS.primary,
               fontSize: '28px',
               fontWeight: 'bold',
             }}
@@ -215,8 +214,8 @@ export async function GET(
               right: '40px',
               padding: '20px 40px',
               borderRadius: '12px',
-              backgroundColor: COLORS.orange,
-              color: 'white',
+              backgroundColor: COLORS.amber,
+              color: COLORS.primary,
               fontSize: '32px',
               fontWeight: 'bold',
               boxShadow: '0 8px 16px rgba(0, 0, 0, 0.2)',
@@ -236,11 +235,11 @@ export async function GET(
     );
   } catch (error) {
     console.error('Error generating blog OG image:', error);
-    return getDefaultImage();
+    return getDefaultImage(logoUrl);
   }
 }
 
-function getDefaultImage() {
+function getDefaultImage(logoUrl: string) {
   return new ImageResponse(
     (
       <div
@@ -288,16 +287,13 @@ function getDefaultImage() {
             width: '80px',
             height: '80px',
             borderRadius: '50%',
-            backgroundColor: COLORS.orange,
+            backgroundColor: COLORS.white,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '48px',
-            fontWeight: 'bold',
-            color: 'white',
           }}
         >
-          C
+          <img src={logoUrl} width={64} height={64} />
         </div>
         
         <div

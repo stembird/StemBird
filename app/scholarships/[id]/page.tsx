@@ -20,6 +20,7 @@ import ScholarshipFacts from "@/components/ScholarshipFacts";
 import ScholarshipApplySection from "@/components/ScholarshipApplySection";
 import ScholarshipStickyApply from "@/components/ScholarshipStickyApply";
 import SocialShare from "@/components/SocialShare";
+import { SITE_URL } from "@/lib/siteUrl";
 import ServiceAdvertisement from "@/components/ServiceAdvertisement";
 import { AdminEditJobButton } from "@/components/AdminEditJobButton";
 import JobViewTracker from "@/components/JobViewTracker";
@@ -209,7 +210,7 @@ export default async function ScholarshipDetails({
     job.title
   );
   const tags = parseTagsInput(job.tags).slice(0, MAX_JOB_TAGS);
-  const publicUrl = `https://www.careersasa.co.ke${scholarshipPath(job.job_slug || job.id)}`;
+  const publicUrl = `${SITE_URL}${scholarshipPath(job.job_slug || job.id)}`;
 
   return (
     <>

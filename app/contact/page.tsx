@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactPage } from "@/components/ContactPage";
 import { fetchPageContentMap, fetchPageSeo } from "@/lib/fetchPageContent";
+import { resolveSiteUrl } from "@/lib/siteUrl";
 
 const FALLBACK_TITLE = "Contact StemBird | Support for Job Seekers and Employers";
 const FALLBACK_DESCRIPTION =
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: seo?.seo_canonical_url
-      ? { canonical: seo.seo_canonical_url }
+      ? { canonical: resolveSiteUrl(seo.seo_canonical_url) }
       : undefined,
     robots: {
       index: seo?.seo_index !== false,

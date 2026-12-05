@@ -9,6 +9,7 @@
  */
 
 import { OG_FETCH_TIMEOUT_MS, fetchWithTimeout } from '@/lib/ogFetch';
+import { SITE_URL } from '@/lib/siteUrl';
 
 export type JobIndustryModelCategory =
   | 'healthcare'
@@ -585,7 +586,7 @@ async function fetchImageAsDataUrl(url: string): Promise<string | null> {
 export async function loadIndustryModelDataUrl(
   category: JobIndustryModelCategory,
   origin: string,
-  fallbackOrigin = 'https://www.careersasa.co.ke',
+  fallbackOrigin = SITE_URL,
 ): Promise<string | null> {
   const primary = getIndustryModelAbsoluteUrl(category, origin);
   const dataUrl = await fetchImageAsDataUrl(primary);

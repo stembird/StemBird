@@ -186,7 +186,7 @@ export function PageSeoPanel({
               onChange={(e) =>
                 onChange({ ...form, seo_canonical_url: e.target.value })
               }
-              placeholder="https://www.careersasa.co.ke/page-url"
+              placeholder="https://stembird.com/page-url"
               className="mt-2"
               disabled={disabled}
             />

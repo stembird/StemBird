@@ -74,7 +74,7 @@ All job listings now follow this priority:
 
 ## Next Steps
 1. Wait for Vercel to deploy commit 2bdedde
-2. Test on live website (www.careersasa.co.ke)
+2. Test on live website (stembird.com)
 3. Verify badges appear correctly on all pages
 4. Test that featured/promoted jobs are prioritized in listings
 5. Optionally add FeaturedJobsSection component to homepage for dedicated featured jobs section

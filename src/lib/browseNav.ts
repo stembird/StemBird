@@ -1,4 +1,5 @@
 import { Briefcase, Building2, Layers, MapPin } from "lucide-react";
+import { SITE_URL } from "@/lib/siteUrl";
 
 /** Shared Browse Jobs menu links for jobs hubs. */
 export const browseNavLinks = [
@@ -32,8 +33,4 @@ export const browseNavLinks = [
   },
 ] as const;
 
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  process.env.SITE_URL ||
-  "https://stembird.com"
-).replace(/\/$/, "");
+export { SITE_URL };

@@ -5,11 +5,12 @@ import { Providers } from "./providers";
 import { NavigationEvents } from "@/components/NavigationEvents";
 import { Suspense } from "react";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { SITE_URL } from "@/lib/siteUrl";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://stembird.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "StemBird – STEM Careers: Science, Healthcare, Tech, Engineering & Math",
     template: "%s | StemBird"

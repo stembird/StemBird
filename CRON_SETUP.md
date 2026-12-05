@@ -306,10 +306,10 @@ Manual kickoff after deploy:
 export CRON_SECRET="your-secret-here"
 
 curl -X GET -H "Authorization: Bearer $CRON_SECRET" \
-  https://careersasa.co.ke/api/cron/scrape-discover
+  https://stembird.com/api/cron/scrape-discover
 
 curl -X GET -H "Authorization: Bearer $CRON_SECRET" \
-  "https://careersasa.co.ke/api/cron/scrape-process?max=15"
+  "https://stembird.com/api/cron/scrape-process?max=15"
 ```
 
 Or use **Admin → Scraper Sources** → Discover all active / Process queue (10).

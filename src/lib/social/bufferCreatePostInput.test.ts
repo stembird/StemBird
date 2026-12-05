@@ -29,8 +29,8 @@ function assertThrows(fn: () => unknown, match: string) {
 // --- extractFirstUrl ---
 assert(extractFirstUrl('no link here') === null, 'no url → null')
 assert(
-  extractFirstUrl('Apply at https://www.careersasa.co.ke/jobs/nurse') ===
-    'https://www.careersasa.co.ke/jobs/nurse',
+  extractFirstUrl('Apply at https://stembird.com/jobs/nurse') ===
+    'https://stembird.com/jobs/nurse',
   'extracts https url'
 )
 assert(
@@ -53,11 +53,11 @@ assertThrows(
 {
   const input = buildCreatePostVariables({
     channelId: 'ch_li',
-    text: '  We are hiring: Nurse\nApply: https://www.careersasa.co.ke/jobs/nurse  ',
+    text: '  We are hiring: Nurse\nApply: https://stembird.com/jobs/nurse  ',
     mode: 'now',
     service: 'linkedin',
   })
-  assert(input.text === 'We are hiring: Nurse\nApply: https://www.careersasa.co.ke/jobs/nurse', 'trims text')
+  assert(input.text === 'We are hiring: Nurse\nApply: https://stembird.com/jobs/nurse', 'trims text')
   assert(input.channelId === 'ch_li', 'channelId')
   assert(input.mode === 'shareNow', 'shareNow')
   assert(input.schedulingType === 'automatic', 'automatic')
@@ -65,7 +65,7 @@ assertThrows(
   assert(input.needsApproval === false, 'needsApproval false')
   const meta = input.metadata as { linkedin: { linkAttachment: { url: string } } }
   assert(
-    meta.linkedin.linkAttachment.url === 'https://www.careersasa.co.ke/jobs/nurse',
+    meta.linkedin.linkAttachment.url === 'https://stembird.com/jobs/nurse',
     'linkedin linkAttachment fallback when no image'
   )
   assert(input.dueAt === undefined, 'no dueAt on now')
@@ -73,10 +73,10 @@ assertThrows(
 
 // --- LinkedIn with OG graphic: native image asset (LinkedIn ignores OG scrape) ---
 {
-  const og = 'https://www.careersasa.co.ke/api/og/job/nurse?template=5'
+  const og = 'https://stembird.com/api/og/job/nurse?template=5'
   const input = buildCreatePostVariables({
     channelId: 'ch_li',
-    text: 'We are hiring: Nurse\nApply: https://www.careersasa.co.ke/jobs/nurse',
+    text: 'We are hiring: Nurse\nApply: https://stembird.com/jobs/nurse',
     mode: 'now',
     service: 'linkedin',
     mediaUrl: og,
@@ -88,7 +88,7 @@ assertThrows(
   assert(assets[0].image.url === og, 'og image url')
   assert(assets[0].image.metadata?.altText === 'Nurse at Acme — Nairobi', 'alt text from title')
   assert(
-    input.text === 'We are hiring: Nurse\nApply: https://www.careersasa.co.ke/jobs/nurse',
+    input.text === 'We are hiring: Nurse\nApply: https://stembird.com/jobs/nurse',
     'keeps apply url in caption (firstComment is Buffer paid-only)'
   )
   assert(input.metadata === undefined, 'no firstComment or linkAttachment on photo post')
@@ -96,7 +96,7 @@ assertThrows(
 
 // --- Facebook: explicit post type + link card from the caption URL ---
 {
-  const caption = `🚀 We're hiring at Acme!\n\nNurse — Nairobi\n\nApply: https://www.careersasa.co.ke/jobs/nurse`
+  const caption = `🚀 We're hiring at Acme!\n\nNurse — Nairobi\n\nApply: https://stembird.com/jobs/nurse`
   const input = buildCreatePostVariables({
     channelId: 'ch_fb',
     text: caption,
@@ -108,17 +108,17 @@ assertThrows(
   const meta = input.metadata as { facebook: { type: string; linkAttachment?: { url: string } } }
   assert(meta.facebook.type === 'post', 'facebook type is post')
   assert(
-    meta.facebook.linkAttachment?.url === 'https://www.careersasa.co.ke/jobs/nurse',
+    meta.facebook.linkAttachment?.url === 'https://stembird.com/jobs/nurse',
     'facebook linkAttachment from caption url'
   )
 }
 
 // --- Facebook with OG image: native photo (link cards scrape blank on Facebook) ---
 {
-  const og = 'https://www.careersasa.co.ke/og/jobs/nurse.png?template=5'
+  const og = 'https://stembird.com/og/jobs/nurse.png?template=5'
   const input = buildCreatePostVariables({
     channelId: 'ch_fb',
-    text: 'Photo post https://www.careersasa.co.ke/jobs/nurse',
+    text: 'Photo post https://stembird.com/jobs/nurse',
     mode: 'now',
     service: 'Facebook',
     mediaUrl: og,
@@ -137,10 +137,10 @@ assertThrows(
 
 // --- Instagram: OG image is a photo asset + required post type ---
 {
-  const og = 'https://www.careersasa.co.ke/api/og/job/nurse?template=5'
+  const og = 'https://stembird.com/api/og/job/nurse?template=5'
   const input = buildCreatePostVariables({
     channelId: 'ch_ig',
-    text: 'Hiring Nurse\nApply: https://www.careersasa.co.ke/jobs/nurse',
+    text: 'Hiring Nurse\nApply: https://stembird.com/jobs/nurse',
     mode: 'now',
     service: 'instagram',
     mediaUrl: og,
@@ -166,7 +166,7 @@ assertThrows(
 
 // --- LinkedIn without a URL: OG image becomes a photo asset ---
 {
-  const og = 'https://www.careersasa.co.ke/api/og/job/nurse?template=5'
+  const og = 'https://stembird.com/api/og/job/nurse?template=5'
   const input = buildCreatePostVariables({
     channelId: 'ch_li',
     text: 'We are hiring: Nurse in Nairobi',
@@ -207,11 +207,11 @@ assertThrows(
 {
   const job = { id: 'uuid-1', job_slug: 'nurse-nairobi', slug: null }
   assert(
-    jobUrl(job) === 'https://www.careersasa.co.ke/jobs/nurse-nairobi',
+    jobUrl(job) === 'https://stembird.com/jobs/nurse-nairobi',
     'jobUrl uses slug'
   )
   const og = jobOgImageUrl(job)
-  assert(og.startsWith('https://www.careersasa.co.ke/og/jobs/nurse-nairobi.png?template='), 'og png path')
+  assert(og.startsWith('https://stembird.com/og/jobs/nurse-nairobi.png?template='), 'og png path')
   assert(/[?&]template=[245]$/.test(og), 'accepted share template')
 }
 

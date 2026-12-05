@@ -13,6 +13,7 @@
 
 import { callAI, hasAIConfigured } from '@/lib/aiProviders'
 import { buildShareOgImageFilePath } from '@/lib/ogTemplateCatalog'
+import { SITE_URL } from '@/lib/siteUrl'
 import type { SocialPlatform } from './types'
 
 export interface JobForCopy {
@@ -60,10 +61,7 @@ export const PLATFORM_SPECS: Record<SocialPlatform, PlatformSpec> = {
   instagram: { label: 'Instagram', maxLength: 2200, usesMedia: true },
 }
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  process.env.SITE_URL ||
-  'https://www.careersasa.co.ke'
+export { SITE_URL }
 
 export function jobUrl(job: { job_slug?: string | null; slug?: string | null; id: string }): string {
   const slug = job.job_slug ?? job.slug ?? job.id
@@ -441,7 +439,7 @@ const PLATFORM_PROMPTS: Record<SocialPlatform, string> = {
 
 export function systemPromptFor(platform: SocialPlatform): string {
   return [
-    'You write social media posts for StemBird (careersasa.co.ke), a Kenyan jobs platform.',
+    'You write social media posts for StemBird (stembird.com), a Kenyan jobs platform.',
     `Platform: ${PLATFORM_SPECS[platform].label}. Style: ${PLATFORM_PROMPTS[platform]}`,
     'STRICT RULES:',
     '- Use ONLY the facts in the JSON block. Never invent salary, qualifications, benefits, employer details, deadlines, or locations.',

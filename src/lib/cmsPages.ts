@@ -1,4 +1,4 @@
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://stembird.com").replace(/\/$/, "");
+import { SITE_URL } from './siteUrl'
 
 export type CmsPage = {
   slug: string;

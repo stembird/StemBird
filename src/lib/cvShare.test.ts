@@ -24,7 +24,7 @@ import {
 {
   const token = 'a'.repeat(32);
   assert.equal(buildPublicCvPath(token), `/cv/${token}`);
-  assert.equal(buildPublicCvUrl(token, 'https://www.careersasa.co.ke/'), `https://www.careersasa.co.ke/cv/${token}`);
+  assert.equal(buildPublicCvUrl(token, 'https://stembird.com/'), `https://stembird.com/cv/${token}`);
   assert.equal(buildPublicCvUrl(token), `/cv/${token}`);
 }
 

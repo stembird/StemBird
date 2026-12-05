@@ -169,7 +169,7 @@ export function JobSocialCardTemplate5(data: OgJobCardData) {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: `${Math.round(6 * s)}px`, color: OG_COLORS.primaryBlue, fontSize: `${Math.round(16 * s)}px`, fontWeight: 700 }}>
           <GlobeIcon s={s} color={OG_COLORS.primaryBlue} />
-          <span>careersasa.co.ke</span>
+          <span>stembird.com</span>
         </div>
       </div>
     </div>

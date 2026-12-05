@@ -58,27 +58,27 @@ console.log('=' .repeat(80));
 const testCases = [
   {
     name: 'Facebook Mobile with fbclid',
-    url: 'https://careersasa.co.ke/jobs/technician-home-appliances?fbclid=ABC123',
+    url: 'https://stembird.com/jobs/technician-home-appliances?fbclid=ABC123',
     userAgent: 'Mozilla/5.0 (Linux; Android 10; SM-G973F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.120 Mobile Safari/537.36 [FBAN/FB4A;FBAV/325.0.0.34.120;]'
   },
   {
     name: 'Facebook Mobile with multiple params',
-    url: 'https://careersasa.co.ke/jobs/technician-home-appliances?fbclid=ABC&utm_source=facebook',
+    url: 'https://stembird.com/jobs/technician-home-appliances?fbclid=ABC&utm_source=facebook',
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 14_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/325.0;]'
   },
   {
     name: 'Regular browser with fbclid',
-    url: 'https://careersasa.co.ke/jobs/technician-home-appliances?fbclid=ABC123',
+    url: 'https://stembird.com/jobs/technician-home-appliances?fbclid=ABC123',
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
   },
   {
     name: 'Clean URL (no params)',
-    url: 'https://careersasa.co.ke/jobs/technician-home-appliances',
+    url: 'https://stembird.com/jobs/technician-home-appliances',
     userAgent: 'Mozilla/5.0 (Linux; Android 10; SM-G973F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.120 Mobile Safari/537.36 [FBAN/FB4A;FBAV/325.0.0.34.120;]'
   },
   {
     name: 'Jobs listing page (should not redirect)',
-    url: 'https://careersasa.co.ke/jobs?fbclid=ABC123',
+    url: 'https://stembird.com/jobs?fbclid=ABC123',
     userAgent: 'Mozilla/5.0 (Linux; Android 10; SM-G973F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.120 Mobile Safari/537.36 [FBAN/FB4A;FBAV/325.0.0.34.120;]'
   }
 ];

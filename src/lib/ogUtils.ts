@@ -3,6 +3,7 @@
  */
 
 import { buildShareOgImagePath } from '@/lib/ogTemplateCatalog';
+import { SITE_URL } from '@/lib/siteUrl';
 
 /**
  * Generate the URL for a job's Open Graph thumbnail.
@@ -15,7 +16,7 @@ export const getJobThumbnailUrl = (jobId: string): string => {
     return path;
   }
 
-  return `https://www.careersasa.co.ke${path}`;
+  return `${SITE_URL}${path}`;
 };
 
 /**
@@ -26,5 +27,5 @@ export const getDefaultThumbnailUrl = (): string => {
     return '/og-image.svg';
   }
 
-  return 'https://www.careersasa.co.ke/og-image.svg';
+  return `${SITE_URL}/og-image.svg`;
 };

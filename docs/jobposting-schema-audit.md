@@ -158,9 +158,9 @@
 
 | URL | Type | Result |
 |---|---|---|
-| `https://www.careersasa.co.ke/jobs/senior-relationship-manager-energy` | Scraped, live (posted 2026-08-15) | `JobPosting` present but **only in flight payload**, not raw HTML. `datePosted` ✓, `validThrough` 2026-08-21 ✓, `employmentType` ✓, `baseSalary` correctly omitted (estimated) ✓, `experienceRequirements:"7 years"` ✗, `jobLocationType:"ON_SITE"` ✗, `streetAddress:"Nairobi, Kenya"` ⚠, logo hotlinks MyJobMag CDN ⚠ |
-| `https://www.careersasa.co.ke/jobs/team-leader-fibre-thika-nairobi-region` | Manual, live | `validThrough` = fabricated now+30d (DB null) ✗, `jobLocation.address` = "Kenya" × 4 ✗, `educationRequirements` free text ✗, `experienceRequirements:"2 years"` ✗, logo = gstatic favicon ⚠ |
-| `https://www.careersasa.co.ke/jobs/key-stage-2-teacher` | Manual, **expired** (2026-07-27) | Still emits `JobPosting` markup with past `validThrough` → Google drops it on recrawl |
+| `https://stembird.com/jobs/senior-relationship-manager-energy` | Scraped, live (posted 2026-08-15) | `JobPosting` present but **only in flight payload**, not raw HTML. `datePosted` ✓, `validThrough` 2026-08-21 ✓, `employmentType` ✓, `baseSalary` correctly omitted (estimated) ✓, `experienceRequirements:"7 years"` ✗, `jobLocationType:"ON_SITE"` ✗, `streetAddress:"Nairobi, Kenya"` ⚠, logo hotlinks MyJobMag CDN ⚠ |
+| `https://stembird.com/jobs/team-leader-fibre-thika-nairobi-region` | Manual, live | `validThrough` = fabricated now+30d (DB null) ✗, `jobLocation.address` = "Kenya" × 4 ✗, `educationRequirements` free text ✗, `experienceRequirements:"2 years"` ✗, logo = gstatic favicon ⚠ |
+| `https://stembird.com/jobs/key-stage-2-teacher` | Manual, **expired** (2026-07-27) | Still emits `JobPosting` markup with past `validThrough` → Google drops it on recrawl |
 | `public/sitemap.xml` / `sitemap-0.xml` | — | **Stale since 2026-03-11**; contains job URLs from Oct 2025–Mar 2026; no April–August jobs; `lastmod` values are old → no recrawl signal |
 | Production Supabase (`jobs` table) | — | 2,377 active; 1,378 estimated-salary; 832 no salary; 2,283 ON_SITE; 502 past `valid_through`; 88 null `valid_through`; 110 null `employment_type`; 104 free-text education; 0 null description/date_posted |
 

@@ -15,7 +15,7 @@ import { extractDomain, lookupBrand } from './companyLogo';
 import { lookupOfficialLogo } from './officialCompanyLogos';
 import { normalizeHostname } from './domainVerification';
 
-const UA = 'Mozilla/5.0 (compatible; careersasa-bot/1.0; +https://careersasa.co.ke)';
+const UA = 'Mozilla/5.0 (compatible; careersasa-bot/1.0; +https://stembird.com)';
 
 // Generic gstatic "unknown domain" placeholder is 726B / 16×16.
 // Real logos can be ~900–1400B (e.g. INTERFELK 48×48 JPEG ≈ 1086B).

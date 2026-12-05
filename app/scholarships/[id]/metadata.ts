@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { buildLocationString } from "@/lib/textUtils";
 import { buildShareOgImagePath } from "@/lib/ogTemplateCatalog";
+import { SITE_URL } from "@/lib/siteUrl";
 import { getSupabaseAnonKey, getSupabaseUrl } from "@/lib/supabaseEnv";
 import { isUuid, throwIfSupabaseError } from "@/lib/supabaseRead";
 import { isMissingListingKindColumnError, isScholarshipRow } from "@/lib/listingKind";
@@ -110,9 +111,8 @@ export async function generateScholarshipMetadata(id: string): Promise<Metadata>
     isRemote ? " — Remote (Kenya)" : ` in ${locationPart}`
   }. Eligibility, award details, and how to apply on StemBird.`;
 
-  const siteUrl = "https://www.careersasa.co.ke";
-  const thumbnailUrl = `${siteUrl}${buildShareOgImagePath(id)}`;
-  const url = `${siteUrl}/scholarships/${job.job_slug || job.id || id}`;
+  const thumbnailUrl = `${SITE_URL}${buildShareOgImagePath(id)}`;
+  const url = `${SITE_URL}/scholarships/${job.job_slug || job.id || id}`;
   const imageAlt = `${titleText}${companyName ? ` at ${companyName}` : ""}`;
 
   return {

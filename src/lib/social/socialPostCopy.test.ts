@@ -57,7 +57,7 @@ assert.equal(hasLookingForOpening('Looking forward to your application.'), false
 
 {
   const rewritten = rewriteLookingForOpening(
-    'Looking for a new opportunity?\n\nAcme Ltd is hiring a Sales Executive in Nairobi.\n\nApply: https://www.careersasa.co.ke/jobs/sales-executive-nairobi',
+    'Looking for a new opportunity?\n\nAcme Ltd is hiring a Sales Executive in Nairobi.\n\nApply: https://stembird.com/jobs/sales-executive-nairobi',
     job
   )
   assert.equal(hasLookingForOpening(rewritten), false)
@@ -74,7 +74,7 @@ assert.equal(hasLookingForOpening('Looking forward to your application.'), false
 
 {
   const rewritten = rewriteLookingForOpening(
-    "🚀 Are you looking for a Sales Executive role?\n\nKey requirements:\n- 2 years experience\n\nApply now 👉 https://www.careersasa.co.ke/jobs/sales-executive-nairobi",
+    "🚀 Are you looking for a Sales Executive role?\n\nKey requirements:\n- 2 years experience\n\nApply now 👉 https://stembird.com/jobs/sales-executive-nairobi",
     job
   )
   assert.equal(hasLookingForOpening(rewritten), false)

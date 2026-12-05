@@ -14,11 +14,7 @@ import {
   ALL_INDUSTRIES_IMAGE,
   getIndustryCardImage,
 } from "@/lib/industryCardImages";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  process.env.SITE_URL ||
-  "https://www.careersasa.co.ke";
+import { SITE_URL } from "@/lib/siteUrl";
 
 export const revalidate = 300;
 

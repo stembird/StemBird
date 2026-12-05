@@ -18,7 +18,7 @@ import { createServiceRoleClient } from '@/lib/supabaseServiceClient';
  * }
  *
  * Setup: Go to Resend Dashboard > Webhooks > Add webhook
- * URL: https://careersasa.co.ke/api/emails/webhooks/resend
+ * URL: https://stembird.com/api/emails/webhooks/resend
  * Events: email.bounced, email.complained, email.delivered, email.opened
  */
 

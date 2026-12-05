@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { SITE_URL } from "@/lib/siteUrl";
 import {
   sendApplicationConfirmation,
   sendApplicationStatusUpdate,
@@ -23,7 +24,7 @@ const STATUS_CONFIG: Record<string, { color: string; class: string }> = {
 
 function getSiteUrl(): string {
   if (typeof window !== 'undefined') return window.location.origin;
-  return process.env.NEXT_PUBLIC_SITE_URL || 'https://careersasa.co.ke';
+  return SITE_URL;
 }
 
 // Create and send new application notification to employer

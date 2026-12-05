@@ -7,6 +7,7 @@ import {
   sendProfileCompletionNudge,
   sendJobExpiryWarning,
 } from '@/lib/email';
+import { SITE_URL } from '@/lib/siteUrl';
 
 /**
  * GET /api/cron/email-automations
@@ -230,7 +231,7 @@ async function runIncompleteApplication(
     .in('id', jobIds);
 
   const jobMap = new Map((jobs || []).map(j => [j.id, j.title]));
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careersasa.co.ke';
+  const siteUrl = SITE_URL;
 
   let sent = 0, skipped = 0, errors = 0;
 
@@ -301,7 +302,7 @@ async function runJobExpiryWarning(
 
   const { data: users } = await supabase.auth.admin.listUsers();
   const allUsers = users?.users || [];
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careersasa.co.ke';
+  const siteUrl = SITE_URL;
 
   let sent = 0, skipped = 0, errors = 0;
 

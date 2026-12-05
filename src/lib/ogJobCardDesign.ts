@@ -4,6 +4,7 @@
  */
 
 import { OG_FETCH_TIMEOUT_MS, fetchWithTimeout } from '@/lib/ogFetch';
+import { SITE_URL } from '@/lib/siteUrl';
 
 export const OG_COLORS = {
   /** StemBird primary — LinkedIn / corporate blue family */
@@ -144,7 +145,7 @@ export type OgJobCardData = {
 export async function loadPublicAssetDataUrl(
   path: string,
   origin: string,
-  fallbackOrigin = 'https://www.careersasa.co.ke',
+  fallbackOrigin = SITE_URL,
 ): Promise<string | null> {
   const bases = [origin.replace(/\/$/, ''), fallbackOrigin.replace(/\/$/, '')];
   const unique = [...new Set(bases)];

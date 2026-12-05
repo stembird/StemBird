@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { createClient } from '@supabase/supabase-js';
 import { buildLocationString } from '@/lib/textUtils';
 import { buildShareOgImagePath } from '@/lib/ogTemplateCatalog';
+import { SITE_URL } from '@/lib/siteUrl';
 import { getSupabaseAnonKey, getSupabaseUrl } from '@/lib/supabaseEnv';
 import { isUuid, throwIfSupabaseError } from '@/lib/supabaseRead';
 import { isMissingListingKindColumnError, isScholarshipRow } from '@/lib/listingKind';
@@ -116,10 +117,9 @@ export async function generateJobMetadata(id: string): Promise<Metadata> {
       ? `${jobTitle}${isScholarship ? ' scholarship' : ' job'}${companyName ? ` at ${companyName}` : ''} — Remote (Kenya). Apply now on StemBird.`
       : `${jobTitle}${isScholarship ? ' scholarship' : ' job'}${companyName ? ` at ${companyName}` : ''} in ${locationPart}. Apply now on StemBird.`;
 
-    const siteUrl = 'https://www.careersasa.co.ke';
     // Same .png URL Buffer warms before Facebook scrapes the link card.
-    const thumbnailUrl = `${siteUrl}${buildShareOgImagePath(id)}`;
-    const url = `${siteUrl}/${pathPrefix}/${job.job_slug || job.id || id}`;
+    const thumbnailUrl = `${SITE_URL}${buildShareOgImagePath(id)}`;
+    const url = `${SITE_URL}/${pathPrefix}/${job.job_slug || job.id || id}`;
     const imageAlt = `${jobTitle}${companyName ? ` at ${companyName}` : ''}`;
     
     return {

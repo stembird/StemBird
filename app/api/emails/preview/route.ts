@@ -5,6 +5,7 @@ import {
   POPUP_NEWSLETTER_WELCOME_SLUG,
   renderEmailTemplate,
 } from '@/lib/emailTemplates';
+import { SITE_URL } from '@/lib/siteUrl';
 
 /**
  * GET /api/emails/preview?template=welcome
@@ -16,7 +17,7 @@ import {
  */
 
 function getSiteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || 'https://careersasa.co.ke';
+  return SITE_URL;
 }
 
 function escapeHtml(str: string): string {

@@ -23,7 +23,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Discover BrighterMonday job URLs from listing pages 1-5\nconst base = 'https://www.brightermonday.co.ke/jobs';\nconst pageUrls = [base, ...Array.from({ length: 4 }, (_, i) => `${base}?page=${i + 2}`)];\nconst headers = {\n  'User-Agent': 'Mozilla/5.0 (compatible; ChemistryLensBot/1.0; +https://careersasa.co.ke)',\n  'Accept': 'text/html,application/xhtml+xml',\n};\n\nconst seen = new Set();\nfor (const url of pageUrls) {\n  const response = await this.helpers.httpRequest({\n    method: 'GET',\n    url,\n    headers,\n    timeout: 30000,\n    returnFullResponse: false,\n  });\n  const html = typeof response === 'string' ? response : String(response);\n  const pattern = /\\/listings\\/[a-z0-9-]+/gi;\n  let match;\n  while ((match = pattern.exec(html)) !== null) {\n    seen.add('https://www.brightermonday.co.ke' + match[0]);\n  }\n}\n\nconst jobs = Array.from(seen).map(jobUrl => ({ json: { jobUrl } }));\nconsole.log(`Discovered ${jobs.length} unique BrighterMonday jobs from ${pageUrls.length} pages`);\nreturn jobs;\n"
+        "jsCode": "// Discover BrighterMonday job URLs from listing pages 1-5\nconst base = 'https://www.brightermonday.co.ke/jobs';\nconst pageUrls = [base, ...Array.from({ length: 4 }, (_, i) => `${base}?page=${i + 2}`)];\nconst headers = {\n  'User-Agent': 'Mozilla/5.0 (compatible; ChemistryLensBot/1.0; +https://stembird.com)',\n  'Accept': 'text/html,application/xhtml+xml',\n};\n\nconst seen = new Set();\nfor (const url of pageUrls) {\n  const response = await this.helpers.httpRequest({\n    method: 'GET',\n    url,\n    headers,\n    timeout: 30000,\n    returnFullResponse: false,\n  });\n  const html = typeof response === 'string' ? response : String(response);\n  const pattern = /\\/listings\\/[a-z0-9-]+/gi;\n  let match;\n  while ((match = pattern.exec(html)) !== null) {\n    seen.add('https://www.brightermonday.co.ke' + match[0]);\n  }\n}\n\nconst jobs = Array.from(seen).map(jobUrl => ({ json: { jobUrl } }));\nconsole.log(`Discovered ${jobs.length} unique BrighterMonday jobs from ${pageUrls.length} pages`);\nreturn jobs;\n"
       },
       "id": "discover-jobs",
       "name": "Discover Jobs",
@@ -63,7 +63,7 @@
           "parameters": [
             {
               "name": "User-Agent",
-              "value": "Mozilla/5.0 (compatible; ChemistryLensBot/1.0; +https://careersasa.co.ke)"
+              "value": "Mozilla/5.0 (compatible; ChemistryLensBot/1.0; +https://stembird.com)"
             },
             {
               "name": "Accept",

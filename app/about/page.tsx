@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import { Building2, Users, Target, Heart, GraduationCap, Award } from "lucide-react";
 import { fetchPageContentMap, fetchPageSeo } from "@/lib/fetchPageContent";
 import { getContentValue } from "@/lib/pageContent";
+import { resolveSiteUrl } from "@/lib/siteUrl";
 
 const FALLBACK_TITLE =
   "About StemBird - Kenya's Fastest Path from Job Search to Job Offer";
@@ -18,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: seo?.seo_canonical_url
-      ? { canonical: seo.seo_canonical_url }
+      ? { canonical: resolveSiteUrl(seo.seo_canonical_url) }
       : undefined,
     robots: {
       index: seo?.seo_index !== false,

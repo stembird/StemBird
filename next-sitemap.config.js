@@ -1,6 +1,12 @@
 /** @type {import('next-sitemap').IConfig} */
+const configuredSiteUrl = process.env.SITE_URL || 'https://stembird.com';
+const configuredSiteHost = new URL(configuredSiteUrl).hostname.toLowerCase();
+const siteUrl = ['careersasa.co.ke', 'www.careersasa.co.ke'].includes(configuredSiteHost)
+  ? 'https://stembird.com'
+  : configuredSiteUrl.replace(/\/$/, '');
+
 export default {
-  siteUrl: process.env.SITE_URL || 'https://www.careersasa.co.ke',
+  siteUrl,
   generateRobotsTxt: true,
   exclude: [
     '/api/*',

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient';
 import { sendWeeklyDigest } from '@/lib/email';
+import { SITE_URL } from '@/lib/siteUrl';
 
 /**
  * GET /api/cron/weekly-digest
@@ -64,7 +65,7 @@ export async function GET(request: NextRequest) {
       .order('created_at', { ascending: false })
       .limit(5);
 
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careersasa.co.ke';
+    const siteUrl = SITE_URL;
     const tips = (blogPosts || []).map(p => ({
       title: p.title,
       url: `${siteUrl}/blog/${p.slug}`,

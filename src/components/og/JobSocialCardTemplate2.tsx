@@ -703,7 +703,7 @@ export function JobSocialCardTemplate2(data: OgJobCardData) {
           }}
         >
           <GlobeIcon size={Math.round(21 * s)} />
-          <span>careersasa.co.ke</span>
+          <span>stembird.com</span>
         </div>
       </div>
     </div>

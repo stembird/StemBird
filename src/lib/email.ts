@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { supabase } from '@/integrations/supabase/client';
+import { SITE_URL } from '@/lib/siteUrl';
 
 // Initialize Resend client (server-side only)
 let resendClient: Resend | null = null;
@@ -19,7 +20,7 @@ function getFromEmail(): string {
 }
 
 function getSiteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || 'https://careersasa.co.ke';
+  return SITE_URL;
 }
 
 // =====================================================

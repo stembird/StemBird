@@ -11,7 +11,7 @@
  */
 
 const UA =
-  'Mozilla/5.0 (compatible; StemBirdBot/1.0; +https://careersasa.co.ke)';
+  'Mozilla/5.0 (compatible; StemBirdBot/1.0; +https://stembird.com)';
 
 /** Status codes that still prove a host exists (bot-blocked / method-not-allowed). */
 const ALIVE_STATUSES = new Set([401, 403, 405, 429, 503]);

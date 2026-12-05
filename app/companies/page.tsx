@@ -5,11 +5,7 @@ import { IndustryCardsGrid } from "@/components/IndustryCard";
 import { getCompanyDirectoryDataOrEmpty } from "@/lib/companyDirectory";
 import { fetchPageContentMap, fetchPageSeo } from "@/lib/fetchPageContent";
 import { getContentValue } from "@/lib/pageContent";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  process.env.SITE_URL ||
-  "https://www.careersasa.co.ke";
+import { resolveSiteUrl, SITE_URL } from "@/lib/siteUrl";
 
 export const revalidate = 300;
 
@@ -19,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     seo?.seo_meta_description ||
     "Browse Kenyan employers by industry on StemBird. Pick a sector to see company profiles and open jobs.";
-  const url = (seo?.seo_canonical_url || `${SITE_URL.replace(/\/$/, "")}/companies`);
+  const url = resolveSiteUrl(seo?.seo_canonical_url || `${SITE_URL}/companies`);
 
   return {
     title,

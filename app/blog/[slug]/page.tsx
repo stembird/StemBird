@@ -26,6 +26,7 @@ import {
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SITE_URL } from "@/lib/siteUrl";
 
 interface BlogPost {
   id: string;
@@ -150,8 +151,8 @@ export default function BlogPostPage() {
     );
   }
 
-  const ogImageUrl = `https://www.careersasa.co.ke/api/og/blog/${slug}`;
-  const pageUrl = `https://www.careersasa.co.ke/blog/${slug}`;
+  const ogImageUrl = `${SITE_URL}/api/og/blog/${slug}`;
+  const pageUrl = `${SITE_URL}/blog/${slug}`;
   const readingTime = post.reading_time ?? estimateReadingTime(post.content || "");
   const shareText = encodeURIComponent(`${post.title} - StemBird Blog`);
   const shareUrl = encodeURIComponent(pageUrl);

@@ -13,6 +13,7 @@ import JobDetailsHeader from "@/components/JobDetailsHeader";
 import JobStructuredData from "@/components/JobStructuredData";
 import ApplySection from "@/components/ApplySection";
 import SocialShare from "@/components/SocialShare";
+import { SITE_URL } from "@/lib/siteUrl";
 import ServiceAdvertisement from "@/components/ServiceAdvertisement";
 import { AdminEditJobButton } from "@/components/AdminEditJobButton";
 import JobViewTracker from "@/components/JobViewTracker";
@@ -404,7 +405,7 @@ export default async function JobDetails({ params }: { params: Promise<{ id: str
                 </div>
                 <div className="mt-2.5 flex justify-end gap-2">
                   <SocialShare 
-                    url={`https://www.careersasa.co.ke/jobs/${job.job_slug || job.id}`}
+                    url={`${SITE_URL}/jobs/${job.job_slug || job.id}`}
                     title={`${job.title} at ${job.companies?.name || job.company || 'Company'} - StemBird`}
                     description={job.description?.replace(/<[^>]*>/g, '').substring(0, 160)}
                   />

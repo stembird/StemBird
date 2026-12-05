@@ -60,7 +60,7 @@ interface TaleoSearchResponse {
   }
 }
 
-const UA = 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)'
+const UA = 'Mozilla/5.0 (compatible; stembird-scraper/1.0)'
 const MAX_PAGES = 10
 
 function withTimeout(ms: number): AbortSignal {

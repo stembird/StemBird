@@ -204,7 +204,7 @@ export async function GET(
               fontWeight: 'bold',
             }}
           >
-            StemBird.co.ke — Career Insights
+            stembird.com — Career Insights
           </div>
           
           {/* Read More CTA - Bottom Right */}

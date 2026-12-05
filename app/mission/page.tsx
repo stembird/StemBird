@@ -4,8 +4,9 @@ import MobileNav from "@/components/MobileNav";
 import { Rocket, Eye, Lightbulb, TrendingUp, Users, Building2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Our Mission - Kenya's Fastest Path from Job Search to Job Offer | StemBird",
-  description: "StemBird's mission: end the broken job search cycle in Kenya by using AI matching, free career tools, and verified listings so every qualified Kenyan lands interviews, not rejection silence.",
+  title: "Our Mission | StemBird",
+  description:
+    "StemBird helps professionals across science, healthcare, technology, engineering, and mathematics discover opportunities and helps employers connect with candidates across Kenya.",
 };
 
 export default function MissionPage() {
@@ -22,7 +23,7 @@ export default function MissionPage() {
               Our Mission
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              End the cycle of 200 applications and zero callbacks for every Kenyan professional
+              Help STEM professionals and employers across Kenya find better ways to connect.
             </p>
           </div>
 
@@ -33,7 +34,7 @@ export default function MissionPage() {
             </div>
             <h2 className="text-3xl font-bold text-foreground">The Problem We're Solving</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Every day, thousands of qualified Kenyans send applications into a void. CVs are filtered out by keyword algorithms that don't understand skills. Employers receive hundreds of applicants but struggle to find the right fit. The result? Months of unemployment for talented people and months of unfilled roles for growing companies. StemBird exists to end this waste, for both sides.
+              Professionals across STEM can find it difficult to identify roles that fit their skills, while employers need clearer ways to reach relevant candidates. StemBird brings opportunities and talent together across science, healthcare, technology, engineering, and mathematics.
             </p>
           </section>
 
@@ -46,7 +47,7 @@ export default function MissionPage() {
               <h2 className="text-3xl font-bold text-primary">Where We're Going</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              We envision a Kenya where no qualified professional is invisible to employers, and no employer wastes months on the wrong candidates. A Kenya where a fresh graduate in Kisumu has the same access to opportunity as an executive in Nairobi. Where getting hired is measured in days, not months. StemBird is building that future, one AI-matched connection at a time.
+              We envision a Kenya where professionals can make their skills visible and employers can connect with talent across the country. StemBird aims to make useful career opportunities and hiring tools easier to access, from Kisumu to Nairobi and beyond.
             </p>
           </section>
 
@@ -58,9 +59,9 @@ export default function MissionPage() {
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
                   <Lightbulb className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold text-foreground">AI That Matches Skills, Not Keywords</h3>
+                <h3 className="text-xl font-semibold text-foreground">Skills Beyond Job Titles</h3>
                 <p className="text-muted-foreground">
-                  Most job boards match exact words. Our AI understands that a project manager who led a 15-person team is qualified for a "Team Lead" role, even if the words don't match. This is why our users get 3x more interview callbacks.
+                  Explore opportunities using role, skills, industry, and location, and describe the experience needed when sharing a job.
                 </p>
               </div>
 
@@ -80,7 +81,7 @@ export default function MissionPage() {
                 </div>
                 <h3 className="text-xl font-semibold text-foreground">Opportunity in Every County</h3>
                 <p className="text-muted-foreground">
-                  Jobs shouldn't only exist in Nairobi. Our platform covers all 47 counties, with county-specific filters, so a nurse in Kilifi or a teacher in Turkana can find opportunities near home.
+                  Use county filters to explore opportunities across Kenya, including roles outside the largest cities.
                 </p>
               </div>
 
@@ -88,9 +89,9 @@ export default function MissionPage() {
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
                   <Building2 className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold text-foreground">Hire in Days, Not Months</h3>
+                <h3 className="text-xl font-semibold text-foreground">Clearer Hiring</h3>
                 <p className="text-muted-foreground">
-                  Employers don't need 500 applicants. They need 5 qualified ones. We pre-screen candidates so employers see only people who fit the role, cutting time-to-hire from months to days.
+                  Employers can share role requirements and review applications from professionals interested in their opportunities.
                 </p>
               </div>
             </div>
@@ -103,14 +104,14 @@ export default function MissionPage() {
               <div className="bg-gradient-to-r from-primary/5 to-transparent border-l-4 border-primary p-6 rounded-r-lg">
                 <h3 className="text-lg font-semibold text-foreground mb-2">To Job Seekers</h3>
                 <p className="text-muted-foreground">
-                  We will never charge you to find a job. We will match you to roles you'll actually get, alert you the moment they're posted, and give you free tools to make your application impossible to ignore.
+                  We provide tools to explore STEM opportunities, prepare application materials, and follow roles that fit your interests.
                 </p>
               </div>
 
               <div className="bg-gradient-to-r from-secondary/5 to-transparent border-l-4 border-secondary p-6 rounded-r-lg">
                 <h3 className="text-lg font-semibold text-foreground mb-2">To Employers</h3>
                 <p className="text-muted-foreground">
-                  We will send you qualified candidates, not a flood of unqualified applicants. Your first 3 job posts are free. We want you to see the difference before you pay a shilling.
+                  We provide tools to present opportunities clearly and review applications from interested professionals.
                 </p>
               </div>
 
@@ -127,7 +128,7 @@ export default function MissionPage() {
           <section className="bg-card border border-border rounded-lg p-8 text-center space-y-4">
             <h2 className="text-2xl font-bold text-primary">Ready to See the Difference?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Join free. Get matched to jobs that fit your skills. Land your next interview. That's not a slogan. That's what happens on StemBird every day.
+              Explore STEM opportunities or share a role with professionals across Kenya.
             </p>
           </section>
         </div>

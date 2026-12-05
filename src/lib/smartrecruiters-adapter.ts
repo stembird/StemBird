@@ -83,7 +83,7 @@ export async function discoverSmartRecruitersJobs(
     const response = await fetch(`${LIST_API(config.slug)}?${params}`, {
       headers: {
         Accept: 'application/json',
-        'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
       },
       signal: AbortSignal.timeout(12_000),
     })
@@ -119,7 +119,7 @@ export async function fetchSmartRecruitersJobDetails(
   const response = await fetch(DETAIL_API(slug, postingId), {
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
     },
     signal: abortAfter(DETAIL_FETCH_TIMEOUT_MS),
   })

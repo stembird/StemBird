@@ -16,7 +16,14 @@ function getResendClient(): Resend {
 }
 
 function getFromEmail(): string {
-  return process.env.RESEND_FROM_EMAIL || 'info@careersasa.co.ke';
+  const configuredEmail = process.env.RESEND_FROM_EMAIL?.trim();
+  if (!configuredEmail) return 'info@stembird.com';
+
+  const address = configuredEmail.match(/<([^<>]+)>/)?.[1] || configuredEmail;
+  if (!address.toLowerCase().endsWith('@stembird.com')) {
+    throw new Error('RESEND_FROM_EMAIL must use a stembird.com address');
+  }
+  return configuredEmail;
 }
 
 function getSiteUrl(): string {

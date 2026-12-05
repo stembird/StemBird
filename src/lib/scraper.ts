@@ -220,10 +220,10 @@ export function extractJobDetails(
   }
 }
 
-// ─── Normalize to careersasa schema ─────────────────────────────────────────
+// ─── Normalize to stembird schema ─────────────────────────────────────────
 
 /**
- * Maps raw scraped data to the careersasa jobs table schema.
+ * Maps raw scraped data to the stembird jobs table schema.
  * Handles employment type enum, location splitting, salary parsing, etc.
  */
 export function normalizeJob(

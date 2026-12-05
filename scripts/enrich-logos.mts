@@ -11,7 +11,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-const UA = 'Mozilla/5.0 (compatible; careersasa-logo-bot/1.0)';
+const UA = 'Mozilla/5.0 (compatible; stembird-logo-bot/1.0)';
 // Generic gstatic "unknown domain" placeholder is exactly 726B / 16×16.
 // Real logos can be as small as ~900B (e.g. INTERFELK 48×48 JPEG = 1086B).
 const MIN_IMAGE_BYTES = 850;

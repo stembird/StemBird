@@ -107,7 +107,7 @@ export default function CookiesPage() {
                 If you have any questions about our use of cookies, please contact us at:
               </p>
               <p className="text-muted-foreground">
-                Email: privacy@careersasa.co.ke<br />
+                Email: privacy@stembird.com<br />
                 Phone: +254 700 123 456<br />
                 Address: Westlands, Nairobi, Kenya
               </p>

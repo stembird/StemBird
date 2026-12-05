@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
-const STORAGE_KEY = "careersasa_popup_dismissed";
-const SUBSCRIBED_KEY = "careersasa_subscribed";
+const STORAGE_KEY = "stembird_popup_dismissed";
+const SUBSCRIBED_KEY = "stembird_subscribed";
 const SHOW_DELAY_MS = 45_000; // Show after 45 seconds if no exit intent
 
 export function LeadMagnetPopup() {

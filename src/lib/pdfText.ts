@@ -97,7 +97,7 @@ export async function downloadPdfBuffer(url: string): Promise<Buffer> {
     const response = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
         Accept: 'application/pdf,*/*',
       },
     })

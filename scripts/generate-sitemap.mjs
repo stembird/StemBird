@@ -17,7 +17,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const SITE = 'https://www.careersasa.co.ke'
+const SITE = 'https://stembird.com'
 
 const SUPABASE_URL =
   process.env.SUPABASE_URL || 'https://qhfdjccudtqnlkbtsjgg.supabase.co'

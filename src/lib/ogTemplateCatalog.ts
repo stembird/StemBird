@@ -65,7 +65,7 @@ export const OG_TEMPLATE_CATALOG: Array<{
  * different jobs spread across ACCEPTED_SHARE_TEMPLATES.
  */
 export function pickOgTemplateForJob(jobIdOrSlug: string): OgTemplateId {
-  const key = (jobIdOrSlug || '').trim() || 'careersasa';
+  const key = (jobIdOrSlug || '').trim() || 'stembird';
   // FNV-1a 32-bit
   let hash = 0x811c9dc5;
   for (let i = 0; i < key.length; i++) {

@@ -1,12 +1,14 @@
 import Head from 'next/head';
 
+const CANONICAL_SITE_URL = 'https://stembird.com';
+
 interface CanonicalTagProps {
   url: string;
 }
 
 export default function CanonicalTag({ url }: CanonicalTagProps) {
-  // Ensure the URL is absolute
-  const absoluteUrl = url.startsWith('http') ? url : `https://careersasa.com${url}`;
+  const parsedUrl = new URL(url, CANONICAL_SITE_URL);
+  const absoluteUrl = `${CANONICAL_SITE_URL}${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
   
   return (
     <Head>

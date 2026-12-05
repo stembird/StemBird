@@ -28,7 +28,7 @@ INSERT INTO page_content (page_slug, section_key, content_type, content_value, m
     'Jobs by Industry',
     'Browse live jobs in Kenya by industry. See which sectors are hiring and jump into open roles.',
     '/jobs/industries',
-    'https://www.careersasa.co.ke/jobs/industries',
+    'https://stembird.com/jobs/industries',
     'Jobs by Industry'
   ),
   (
@@ -65,9 +65,9 @@ INSERT INTO page_content (page_slug, section_key, content_type, content_value, m
     'Jobs by Function',
     '{}',
     'Jobs by Function',
-    'Browse every job function on ChemistryLens. See live counts, compare fields, and open roles in the area you work.',
+    'Browse every job function on StemBird. See live counts, compare fields, and open roles in the area you work.',
     '/jobs/functions',
-    'https://www.careersasa.co.ke/jobs/functions',
+    'https://stembird.com/jobs/functions',
     'Jobs by Function'
   ),
   (
@@ -106,7 +106,7 @@ INSERT INTO page_content (page_slug, section_key, content_type, content_value, m
     'Jobs by County',
     'Explore live jobs across Kenya''s 47 counties. Tap the map or pick a county to see open roles.',
     '/jobs/counties',
-    'https://www.careersasa.co.ke/jobs/counties',
+    'https://stembird.com/jobs/counties',
     'Jobs by County'
   ),
   (

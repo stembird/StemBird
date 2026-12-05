@@ -1,5 +1,5 @@
 -- Migration: Chemistry Lens taxonomy v1.1
--- Replaces the ChemistryLens STEM taxonomy (40 industries, 47 job functions) with
+-- Replaces the StemBird STEM taxonomy (40 industries, 47 job functions) with
 -- the Chemistry Lens hub taxonomy (27 active industries + 2 reserved,
 -- 29 active job functions + 2 reserved).
 --
@@ -14,7 +14,7 @@
 --   npx supabase db push.
 --
 -- Companion code changes:
---   - src/lib/chemistryLens.taxonomy.ts (canonical lists)
+--   - src/lib/StemBird.taxonomy.ts (canonical lists)
 --   - src/lib/jobParseNormalization.ts (FALLBACK_* re-sourced)
 --   - src/lib/chemistryRelevance.ts (new publication gate)
 --   - src/lib/scrapeProcess.ts / scrapePublish.ts (gate wired)

@@ -90,7 +90,7 @@ export async function discoverWorkableJobs(
         'Accept': 'application/json',
         'Origin': 'https://apply.workable.com',
         'Referer': `https://apply.workable.com/${config.slug}/`,
-        'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
       },
       body: JSON.stringify(payload),
       signal: abortAfter(DISCOVER_FETCH_TIMEOUT_MS),
@@ -149,7 +149,7 @@ export async function fetchWorkableJobDetails(
     headers: {
       'Accept': 'application/json',
       'Referer': `https://apply.workable.com/${slug}/j/${shortcode}/`,
-      'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
     },
     signal: abortAfter(DETAIL_FETCH_TIMEOUT_MS),
   })
@@ -161,7 +161,7 @@ export async function fetchWorkableJobDetails(
   return response.json()
 }
 
-// ── Normalize Workable job to careersasa schema ─────────────────────────────
+// ── Normalize Workable job to stembird schema ─────────────────────────────
 
 export function normalizeWorkableJob(
   detail: WorkableJobDetail,

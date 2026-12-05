@@ -162,7 +162,7 @@ export async function GET(
     const [personImageSrc, brandLogoSrc, companyLogoSrc, fonts] = await Promise.all([
       loadIndustryModelDataUrl(modelCategory, assetOrigin),
       // Official StemBird symbol only; the wordmark is rendered separately in the footer.
-      loadPublicAssetDataUrl('/careersasa-icon.png', assetOrigin),
+      loadPublicAssetDataUrl('/stembird-icon.png', assetOrigin),
       companyLogoUrl
         ? fetchWithTimeout(companyLogoUrl, OG_FETCH_TIMEOUT_MS.logo)
             .then(async (res) => {

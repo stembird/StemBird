@@ -38,10 +38,10 @@ export default function JobAlertsPage() {
               <Bell className="w-8 h-8 text-primary" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Never Miss a Job Again
+              Get alerts for STEM opportunities
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              The best candidates apply within hours of a job being posted. Set up alerts and be first in line. Early applicants get 4x more interview callbacks.
+              Choose the roles and locations you care about, and get notified when relevant STEM opportunities are available.
             </p>
           </div>
 

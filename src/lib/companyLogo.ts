@@ -294,7 +294,7 @@ export function extractDomain(websiteOrDomain: string | null | undefined): strin
     const host = new URL(value).hostname.toLowerCase().replace(/^www\./, "");
     if (!host || !host.includes(".")) return null;
     if (
-      /(workable\.com|smartrecruiters\.com|lever\.co|greenhouse\.io|bamboohr\.com|myworkdayjobs\.com|jobs\.|careersasa)/i.test(host)
+      /(workable\.com|smartrecruiters\.com|lever\.co|greenhouse\.io|bamboohr\.com|myworkdayjobs\.com|jobs\.|stembird)/i.test(host)
     ) return null;
     return host;
   } catch {

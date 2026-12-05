@@ -196,7 +196,7 @@ const COPY: Record<QueueDialogStatus, QueueCopy> = {
 /** Status → heading, parameterised by the reviewed entity. */
 function titleFor(status: QueueDialogStatus, e: QueueEntity): string {
   if (status === "published") return e.publishedTitle;
-  if (status === "non_stem") return "Screened out — non-chemistry";
+  if (status === "non_stem") return "Screened out — outside STEM";
   return `${status[0].toUpperCase()}${status.slice(1)} scrape ${e.plural}`;
 }
 

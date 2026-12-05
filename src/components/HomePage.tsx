@@ -76,19 +76,25 @@ export default function HomePage({
   const [searchLocation, setSearchLocation] = useState("");
   const [activeJobs, setActiveJobs] = useState(0);
   const [companies, setCompanies] = useState(0);
-  const [successRate, setSuccessRate] = useState(0);
   const statsRef = useRef<HTMLDivElement>(null);
   const hasAnimatedRef = useRef(false);
 
   const { data: content } = usePageContent("home");
 
-  const heroTitle = getContentValue(content, "hero_title", "Stop Searching. Start Getting Hired.");
-  const heroSubtitle = getContentValue(content, "hero_subtitle", "You've sent dozens of applications with zero callbacks. StemBird changes that. We match your STEM skills (science & healthcare, technology, engineering & architecture, mathematics) directly to employers who are hiring right now, so you skip the black hole and land your next interview faster.");
+  const heroTitle = getContentValue(content, "hero_title", "Find your next opportunity in STEM.");
+  const heroSubtitle = getContentValue(
+    content,
+    "hero_subtitle",
+    "Explore opportunities across science, healthcare, technology, engineering, mathematics, and technical education. Find roles that fit your skills, or connect with qualified professionals as an employer."
+  );
   const statsJobsTarget = Math.max(0, activeJobsCount);
   const statsCompaniesTarget = Math.max(0, companiesCount);
-  const statsSuccessRateTarget = parseInt(getContentValue(content, "stats_success_rate", "90"));
-  const ctaTitle = getContentValue(content, "cta_title", "Your Next STEM Career Interview Is 60 Seconds Away");
-  const ctaSubtitle = getContentValue(content, "cta_subtitle", "StemBird matches your technical skills directly to employer requirements, not just keywords. That's why our users get 3x more interview callbacks than on generic job boards. Join free today.");
+  const ctaTitle = getContentValue(content, "cta_title", "Make your next STEM career move.");
+  const ctaSubtitle = getContentValue(
+    content,
+    "cta_subtitle",
+    "Search opportunities by role, skills, industry, and location—or find professionals with the expertise your team needs."
+  );
 
   const companiesPlugin = useRef(
     Autoplay({ delay: 3500, stopOnInteraction: true })
@@ -98,8 +104,6 @@ export default function HomePage({
     hasAnimatedRef.current = false;
     setActiveJobs(0);
     setCompanies(0);
-    setSuccessRate(0);
-
     const intervals: ReturnType<typeof setInterval>[] = [];
 
     const animateCount = (
@@ -131,7 +135,6 @@ export default function HomePage({
           hasAnimatedRef.current = true;
           animateCount(statsJobsTarget, setActiveJobs);
           animateCount(statsCompaniesTarget, setCompanies, 35);
-          animateCount(statsSuccessRateTarget, setSuccessRate, 45);
         }
       },
       { threshold: 0.5 }
@@ -145,7 +148,7 @@ export default function HomePage({
       intervals.forEach(clearInterval);
       observer.disconnect();
     };
-  }, [statsJobsTarget, statsCompaniesTarget, statsSuccessRateTarget]);
+  }, [statsJobsTarget, statsCompaniesTarget]);
 
   const handleSearch = () => {
     const params = new URLSearchParams();
@@ -226,7 +229,7 @@ export default function HomePage({
 
             <div
               ref={statsRef}
-              className="grid grid-cols-3 gap-2 sm:gap-4 divide-x divide-white/25 rounded-xl border border-white/25 bg-white/10 backdrop-blur-md py-3 animate-slide-up"
+              className="grid grid-cols-2 gap-2 sm:gap-4 divide-x divide-white/25 rounded-xl border border-white/25 bg-white/10 backdrop-blur-md py-3 animate-slide-up"
             >
               <div className="text-center px-1">
                 <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
@@ -242,14 +245,6 @@ export default function HomePage({
                 </div>
                 <div className="text-[10px] sm:text-sm text-white/70 uppercase tracking-wide mt-1">
                   Companies
-                </div>
-              </div>
-              <div className="text-center px-1">
-                <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
-                  {successRate}%
-                </div>
-                <div className="text-[10px] sm:text-sm text-white/70 uppercase tracking-wide mt-1">
-                  Success Rate
                 </div>
               </div>
             </div>
@@ -279,7 +274,7 @@ export default function HomePage({
                 Top Companies Hiring Now
               </h2>
               <p className={SECTION_SUBCOPY_CLASS}>
-                Chemistry employers with the most open roles — explore profiles and apply
+                Employers across STEM with the most open roles — explore profiles and apply
               </p>
             </div>
 
@@ -324,12 +319,12 @@ export default function HomePage({
         <div className="container mx-auto">
           <div className={SECTION_HEADER_WRAP_CLASS}>
             <h2 className={SECTION_HEADING_CLASS}>
-              Why 95% of Our Chemistry Talent Lands Interviews Within 3 Months
+              A clearer path to your next STEM opportunity
             </h2>
             <p className={`${SECTION_SUBCOPY_CLASS} max-w-2xl mx-auto`}>
-              Generic job boards dump every listing and leave you to figure it out. StemBird is
-              built for chemists, laboratory scientists, quality professionals and process engineers —
-              we actively match your technical skills to hiring employers using AI, not just keywords.
+              StemBird brings together opportunities across science, healthcare, technology,
+              engineering, mathematics, and technical education, helping professionals and employers
+              find relevant roles and skills.
             </p>
           </div>
 
@@ -337,14 +332,13 @@ export default function HomePage({
             <div>
               <div className="space-y-3">
                 {[
-                  "Smart AI matching that connects your technical skills to chemistry roles you'll actually get — not just jobs that exist",
-                  "Real-time alerts: be among the first to apply when new analytical, QC/QA, formulation, process and lab roles drop",
-                  "Free career tools worth KES 10,000+: CV builder, cover letter generator & LinkedIn optimizer tuned for chemistry professionals",
-                  "Verified chemistry jobs from Kenya's labs, chemical manufacturers, beverage and pharma plants, refineries and research institutions",
-                  "Zero spam, zero ghost listings. Every job is verified and actively hiring",
-                  "Trusted by Kenyan chemists, laboratory scientists and process engineers — built for Kenya's chemistry job market",
-                  "Our users report 3x more interview callbacks compared to applying on generic job boards",
-                  "100% free to join, search, and apply. No hidden fees, no catch",
+                  "Explore STEM opportunities across science, healthcare, technology, engineering, mathematics, and education",
+                  "Search by job title, skills, industry, and location to find roles relevant to your experience",
+                  "Use free career tools to prepare your CV, cover letter, and LinkedIn profile",
+                  "Set alerts for new opportunities in the fields and locations you care about",
+                  "Employers can reach professionals across technical disciplines",
+                  "Review role requirements and application details before you apply",
+                  "Free for job seekers to browse and apply",
                 ].map((benefit, idx) => (
                   <div
                     key={idx}
@@ -359,7 +353,7 @@ export default function HomePage({
               <div className="mt-6">
                 <Link href="/jobs" prefetch={true}>
                   <Button variant="gradient" size="lg">
-                    Start Your Journey <ArrowRight className="ml-2 h-5 w-5" />
+                    Explore STEM opportunities <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
               </div>
@@ -369,7 +363,7 @@ export default function HomePage({
               <div className="absolute inset-0 bg-gradient-secondary opacity-10 rounded-3xl blur-3xl" />
               <img
                 src="/assets/team-collaboration.jpg"
-                alt="Kenyan Chemistry Professionals Collaborating"
+                alt="Young African professionals collaborating around a laptop"
                 className="relative rounded-3xl shadow-2xl w-full h-[420px] md:h-[520px] object-cover"
               />
             </div>
@@ -377,68 +371,66 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-3 md:py-8 px-4 bg-gradient-subtle">
+      {/* STEM career pathways */}
+      <section className="py-6 md:py-10 px-4 bg-gradient-subtle">
         <div className="container mx-auto">
           <div className={SECTION_HEADER_WRAP_CLASS}>
-            <h2 className={SECTION_HEADING_CLASS}>
-              From &quot;No Callbacks&quot; to &quot;When Can You Start?&quot;
-            </h2>
+            <h2 className={SECTION_HEADING_CLASS}>Explore careers across STEM</h2>
             <p className={`${SECTION_SUBCOPY_CLASS} max-w-2xl mx-auto`}>
-              Real Kenyan chemistry professionals. Real results. Here&apos;s what happens when your
-              technical CV meets the right platform.
+              From labs and clinics to software teams, infrastructure projects, and classrooms,
+              discover opportunities across the disciplines shaping our future.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-4 md:gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {[
               {
-                name: "David Kamau",
-                role: "Quality Control Analyst at a Nairobi beverage manufacturer",
-                image: "/assets/testimonial-1.jpg",
-                quote:
-                  "I'd been applying for 4 months with zero callbacks. Within 2 weeks on StemBird, I had 3 interviews. The AI matching actually works. It connected me to QC and lab roles I would never have found myself.",
+                title: "Science & research",
+                description: "Laboratory analysis, field research, agriculture, and life sciences.",
+                image: "/assets/job-thumbnails/science-professional.jpg",
+                alt: "African laboratory scientist in a lab coat",
               },
               {
-                name: "Grace Wanjiru",
-                role: "Laboratory Scientist at a pharmaceutical manufacturer",
-                image: "/assets/testimonial-2.jpg",
-                quote:
-                  "I was stuck in a routine QA role for 2 years. StemBird's job alerts put a lab scientist position in my inbox that I wasn't even searching for. My technical skills were a perfect match — I applied the same day and got the offer.",
+                title: "Healthcare & medical sciences",
+                description: "Clinical practice, diagnostics, nursing, and public health.",
+                image: "/assets/job-thumbnails/healthcare-professional.jpg",
+                alt: "African healthcare professional wearing medical scrubs",
               },
               {
-                name: "Brian Ochieng",
-                role: "Analytical Chemist at an environmental testing laboratory",
-                image: "/assets/testimonial-3.jpg",
-                quote:
-                  "The free CV builder alone was worth signing up for — it finally framed my HPLC, GC-MS and method-validation work the way hiring managers read them. Then I got 3 interview invitations in my first month. StemBird shows you jobs that actually match your technical skills.",
+                title: "Technology & data",
+                description: "Software, IT, cybersecurity, telecommunications, and analytics.",
+                image: "/assets/job-thumbnails/technology-professional.jpg",
+                alt: "African technology professional working at a computer",
               },
-            ].map((testimonial, idx) => (
-              <Card
-                key={idx}
-                className="glass hover:shadow-xl transition-all duration-300 hover:scale-105 animate-fade-in"
-                style={{ animationDelay: `${idx * 120}ms` }}
-              >
+              {
+                title: "Engineering & architecture",
+                description: "Civil, mechanical, electrical, process, and built-environment roles.",
+                image: "/assets/job-thumbnails/engineering-professional.jpg",
+                alt: "African engineer wearing a hard hat at a construction site",
+              },
+              {
+                title: "Mathematics & analytics",
+                description: "Statistics, actuarial work, quantitative research, and operations.",
+                image: "/assets/job-thumbnails/finance-professional.jpg",
+                alt: "African analytics professional reviewing work at a computer",
+              },
+              {
+                title: "STEM education & training",
+                description: "Teaching, technical training, research, and workforce development.",
+                image: "/assets/job-thumbnails/education-professional.jpg",
+                alt: "African educator supporting learners in a classroom",
+              },
+            ].map((pathway) => (
+              <Card key={pathway.title} className="overflow-hidden">
+                <img
+                  src={pathway.image}
+                  alt={pathway.alt}
+                  className="h-48 w-full object-cover"
+                  loading="lazy"
+                />
                 <CardContent className="p-5">
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-primary text-primary" />
-                    ))}
-                  </div>
-                  <p className="text-muted-foreground mb-6 italic">
-                    &quot;{testimonial.quote}&quot;
-                  </p>
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={testimonial.image}
-                      alt={testimonial.name}
-                      className="w-16 h-16 rounded-full object-cover"
-                    />
-                    <div>
-                      <div className="font-semibold">{testimonial.name}</div>
-                      <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                    </div>
-                  </div>
+                  <h3 className="font-semibold text-lg mb-2">{pathway.title}</h3>
+                  <p className="text-sm text-muted-foreground">{pathway.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -452,7 +444,7 @@ export default function HomePage({
           <div className={SECTION_HEADER_WRAP_CLASS}>
             <h2 className={SECTION_HEADING_CLASS}>Latest Job Openings</h2>
             <p className={SECTION_SUBCOPY_CLASS}>
-              Fresh opportunities posted today. Early applicants get 4x more callbacks
+              Browse current STEM opportunities from employers across Kenya.
             </p>
           </div>
 
@@ -535,81 +527,6 @@ export default function HomePage({
               </div>
             </>
           )}
-        </div>
-      </section>
-
-      {/* Success Stories */}
-      <section className="py-3 md:py-8 px-4 bg-gradient-subtle">
-        <div className="container mx-auto">
-          <div className={SECTION_HEADER_WRAP_CLASS}>
-            <h2 className={SECTION_HEADING_CLASS}>
-              Your Career, Transformed
-            </h2>
-            <p className={`${SECTION_SUBCOPY_CLASS} max-w-2xl mx-auto`}>
-              From fresh graduates to senior engineers, data scientists, and laboratory directors, StemBird has helped thousands
-              of Kenyan STEM professionals level up.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-4 md:gap-5">
-            <Card className="glass overflow-hidden hover:shadow-xl transition-all duration-300">
-              <div className="overflow-hidden h-[22rem] md:h-[26rem]">
-                <img
-                  src="/assets/success-story-1.jpg"
-                  alt="Success Story"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-              <CardContent className="p-5">
-                <h3 className="text-2xl font-semibold mb-3">
-                  From Graduate to Senior Analytical Chemist in 3 Years
-                </h3>
-                <p className="text-muted-foreground mb-4">
-                  &quot;I started as a fresh graduate with no connections. StemBird matched
-                  me to my first tech role, then my second, then my third. In 3 years, I went from intern
-                  to Lead Systems Engineer at a national firm. Every opportunity was the right next step.&quot;
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-gradient-primary" />
-                  <div>
-                    <div className="font-semibold">Sarah Njeri</div>
-                    <div className="text-sm text-muted-foreground">
-                      Senior Analytical Chemist, national testing lab
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="glass overflow-hidden hover:shadow-xl transition-all duration-300">
-              <div className="overflow-hidden h-[22rem] md:h-[26rem]">
-                <img
-                  src="/assets/success-story-2.jpg"
-                  alt="Success Story"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-              <CardContent className="p-5">
-                <h3 className="text-2xl font-semibold mb-3">
-                  Career Change Into Formulation Chemistry Without Starting Over
-                </h3>
-                <p className="text-muted-foreground mb-4">
-                  &quot;I spent 6 years in industrial operations and wanted to move into software, but every job
-                  board made me feel like I had to start from scratch. StemBird&apos;s matching found technical roles
-                  that valued my analytical and process background. I&apos;m now a Senior Engineer at an innovative technology enterprise.&quot;
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-gradient-secondary" />
-                  <div>
-                    <div className="font-semibold">Michael Otieno</div>
-                    <div className="text-sm text-muted-foreground">
-                      Senior Formulation Chemist, personal-care manufacturer
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
         </div>
       </section>
 

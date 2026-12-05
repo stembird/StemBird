@@ -1016,7 +1016,7 @@ export const INDUSTRY_MIGRATION: Readonly<Record<string, readonly string[]>> = {
   'Education & Training — Schools': ['Education & STEM Training'],
   'Education & Training — Universities, TVET & Professional': ['Education & STEM Training'],
 
-  // Older CareerSasa / STEM sets
+  // Older StemBird / STEM sets
   'Chemicals, Paints, Polymers & Industrial Materials': ['Chemicals & Chemical Manufacturing'],
   'Manufacturing & Industrial Production': ['Manufacturing & Industrial Processing'],
   'Food & Beverage Manufacturing': ['Agriculture & Food Science'],

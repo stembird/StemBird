@@ -99,7 +99,7 @@ async function fetchPageHtml(url: string): Promise<string> {
   const response = await fetch(url, {
     headers: {
       Accept: 'text/html,application/xhtml+xml',
-      'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
       'Accept-Language': 'en-KE,en;q=0.9',
     },
     signal: withTimeout(DISCOVER_FETCH_TIMEOUT_MS),
@@ -158,7 +158,7 @@ export async function fetchFuzuRecruiterEmail(
     const response = await fetch(url, {
       headers: {
         Accept: 'application/json',
-        'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
         'Accept-Language': 'en-KE,en;q=0.9',
       },
       signal: withTimeout(DETAIL_FETCH_TIMEOUT_MS),
@@ -220,7 +220,7 @@ export async function fetchFuzuCompanyProfile(
     const response = await fetch(url, {
       headers: {
         Accept: 'application/json',
-        'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
         'Accept-Language': 'en-KE,en;q=0.9',
       },
       signal: withTimeout(DETAIL_FETCH_TIMEOUT_MS),

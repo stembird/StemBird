@@ -1,5 +1,5 @@
 /**
- * Attach featured + in-body images to existing ChemistryLens blog posts.
+ * Attach featured + in-body images to existing StemBird blog posts.
  * Run: npx tsx scripts/update-blog-images.mts
  *
  * Images live in /public/assets/blog/ and are referenced by site-relative paths.
@@ -64,7 +64,7 @@ function insertAfterHeading(html: string, headingSnippet: string, imageHtml: str
 
 const SECRETS_SLUG = "7-job-seeking-kenyan-secrets-you-didnt-know-but-recruiters-do";
 const INTERVIEW_SLUG =
-  "how-to-ace-any-job-interview-in-2025-your-careersasa-guide-to-showing-up-with-confidence";
+  "how-to-ace-any-job-interview-in-2025-your-stembird-guide-to-showing-up-with-confidence";
 
 async function updateSecrets() {
   const { data: post, error } = await supabase
@@ -139,7 +139,7 @@ async function updateInterview() {
   );
   content = insertAfterHeading(
     content,
-    "3. Use the ChemistryLens STAR Method to Tell Strong Stories",
+    "3. Use the StemBird STAR Method to Tell Strong Stories",
     figure(
       "/assets/blog/interview-storytelling.jpg",
       "A focused young professional preparing clear STAR interview stories"

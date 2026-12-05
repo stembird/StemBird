@@ -1,5 +1,4 @@
 const CANONICAL_SITE_URL = 'https://stembird.com'
-const RETIRED_SITE_HOSTS = new Set(['careersasa.co.ke', 'www.careersasa.co.ke'])
 
 export function resolveSiteUrl(configuredUrl?: string | null): string {
   const value = configuredUrl?.trim().replace(/\/+$/, '')
@@ -12,7 +11,9 @@ export function resolveSiteUrl(configuredUrl?: string | null): string {
     throw new Error(`Invalid site URL: ${configuredUrl}`)
   }
 
-  if (!RETIRED_SITE_HOSTS.has(url.hostname.toLowerCase())) return value
+  if (['localhost', '127.0.0.1', '::1'].includes(url.hostname.toLowerCase())) {
+    return value
+  }
 
   const path = url.pathname === '/' ? '' : url.pathname
   return `${CANONICAL_SITE_URL}${path}${url.search}${url.hash}`

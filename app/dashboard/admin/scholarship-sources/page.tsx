@@ -29,7 +29,7 @@ import {
  * Scholarship scraping admin — the parallel twin of /dashboard/admin/scraper-sources.
  * Kept as its own page (rather than a tab on the jobs page) so the proven jobs
  * flow is never regressed by scholarship changes. Same pipeline shape:
- * discover → scholarship_queue → process (hard rules + chemistry gate) → publish.
+ * discover → scholarship_queue → process (hard rules + STEM relevance gate) → publish.
  */
 
 const SCHOLARSHIP_SOURCES_API = "/api/admin/scholarship-sources";
@@ -63,7 +63,7 @@ interface QueueStats {
   failed: number;
   /** Real published scholarships (scraped_scholarship_sources with scholarship_id). */
   published?: number;
-  /** Done rows the chemistry gate screened out. */
+  /** Done rows the STEM relevance gate screened out. */
   skipped_non_stem?: number;
   /** Done rows that were duplicates/expiries/eligibility skips. */
   other_done?: number;
@@ -507,9 +507,9 @@ export default function AdminScholarshipSourcesPage() {
           onClick={() => setQueueDialog({ status: "published" })}
         />
         <StatCard
-          label="Non-chemistry screened"
+          label="Outside STEM scope"
           value={data?.totals.skipped_non_stem ?? 0}
-          hint="Click to review chemistry-gate rejections"
+          hint="Click to review scholarships screened out by the STEM filter"
           onClick={() => setQueueDialog({ status: "non_stem" })}
         />
         <StatCard
@@ -531,7 +531,7 @@ export default function AdminScholarshipSourcesPage() {
           <CardDescription>
             Sources carry <code className="text-xs">content_type=&#39;scholarship&#39;</code>, so the
             jobs Discover ignores them and this page only ever sees these. Flow: discover →
-            scholarship_queue → process (deadline + eligibility hard rules, then the chemistry gate)
+            scholarship_queue → process (deadline + eligibility hard rules, then the STEM relevance gate)
             → publish. Seed rows arrive inactive and stay that way until a manual Discover verifies
             the selectors against the live site.
           </CardDescription>
@@ -829,7 +829,7 @@ export default function AdminScholarshipSourcesPage() {
           <p><strong>scholarshipportal-ke:</strong> WordPress-style listing; selectors are best-guess until a Discover run confirms them.</p>
           <p><strong>helb:</strong> Higher Education Loans Board scholarship &amp; loan opportunities page (government funding for Kenyan students).</p>
           <p><strong>chevening-program:</strong> Chevening (UK Government) scholarship listing — annual cohorts are kept as separate records by the cohort-aware dedup hash.</p>
-          <p><strong>Deadline doctrine:</strong> a scholarship with no parseable future deadline is <em>failed</em> (never defaulted to a guessed window like jobs), and an explicit &quot;not open to Kenyans&quot; signal skips it. The chemistry gate then rejects funding clearly outside chemistry/STEM.</p>
+          <p><strong>Deadline doctrine:</strong> a scholarship with no parseable future deadline is <em>failed</em> (never defaulted to a guessed window like jobs), and an explicit &quot;not open to Kenyans&quot; signal skips it. The STEM relevance gate rejects funding clearly outside STEM disciplines.</p>
           <p><strong>Crons:</strong> discover 30 5 * * *, process every 15 minutes, expire-scholarships 30 2 * * * (see <code className="text-xs">vercel.json</code>).</p>
         </CardContent>
       </Card>

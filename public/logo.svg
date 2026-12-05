@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="140" viewBox="0 0 560 140" role="img" aria-labelledby="title">
+  <title id="title">StemBird</title>
+  <g transform="translate(8 10)">
+    <path d="M16 66c20-33 53-48 91-45-8 39-35 63-81 67z" fill="#0A66C2"/>
+    <path d="M26 83c28-12 54-12 80-3-21 25-48 31-78 20z" fill="#16A085"/>
+    <path d="m88 39 30-17-10 33z" fill="#F97316"/>
+    <circle cx="77" cy="48" r="3.5" fill="#102A43"/>
+  </g>
+  <text x="144" y="91" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="-2">StemBird</text>
+  <text x="148" y="119" fill="#52606D" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="2">STEM CAREERS. REAL POTENTIAL.</text>
+</svg>

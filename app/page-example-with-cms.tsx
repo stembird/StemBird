@@ -45,13 +45,20 @@ export default function HomeWithCMS() {
   }
 
   // Get content values with fallbacks
-  const heroTitle = getContentValue(content, "hero_title", "Your Dream Career Starts Here");
-  const heroSubtitle = getContentValue(content, "hero_subtitle", "Join thousands of professionals");
-  const statsJobs = getContentValue(content, "stats_jobs", "1070");
-  const statsCompanies = getContentValue(content, "stats_companies", "103");
-  const statsSuccessRate = getContentValue(content, "stats_success_rate", "90");
-  const ctaTitle = getContentValue(content, "cta_title", "Ready to Transform Your Career?");
-  const ctaSubtitle = getContentValue(content, "cta_subtitle", "Join thousands of professionals");
+  const heroTitle = getContentValue(content, "hero_title", "Find your next opportunity in STEM.");
+  const heroSubtitle = getContentValue(
+    content,
+    "hero_subtitle",
+    "Explore opportunities across science, healthcare, technology, engineering, mathematics, and technical education."
+  );
+  const statsJobs = getContentValue(content, "stats_jobs", "0");
+  const statsCompanies = getContentValue(content, "stats_companies", "0");
+  const ctaTitle = getContentValue(content, "cta_title", "Make your next STEM career move.");
+  const ctaSubtitle = getContentValue(
+    content,
+    "cta_subtitle",
+    "Search opportunities by role, skills, industry, and location—or find professionals with the expertise your team needs."
+  );
 
   return (
     <div className="min-h-screen bg-background" suppressHydrationWarning>
@@ -101,7 +108,7 @@ export default function HomeWithCMS() {
             </div>
 
             {/* Quick Stats - Now using CMS content */}
-            <div className="grid grid-cols-3 gap-4 mt-8">
+            <div className="grid grid-cols-2 gap-4 mt-8">
               <div className="text-center">
                 {/* Editable via CMS: stats_jobs */}
                 <div className="text-3xl font-bold text-primary">{statsJobs}+</div>
@@ -111,11 +118,6 @@ export default function HomeWithCMS() {
                 {/* Editable via CMS: stats_companies */}
                 <div className="text-3xl font-bold text-primary">{statsCompanies}+</div>
                 <div className="text-sm text-muted-foreground">Companies</div>
-              </div>
-              <div className="text-center">
-                {/* Editable via CMS: stats_success_rate */}
-                <div className="text-3xl font-bold text-primary">{statsSuccessRate}%</div>
-                <div className="text-sm text-muted-foreground">Success Rate</div>
               </div>
             </div>
           </div>

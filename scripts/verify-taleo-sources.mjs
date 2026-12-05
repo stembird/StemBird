@@ -17,7 +17,7 @@ const beBoards = [
 async function probeEnterprise(name, host, section) {
   const listUrl = `https://${host}/careersection/${section}/jobsearch.ftl?lang=en`
   const listRes = await fetch(listUrl, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; careersasa-probe/1.0)' },
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; stembird-probe/1.0)' },
   })
   if (!listRes.ok) return `${name}: jobsearch HTTP ${listRes.status}`
   const html = await listRes.text()
@@ -25,7 +25,7 @@ async function probeEnterprise(name, host, section) {
   if (!portal) {
     const joblistUrl = `https://${host}/careersection/${section}/joblist.ftl?lang=en`
     const joblistRes = await fetch(joblistUrl, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; careersasa-probe/1.0)' },
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; stembird-probe/1.0)' },
     })
     if (!joblistRes.ok) return `${name}: no portal; joblist HTTP ${joblistRes.status}`
     const listHtml = await joblistRes.text()
@@ -46,7 +46,7 @@ async function probeEnterprise(name, host, section) {
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        'User-Agent': 'Mozilla/5.0 (compatible; careersasa-probe/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; stembird-probe/1.0)',
         tz: 'GMT+03:00',
         tzname: 'Africa/Nairobi',
         Origin: `https://${host}`,
@@ -91,7 +91,7 @@ function isKenyaLocation(text) {
 async function probeBusinessEdition(name, hostPath, org, cws) {
   const searchUrl = `https://${hostPath}/ats/careers/v2/jobSearch?org=${org}&cws=${cws}`
   const searchRes = await fetch(searchUrl, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; careersasa-probe/1.0)' },
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; stembird-probe/1.0)' },
   })
   if (!searchRes.ok) return `${name}: jobSearch HTTP ${searchRes.status}`
   const searchHtml = await searchRes.text()
@@ -111,7 +111,7 @@ async function probeBusinessEdition(name, hostPath, org, cws) {
   const resultsUrl = `https://${hostPath}/ats/careers/v2/searchResults?org=${org}&cws=${cws}`
   const resultsRes = await fetch(resultsUrl, {
     headers: {
-      'User-Agent': 'Mozilla/5.0 (compatible; careersasa-probe/1.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; stembird-probe/1.0)',
       Referer: searchUrl,
     },
   })

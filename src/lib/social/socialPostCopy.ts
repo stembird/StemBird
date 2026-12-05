@@ -423,7 +423,7 @@ function buildFactsBlock(job: JobForCopy): string {
     summary: summary(job, 400),
     requirements: requirementBullets(job, 5).join('; ') || null,
     application_deadline: deadlineLabel(job),
-    careersasa_url: jobUrl(job),
+    stembird_url: jobUrl(job),
   }
   return JSON.stringify(facts, null, 2)
 }

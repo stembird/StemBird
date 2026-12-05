@@ -80,7 +80,7 @@ export async function discoverGreenhouseJobs(
   const response = await fetch(LIST_API(config.slug), {
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
     },
     signal: withTimeout(DISCOVER_FETCH_TIMEOUT_MS),
   })
@@ -132,7 +132,7 @@ export async function fetchGreenhouseJobDetails(
   const response = await fetch(DETAIL_API(slug, jobId), {
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'Mozilla/5.0 (compatible; careersasa-scraper/1.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; stembird-scraper/1.0)',
     },
     signal: withTimeout(DETAIL_FETCH_TIMEOUT_MS),
   })

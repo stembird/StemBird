@@ -1,5 +1,5 @@
 // Service worker to handle routing for SPA
-const CACHE_NAME = 'careersasa-cache-v2';
+const CACHE_NAME = 'stembird-cache-v2';
 const INDEX_HTML = '/index.html';
 
 self.addEventListener('install', (event) => {

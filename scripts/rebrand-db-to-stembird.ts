@@ -1,7 +1,7 @@
 /**
  * StemBird brand + taxonomy reconciliation against the LIVE database.
  *
- * Rebrands site_settings, page_content, and job listings from ChemistryLens to StemBird
+ * Rebrands site_settings, page_content, and job listings from StemBird to StemBird
  * (stembird.com) for STEM careers (science & healthcare, technology, engineering & architecture, mathematics).
  *
  * Run:

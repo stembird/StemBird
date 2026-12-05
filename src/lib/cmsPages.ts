@@ -172,13 +172,13 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
     {
       section_key: "hero_title",
       content_type: "text",
-      content_value: "Find Your Next Job in Kenya",
+      content_value: "Find STEM Jobs in Kenya",
     },
     {
       section_key: "hero_subtitle",
       content_type: "text",
       content_value:
-        "Verified jobs from real employers, updated daily. Apply now. Early applicants get 4x more interview callbacks.",
+        "Explore opportunities across science, healthcare, technology, engineering, mathematics, and technical education.",
     },
   ],
   "jobs-industries": [
@@ -284,9 +284,9 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
       content_type: "text",
       content_value: "About StemBird",
       seo_title:
-        "About StemBird - Kenya's Fastest Path from Job Search to Job Offer",
+        "About StemBird | STEM Careers and Employers in Kenya",
       seo_meta_description:
-        "Learn how StemBird uses AI-powered matching, free career tools, and verified job listings to help Kenyan professionals land interviews 3x faster than any other job board.",
+        "Learn how StemBird helps STEM professionals discover opportunities and employers connect with candidates across Kenya.",
       seo_url_slug: "/about",
       seo_canonical_url: `${SITE_URL}/about`,
       seo_h1_title: "About StemBird",
@@ -294,7 +294,7 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
     {
       section_key: "hero_subtitle",
       content_type: "text",
-      content_value: "Kenya's AI-Powered Job Platform. Where Skills Meet Opportunity",
+      content_value: "A career platform for professionals and employers across STEM.",
     },
     {
       section_key: "story_title",
@@ -305,19 +305,19 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
       section_key: "story_p1",
       content_type: "text",
       content_value:
-        "We watched thousands of talented Kenyans send 50, 100, even 200 applications and hear nothing back. Not for lack of qualifications. The system was broken. Generic job boards match keywords, not skills. Resumes disappear into black holes. And employers waste weeks sifting through unqualified applicants.",
+        "Many capable job seekers struggle to find roles that reflect their skills. Employers also spend time reviewing applications that do not match what they need. The hiring process can be clearer for both sides.",
     },
     {
       section_key: "story_p2",
       content_type: "text",
       content_value:
-        "StemBird was built to fix that. We use AI-powered matching that connects candidates to jobs they'll actually get, not just jobs that exist. We give every user free career tools worth KES 10,000+: CV builder, cover letter generator, LinkedIn optimizer. We believe the barrier to getting hired should never be money. And we give employers pre-screened, qualified candidates so they can hire in days, not months.",
+        "StemBird helps candidates discover opportunities across STEM and gives employers tools to present roles and connect with professionals whose skills fit their needs. Free career tools help job seekers prepare their CVs, cover letters, and professional profiles.",
     },
     {
       section_key: "story_p3",
       content_type: "text",
       content_value:
-        "The result? Our users report 3x more interview callbacks than on other platforms, and employers fill positions faster with candidates who actually fit the role.",
+        "Our goal is to make it easier for professionals to find relevant opportunities and for employers to reach qualified candidates.",
     },
     {
       section_key: "values_title",
@@ -333,7 +333,7 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
       section_key: "value_speed_body",
       content_type: "text",
       content_value:
-        "Getting hired shouldn't take months. Our AI matching and real-time alerts cut job search time in half. Every day without work is a day too long.",
+        "Search tools and job alerts make it easier to follow opportunities that fit your skills and interests.",
     },
     {
       section_key: "value_transparency_title",
@@ -344,7 +344,7 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
       section_key: "value_transparency_body",
       content_type: "text",
       content_value:
-        "No hidden fees. No ghost listings. Every job is verified, every salary shown where possible, and every application tracked. You deserve honesty in your job search.",
+        "Clear job details and straightforward application steps help professionals evaluate opportunities and decide what to pursue.",
     },
     {
       section_key: "value_fairness_title",
@@ -355,7 +355,7 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
       section_key: "value_fairness_body",
       content_type: "text",
       content_value:
-        "Your background shouldn't determine your future. StemBird is free for every job seeker. The best candidate might be someone who can't afford a KES 5,000 CV service.",
+        "Career opportunities should be accessible to professionals with different backgrounds and experience levels.",
     },
     {
       section_key: "value_innovation_title",
@@ -366,47 +366,7 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
       section_key: "value_innovation_body",
       content_type: "text",
       content_value:
-        "We build for Kenya's job market, from county-specific job filters to M-Pesa-friendly pricing to Swahili-friendly support. International tools don't understand our market. We do.",
-    },
-    {
-      section_key: "stats_title",
-      content_type: "text",
-      content_value: "StemBird by the Numbers",
-    },
-    {
-      section_key: "stats_subtitle",
-      content_type: "text",
-      content_value: "Real results, not empty promises",
-    },
-    {
-      section_key: "stats_jobs_value",
-      content_type: "text",
-      content_value: "1,070+",
-    },
-    {
-      section_key: "stats_jobs_label",
-      content_type: "text",
-      content_value: "Verified Active Jobs",
-    },
-    {
-      section_key: "stats_companies_value",
-      content_type: "text",
-      content_value: "103+",
-    },
-    {
-      section_key: "stats_companies_label",
-      content_type: "text",
-      content_value: "Hiring Companies",
-    },
-    {
-      section_key: "stats_callbacks_value",
-      content_type: "text",
-      content_value: "3x",
-    },
-    {
-      section_key: "stats_callbacks_label",
-      content_type: "text",
-      content_value: "More Interview Callbacks",
+        "We design career tools for professionals and employers navigating Kenya's job market.",
     },
     {
       section_key: "commitment_title",
@@ -417,13 +377,13 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
       section_key: "commitment_seeker",
       content_type: "text",
       content_value:
-        "If you're a job seeker: You get AI-matched to jobs that fit your actual skills, alerted in real time, and supported with free career tools, so you stop spraying applications and start landing interviews.",
+        "If you're a job seeker: Search opportunities by role, skills, industry, and location, and use free career tools to prepare your applications.",
     },
     {
       section_key: "commitment_employer",
       content_type: "text",
       content_value:
-        "If you're an employer: You get pre-screened, qualified candidates delivered to your inbox, not 500 unqualified applicants you have to sift through. Post your first 3 jobs free and see the difference yourself.",
+        "If you're an employer: Describe the skills and experience a role needs, then review applications from professionals interested in your opportunity.",
     },
   ],
   contact: [
@@ -433,7 +393,7 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
       content_value: "Contact Us",
       seo_title: "Contact StemBird | Support for Job Seekers and Employers",
       seo_meta_description:
-        "Get in touch with StemBird. Email support@careersasa.co.ke or send a message — we typically respond within 24 hours on business days.",
+        "Get in touch with StemBird at support@stembird.com or send a message through our contact form.",
       seo_url_slug: "/contact",
       seo_canonical_url: `${SITE_URL}/contact`,
       seo_h1_title: "Contact Us",
@@ -471,7 +431,7 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
     {
       section_key: "email_value",
       content_type: "text",
-      content_value: "support@careersasa.co.ke",
+      content_value: "support@stembird.com",
     },
     {
       section_key: "hours_label",

@@ -1,4 +1,4 @@
-# ChemistryLens Background Worker
+# StemBird Background Worker
 
 Runs the heavy background work (scraping, processing, AI enrichment, and social posting via Buffer) outside of Vercel serverless functions.
 
@@ -72,10 +72,10 @@ If you'd rather run on your own Linux VM:
 A **CX22** (2 vCPU / 4 GB RAM) at ~€4.15/month handles the workload easily.
 
 1. **Sign up** at hetzner.com/cloud (may ask for photo ID verification for some regions).
-2. **Add Server**: location `fsn1` Frankfurt or `nbg1`; image **Ubuntu 24.04**; type **CX22**; add an SSH key; name it `careersasa-worker`; Create & Buy.
+2. **Add Server**: location `fsn1` Frankfurt or `nbg1`; image **Ubuntu 24.04**; type **CX22**; add an SSH key; name it `stembird-worker`; Create & Buy.
 3. **Login**:
    ```bash
-   ssh -i ~/.ssh/careersasa root@<SERVER_IP>
+   ssh -i ~/.ssh/stembird root@<SERVER_IP>
    apt update && apt upgrade -y
    ```
 4. **Install Node 20**:
@@ -85,16 +85,16 @@ A **CX22** (2 vCPU / 4 GB RAM) at ~€4.15/month handles the workload easily.
    ```
 5. **Deploy** (private repo — use a GitHub deploy key or PAT):
    ```bash
-   git clone git@github.com:CareerSasaKenya/careerninja.git /opt/careerninja
+   git clone git@github.com:StemBirdKenya/careerninja.git /opt/careerninja
    cd /opt/careerninja
    npm install
    cp worker/.env.example worker/.env
    nano worker/.env
    ```
-6. **Run as a service** — `/etc/systemd/system/careersasa-worker.service`:
+6. **Run as a service** — `/etc/systemd/system/stembird-worker.service`:
    ```ini
    [Unit]
-   Description=ChemistryLens Background Worker
+   Description=StemBird Background Worker
    After=network.target
 
    [Service]
@@ -110,8 +110,8 @@ A **CX22** (2 vCPU / 4 GB RAM) at ~€4.15/month handles the workload easily.
    ```
    ```bash
    systemctl daemon-reload
-   systemctl enable --now careersasa-worker
-   systemctl status careersasa-worker
+   systemctl enable --now stembird-worker
+   systemctl status stembird-worker
    ```
 
 ### InterServer

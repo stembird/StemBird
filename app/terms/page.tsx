@@ -146,7 +146,7 @@ export default function TermsPage() {
                 If you have any questions about these Terms and Conditions, please contact us at:
               </p>
               <p className="text-muted-foreground">
-                Email: legal@careersasa.co.ke<br />
+                Email: legal@stembird.com<br />
                 Phone: +254 700 123 456
               </p>
             </section>

@@ -159,12 +159,12 @@ const Jobs = () => {
   const heroTitle = getContentValue(
     jobsContent,
     "hero_title",
-    "Find Your Next Job in Kenya"
+    "Find STEM Jobs in Kenya"
   );
   const heroSubtitle = getContentValue(
     jobsContent,
     "hero_subtitle",
-    "Verified jobs from real employers, updated daily. Apply now. Early applicants get 4x more interview callbacks."
+    "Explore opportunities across science, healthcare, technology, engineering, mathematics, and technical education."
   );
 
   const { data, isLoading, error, refetch } = useQuery({

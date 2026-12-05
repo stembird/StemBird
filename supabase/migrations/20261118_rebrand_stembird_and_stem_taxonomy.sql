@@ -19,7 +19,7 @@ ALTER TABLE IF EXISTS public.site_settings
 
 UPDATE public.site_settings
 SET site_name = 'StemBird'
-WHERE site_name IS NULL OR site_name ILIKE '%chemistrylens%' OR site_name ILIKE '%careersasa%';
+WHERE site_name IS NULL OR site_name ILIKE '%StemBird%' OR site_name ILIKE '%stembird%';
 
 -- ============================================================================
 -- 2. INSERT 20 CANONICAL STEM INDUSTRIES

@@ -151,7 +151,7 @@ END $$;
 INSERT INTO public.app_settings (key, value)
 VALUES (
   'mpesa_settings',
-  '{"environment":"sandbox","phoneEnabled":true,"tillEnabled":true,"stkEnabled":false,"defaultMethod":"phone","stkMode":"paybill","phoneNumber":"254795564135","tillNumber":"","paybillNumber":"","accountReference":"CareerSasa"}'
+  '{"environment":"sandbox","phoneEnabled":true,"tillEnabled":true,"stkEnabled":false,"defaultMethod":"phone","stkMode":"paybill","phoneNumber":"254795564135","tillNumber":"","paybillNumber":"","accountReference":"StemBird"}'
 )
 ON CONFLICT (key) DO NOTHING;
 

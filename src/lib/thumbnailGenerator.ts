@@ -138,7 +138,7 @@ const drawTextContent = (
   // Draw branding
   ctx.font = 'bold 24px system-ui, -apple-system, sans-serif';
   ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-  ctx.fillText('StemBird.co.ke', width * 0.1, height * 0.9);
+  ctx.fillText('stembird.com', width * 0.1, height * 0.9);
 };
 
 const drawLogoPlaceholder = (

@@ -41,7 +41,7 @@ interface QueueStats {
   failed: number;
   /** Real published jobs (scraped_job_sources status=published with live job_id). */
   published?: number;
-  /** Done rows the chemistry gate screened out. */
+  /** Done rows the STEM gate screened out. */
   skipped_non_stem?: number;
   /** Done rows that were duplicates/expiries, neither published nor chemistry-skipped. */
   other_done?: number;
@@ -620,9 +620,9 @@ export default function AdminScraperSourcesPage() {
           onClick={() => setQueueDialog({ status: "published" })}
         />
         <StatCard
-          label="Non-chemistry screened"
+          label="Outside STEM scope"
           value={data?.totals.skipped_non_stem ?? 0}
-          hint="Click to review chemistry-gate rejections"
+          hint="Click to review roles screened out by the STEM filter"
           onClick={() => setQueueDialog({ status: "non_stem" })}
         />
         <StatCard

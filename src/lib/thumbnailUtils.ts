@@ -23,7 +23,7 @@ export const generateThumbnailFilename = (jobTitle: string, company: string): st
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   
-  return `careersasa-${cleanTitle}-${cleanCompany}-thumbnail.png`;
+  return `stembird-${cleanTitle}-${cleanCompany}-thumbnail.png`;
 };
 
 /**

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">StemBird</title>
+  <rect width="512" height="512" rx="112" fill="#fff"/>
+  <path d="M82 258c68-111 180-162 310-151-27 132-118 213-275 225z" fill="#0A66C2"/>
+  <path d="M117 316c96-41 184-41 272-10-72 84-164 106-267 69z" fill="#16A085"/>
+  <path d="m327 168 104-59-35 113z" fill="#F97316"/>
+  <circle cx="288" cy="199" r="12" fill="#102A43"/>
+</svg>

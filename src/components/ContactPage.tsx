@@ -37,7 +37,7 @@ export function ContactPage({ content }: ContactPageProps) {
   const emailValue = getContentValue(
     content,
     "email_value",
-    "support@careersasa.co.ke"
+    "support@stembird.com"
   );
 
   return (

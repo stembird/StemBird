@@ -4,7 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import MobileNav from "@/components/MobileNav";
 import { Button } from "@/components/ui/button";
-import { Check, TrendingUp, Users, Target, BarChart } from "lucide-react";
+import { Check, FlaskConical, Users, Wrench, BarChart } from "lucide-react";
 
 export default function AdvertisePage() {
   return (
@@ -19,7 +19,7 @@ export default function AdvertisePage() {
               Advertise With StemBird
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Connect with Kenya&apos;s Top Talent - Maximize Your Recruitment ROI
+              Reach professionals across science, healthcare, technology, engineering, and mathematics.
             </p>
           </div>
 
@@ -30,32 +30,32 @@ export default function AdvertisePage() {
                 <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
                   <Users className="w-8 h-8 text-primary" />
                 </div>
-                <h3 className="font-semibold text-foreground">10,000+</h3>
-                <p className="text-sm text-muted-foreground">Active Job Seekers</p>
+                <h3 className="font-semibold text-foreground">STEM talent</h3>
+                <p className="text-sm text-muted-foreground">Connect with professionals across technical disciplines</p>
               </div>
 
               <div className="text-center space-y-3">
                 <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
-                  <Target className="w-8 h-8 text-primary" />
+                  <FlaskConical className="w-8 h-8 text-primary" />
                 </div>
-                <h3 className="font-semibold text-foreground">85%</h3>
-                <p className="text-sm text-muted-foreground">Match Success Rate</p>
-              </div>
-
-              <div className="text-center space-y-3">
-                <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
-                  <TrendingUp className="w-8 h-8 text-primary" />
-                </div>
-                <h3 className="font-semibold text-foreground">500+</h3>
-                <p className="text-sm text-muted-foreground">Partner Companies</p>
+                <h3 className="font-semibold text-foreground">Relevant roles</h3>
+                <p className="text-sm text-muted-foreground">Describe the skills and experience your role needs</p>
               </div>
 
               <div className="text-center space-y-3">
                 <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
                   <BarChart className="w-8 h-8 text-primary" />
                 </div>
-                <h3 className="font-semibold text-foreground">14 Days</h3>
-                <p className="text-sm text-muted-foreground">Avg. Time to Hire</p>
+                <h3 className="font-semibold text-foreground">Employer tools</h3>
+                <p className="text-sm text-muted-foreground">Manage company profiles and job listings</p>
+              </div>
+
+              <div className="text-center space-y-3">
+                <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
+                  <Wrench className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="font-semibold text-foreground">Direct applications</h3>
+                <p className="text-sm text-muted-foreground">Review applicants through your employer workflow</p>
               </div>
             </div>
           </section>

@@ -3,7 +3,7 @@ import { requireAdmin } from '@/lib/adminAuth'
 
 export const runtime = 'nodejs'
 
-const OWNER = 'CareerSasaKenya'
+const OWNER = 'StemBirdKenya'
 const REPO = 'careerninja'
 const BASE_REF = 'main'
 

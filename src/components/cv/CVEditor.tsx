@@ -287,7 +287,7 @@ export default function CVEditor({
           )}
         </span>
         <div className="flex shrink-0 gap-2">
-          <Button size="sm" variant="outline" onClick={handleDownload}>
+          <Button size="sm" variant="secondary" onClick={handleDownload}>
             <Download className="mr-1 h-4 w-4" />
             Download
           </Button>
@@ -562,7 +562,7 @@ export default function CVEditor({
                 <Eye className="mr-2 h-4 w-4" />
                 See full preview
               </Button>
-              <Button variant="outline" onClick={handleDownload}>
+              <Button variant="secondary" onClick={handleDownload}>
                 <Download className="mr-2 h-4 w-4" />
                 Download
               </Button>

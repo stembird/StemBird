@@ -103,6 +103,7 @@ function Section({ title, children, defaultOpen = true }: { title: string; child
 export default function CVEditor({ cv, templateName, templateData, jdText = null, onSave, onCancel }: CVEditorProps) {
   const [saving, setSaving] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
+  const [mobilePreview, setMobilePreview] = useState(false);
   const [usage, setUsage] = useState<SuggestUsage | null>(null);
   const { toast } = useToast();
 
@@ -228,7 +229,7 @@ export default function CVEditor({ cv, templateName, templateData, jdText = null
     <div className="flex flex-col h-full">
       {/* Toolbar */}
       <div className="flex items-center justify-between px-4 py-2 border-b bg-muted/30">
-        <span className="text-sm text-muted-foreground">
+        <span className="min-w-0 truncate text-sm text-muted-foreground">
           Template: <span className="font-medium text-foreground">{resolvedTemplateName}</span>
           {usage && (
             <span className="ml-3 text-xs">
@@ -236,16 +237,29 @@ export default function CVEditor({ cv, templateName, templateData, jdText = null
             </span>
           )}
         </span>
-        <Button size="sm" variant="outline" onClick={() => setShowPreview(p => !p)}>
+        <Button
+          className="shrink-0 lg:hidden"
+          size="sm"
+          variant="outline"
+          onClick={() => setMobilePreview((preview) => !preview)}
+        >
+          {mobilePreview ? <EyeOff className="h-4 w-4 mr-1" /> : <Eye className="h-4 w-4 mr-1" />}
+          {mobilePreview ? 'Back to editor' : 'See preview'}
+        </Button>
+        <Button className="hidden shrink-0 lg:inline-flex" size="sm" variant="outline" onClick={() => setShowPreview(p => !p)}>
           {showPreview ? <EyeOff className="h-4 w-4 mr-1" /> : <Eye className="h-4 w-4 mr-1" />}
           {showPreview ? 'Hide Preview' : 'Show Preview'}
         </Button>
       </div>
       <CVDesignToolbar design={design} templateName={resolvedTemplateName} onChange={setDesign} />
 
-      <div className={`flex flex-1 overflow-hidden ${showPreview ? 'flex-row' : ''}`}>
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
         {/* ── LEFT: Form ── */}
-        <div className={`overflow-y-auto p-4 space-y-4 ${showPreview ? 'w-1/2 border-r' : 'w-full'}`}>
+        <div
+          className={`min-h-0 flex-1 overflow-y-auto p-4 space-y-4 ${mobilePreview ? 'hidden lg:flex lg:flex-col' : 'flex flex-col'} ${
+            showPreview ? 'lg:w-1/2 lg:border-r' : 'lg:w-full'
+          }`}
+        >
 
           {/* Personal Information */}
           <Section title="Personal Information">
@@ -503,24 +517,26 @@ export default function CVEditor({ cv, templateName, templateData, jdText = null
         </div>
 
         {/* ── RIGHT: Live Preview ── */}
-        {showPreview && (
-          <div className="w-1/2 overflow-hidden flex flex-col">
-            <div className="px-4 py-2 border-b bg-muted/20 text-xs text-muted-foreground text-center">
-              Live Preview — updates as you type
-            </div>
-            <div className="flex-1 overflow-auto p-4 bg-gray-50">
-              <div className="flex justify-center">
-                <div className="bg-white shadow-lg" style={{ zoom: 0.55, width: 794 }}>
-                  <Suspense fallback={<div className="flex items-center justify-center h-[400px] text-sm text-muted-foreground">Loading preview...</div>}>
-                    <CVStudioFrame design={design}>
-                      <LivePreview templateName={resolvedTemplateName} data={liveData} />
-                    </CVStudioFrame>
-                  </Suspense>
-                </div>
+        <div
+          className={`min-h-0 flex-1 overflow-hidden flex-col ${
+            mobilePreview ? 'flex w-full' : 'hidden'
+          } ${showPreview ? 'lg:flex lg:w-1/2' : 'lg:hidden'}`}
+        >
+          <div className="px-4 py-2 border-b bg-muted/20 text-xs text-muted-foreground text-center">
+            Live Preview — updates as you type
+          </div>
+          <div className="flex-1 overflow-auto p-4 bg-gray-50">
+            <div className="flex justify-center">
+              <div className="bg-white shadow-lg" style={{ zoom: 0.55, width: 794 }}>
+                <Suspense fallback={<div className="flex items-center justify-center h-[400px] text-sm text-muted-foreground">Loading preview...</div>}>
+                  <CVStudioFrame design={design}>
+                    <LivePreview templateName={resolvedTemplateName} data={liveData} />
+                  </CVStudioFrame>
+                </Suspense>
               </div>
             </div>
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

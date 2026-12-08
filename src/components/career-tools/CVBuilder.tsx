@@ -29,7 +29,6 @@ import {
   type CandidateCV
 } from '@/lib/careerTools';
 import { targetingHeadline } from '@/lib/jobTargeting';
-import { getTemplateDefaultContent } from '@/data/templateDefaultContent';
 import { designFromTemplateData } from '@/lib/cvDesign';
 import { PriceTag } from '@/components/payments/PriceTag';
 import { productForTemplateName, quoteProductPrice } from '@/lib/pricing';
@@ -327,7 +326,14 @@ export default function CVBuilder({
         template_id: selectedTemplate.id,
         title: cvName,
         content: {
-          ...getTemplateDefaultContent(selectedTemplate.name),
+          personal: {},
+          skills: [],
+          experience: [],
+          education: [],
+          certifications: [],
+          achievements: [],
+          languages: [],
+          tools: [],
           design: designFromTemplateData(selectedTemplate.template_data, selectedTemplate.name),
         },
         is_primary: cvs.length === 0

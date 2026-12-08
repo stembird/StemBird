@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Plus, FileText, Download, Star, Trash2, Copy, Edit, RefreshCw } from 'lucide-react';
+import { Plus, FileText, Download, Star, Trash2, Copy, Edit, RefreshCw, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import CVTemplatePreview from '@/components/cv/CVTemplatePreview';
@@ -71,6 +71,7 @@ export default function CVBuilder({
   const [isCreating, setIsCreating] = useState(false);
   const [showTemplateDialog, setShowTemplateDialog] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [isFullPreview, setIsFullPreview] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadCV, setDownloadCV] = useState<CandidateCV | null>(null);
   const [switchTemplateCV, setSwitchTemplateCV] = useState<CandidateCV | null>(null);
@@ -265,17 +266,20 @@ export default function CVBuilder({
 
   function handleEditCV(cv: CandidateCV) {
     setSelectedCV(cv);
+    setIsFullPreview(false);
     setIsEditing(true);
   }
 
   function handleEditorSave() {
     setIsEditing(false);
+    setIsFullPreview(false);
     setSelectedCV(null);
     loadData();
   }
 
   function handleEditorCancel() {
     setIsEditing(false);
+    setIsFullPreview(false);
     setSelectedCV(null);
   }
 
@@ -341,6 +345,7 @@ export default function CVBuilder({
 
       setCvs([newCV, ...cvs]);
       setSelectedCV(newCV);
+      setIsFullPreview(false);
       setIsEditing(true);
       
       toast({
@@ -407,6 +412,7 @@ export default function CVBuilder({
 
       setCvs([newCV, ...cvs]);
       setSelectedCV(newCV);
+      setIsFullPreview(false);
       setIsEditing(true);
       
       toast({
@@ -487,6 +493,56 @@ export default function CVBuilder({
     );
   }
 
+  if (isEditing && selectedCV) {
+    return (
+      <div
+        className={`flex w-full flex-col gap-4 overflow-x-auto overflow-y-auto ${
+          isFullPreview
+            ? 'fixed inset-0 z-[60] h-dvh bg-background p-0'
+            : 'mx-auto min-h-[calc(100dvh-10rem)] max-w-[1600px] px-0 py-2 sm:px-4'
+        }`}
+      >
+        <div className={isFullPreview ? 'hidden' : ''}>
+          <Button variant="ghost" size="sm" onClick={handleEditorCancel}>
+            <ArrowLeft className="mr-1 h-4 w-4" />
+            Back to CVs
+          </Button>
+          <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#0A66C2] sm:text-2xl">
+            Edit CV: {selectedCV.title}
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Edit your details and review the live preview on larger screens.
+          </p>
+        </div>
+        <div className={isFullPreview ? 'hidden' : 'shrink-0'}>
+          <JobTargetingPanel
+            cvs={cvs}
+            activeCv={selectedCV}
+            initialJobId={initialJobId || selectedCV.target_job_id}
+            onCvUpdated={handleCvUpdated}
+          />
+        </div>
+        <div
+          className={
+            isFullPreview
+              ? 'min-h-0 flex-1 overflow-hidden'
+              : 'min-h-[70vh] flex-1 overflow-auto rounded-lg border bg-background'
+          }
+        >
+          <CVEditor
+            cv={selectedCV}
+            templateName={getTemplateName(selectedCV.template_id)}
+            templateData={templates.find((template) => template.id === selectedCV.template_id)?.template_data}
+            jdText={selectedCV.target_jd_text}
+            onSave={handleEditorSave}
+            onCancel={handleEditorCancel}
+            onFullPreviewChange={setIsFullPreview}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-8">
       <div className="space-y-1 text-center">
@@ -500,7 +556,7 @@ export default function CVBuilder({
 
       <JobTargetingPanel
         cvs={cvs}
-        activeCv={isEditing ? selectedCV : null}
+        activeCv={null}
         initialJobId={initialJobId}
         onCvUpdated={handleCvUpdated}
         onOpenCv={handleEditCV}
@@ -665,41 +721,6 @@ export default function CVBuilder({
           Your saved CVs will show up here once you pick a template above.
         </p>
       )}
-
-      <Dialog open={isEditing} onOpenChange={setIsEditing}>
-        <DialogContent className="max-w-6xl w-[95vw] max-h-[90vh] h-[90vh] overflow-hidden flex flex-col p-0">
-          <DialogHeader className="px-6 pt-6 pb-2">
-            <DialogTitle>Edit CV: {selectedCV?.title}</DialogTitle>
-            <DialogDescription>
-              Add, remove, or edit your CV sections. The live preview on the right shows exactly how your download will look.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex-1 overflow-hidden flex flex-col">
-            {selectedCV && (
-              <>
-                <div className="shrink-0 px-6 pb-3">
-                  <JobTargetingPanel
-                    cvs={cvs}
-                    activeCv={selectedCV}
-                    initialJobId={initialJobId || selectedCV.target_job_id}
-                    onCvUpdated={handleCvUpdated}
-                  />
-                </div>
-                <div className="flex-1 overflow-hidden">
-                  <CVEditor
-                    cv={selectedCV}
-                    templateName={getTemplateName(selectedCV.template_id)}
-                    templateData={templates.find((template) => template.id === selectedCV.template_id)?.template_data}
-                    jdText={selectedCV.target_jd_text}
-                    onSave={handleEditorSave}
-                    onCancel={handleEditorCancel}
-                  />
-                </div>
-              </>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
 
       {/* CV Download Dialog */}
       {downloadCV && (

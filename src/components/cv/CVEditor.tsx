@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Plus, Trash2, Save, X, Eye, EyeOff, ChevronDown, ChevronRight, Camera } from 'lucide-react';
+import { Plus, Trash2, Save, X, Eye, EyeOff, ArrowLeft, ChevronDown, ChevronRight, Camera } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import SuggestFieldButton from '@/components/career-tools/SuggestFieldButton';
 import CVDesignToolbar from '@/components/cv/CVDesignToolbar';
@@ -40,6 +40,7 @@ interface CVEditorProps {
   jdText?: string | null;
   onSave: () => void;
   onCancel: () => void;
+  onFullPreviewChange?: (show: boolean) => void;
 }
 
 function extrasFromRawContent(raw: unknown, templateName?: string): Record<string, unknown> {
@@ -100,10 +101,18 @@ function Section({ title, children, defaultOpen = true }: { title: string; child
   );
 }
 
-export default function CVEditor({ cv, templateName, templateData, jdText = null, onSave, onCancel }: CVEditorProps) {
+export default function CVEditor({
+  cv,
+  templateName,
+  templateData,
+  jdText = null,
+  onSave,
+  onCancel,
+  onFullPreviewChange,
+}: CVEditorProps) {
   const [saving, setSaving] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
-  const [mobilePreview, setMobilePreview] = useState(false);
+  const [showFullPreview, setShowFullPreview] = useState(false);
   const [usage, setUsage] = useState<SuggestUsage | null>(null);
   const { toast } = useToast();
 
@@ -198,6 +207,15 @@ export default function CVEditor({ cv, templateName, templateData, jdText = null
     ...extras,
   };
   const liveData = toTemplateProps(editorContent, resolvedTemplateName);
+  const previewDocument = (
+    <div className="bg-white shadow-lg" style={{ zoom: 0.55, width: 794 }}>
+      <Suspense fallback={<div className="flex h-[400px] items-center justify-center text-sm text-muted-foreground">Loading preview...</div>}>
+        <CVStudioFrame design={design}>
+          <LivePreview templateName={resolvedTemplateName} data={liveData} />
+        </CVStudioFrame>
+      </Suspense>
+    </div>
+  );
 
   const handleSave = async () => {
     try {
@@ -225,8 +243,36 @@ export default function CVEditor({ cv, templateName, templateData, jdText = null
     }
   };
 
+  const openFullPreview = () => {
+    setShowFullPreview(true);
+    onFullPreviewChange?.(true);
+  };
+  const closeFullPreview = () => {
+    setShowFullPreview(false);
+    onFullPreviewChange?.(false);
+  };
+
+  if (showFullPreview) {
+    return (
+      <div className="flex h-full min-h-0 min-w-0 flex-col">
+        <div className="flex shrink-0 items-center gap-3 border-b bg-muted/30 px-4 py-3">
+          <Button size="sm" variant="outline" onClick={closeFullPreview}>
+            <ArrowLeft className="mr-1 h-4 w-4" />
+            Back to editor
+          </Button>
+          <span className="text-sm font-medium">Full CV Preview</span>
+        </div>
+        <div className="min-h-0 flex-1 overflow-auto bg-gray-50 p-4">
+          <div className="flex min-w-max justify-center">
+            {previewDocument}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex min-h-[70vh] min-w-0 flex-col">
       {/* Toolbar */}
       <div className="flex items-center justify-between px-4 py-2 border-b bg-muted/30">
         <span className="min-w-0 truncate text-sm text-muted-foreground">
@@ -237,15 +283,6 @@ export default function CVEditor({ cv, templateName, templateData, jdText = null
             </span>
           )}
         </span>
-        <Button
-          className="shrink-0 lg:hidden"
-          size="sm"
-          variant="outline"
-          onClick={() => setMobilePreview((preview) => !preview)}
-        >
-          {mobilePreview ? <EyeOff className="h-4 w-4 mr-1" /> : <Eye className="h-4 w-4 mr-1" />}
-          {mobilePreview ? 'Back to editor' : 'See preview'}
-        </Button>
         <Button className="hidden shrink-0 lg:inline-flex" size="sm" variant="outline" onClick={() => setShowPreview(p => !p)}>
           {showPreview ? <EyeOff className="h-4 w-4 mr-1" /> : <Eye className="h-4 w-4 mr-1" />}
           {showPreview ? 'Hide Preview' : 'Show Preview'}
@@ -253,10 +290,10 @@ export default function CVEditor({ cv, templateName, templateData, jdText = null
       </div>
       <CVDesignToolbar design={design} templateName={resolvedTemplateName} onChange={setDesign} />
 
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col overflow-auto lg:flex-row lg:overflow-hidden">
         {/* ── LEFT: Form ── */}
         <div
-          className={`min-h-0 flex-1 overflow-y-auto p-4 space-y-4 ${mobilePreview ? 'hidden lg:flex lg:flex-col' : 'flex flex-col'} ${
+          className={`min-h-0 min-w-0 flex-1 overflow-auto p-4 space-y-4 ${
             showPreview ? 'lg:w-1/2 lg:border-r' : 'lg:w-full'
           }`}
         >
@@ -510,30 +547,30 @@ export default function CVEditor({ cv, templateName, templateData, jdText = null
           )}
 
           {/* Save / Cancel */}
-          <div className="flex justify-end gap-2 sticky bottom-0 bg-background pt-4 pb-2 border-t">
-            <Button variant="outline" onClick={onCancel} disabled={saving}><X className="h-4 w-4 mr-2" />Cancel</Button>
-            <Button onClick={handleSave} disabled={saving}><Save className="h-4 w-4 mr-2" />{saving ? 'Saving...' : 'Save Changes'}</Button>
+          <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 border-t bg-background pt-4 pb-2">
+            <Button variant="outline" onClick={openFullPreview}>
+              <Eye className="mr-2 h-4 w-4" />
+              See full preview
+            </Button>
+            <div className="flex gap-2">
+              <Button variant="outline" onClick={onCancel} disabled={saving}><X className="h-4 w-4 mr-2" />Cancel</Button>
+              <Button onClick={handleSave} disabled={saving}><Save className="h-4 w-4 mr-2" />{saving ? 'Saving...' : 'Save Changes'}</Button>
+            </div>
           </div>
         </div>
 
         {/* ── RIGHT: Live Preview ── */}
         <div
-          className={`min-h-0 flex-1 overflow-hidden flex-col ${
-            mobilePreview ? 'flex w-full' : 'hidden'
-          } ${showPreview ? 'lg:flex lg:w-1/2' : 'lg:hidden'}`}
+          className={`hidden min-h-0 flex-1 overflow-hidden flex-col ${
+            showPreview ? 'lg:flex lg:w-1/2' : 'lg:hidden'
+          }`}
         >
           <div className="px-4 py-2 border-b bg-muted/20 text-xs text-muted-foreground text-center">
             Live Preview — updates as you type
           </div>
           <div className="flex-1 overflow-auto p-4 bg-gray-50">
             <div className="flex justify-center">
-              <div className="bg-white shadow-lg" style={{ zoom: 0.55, width: 794 }}>
-                <Suspense fallback={<div className="flex items-center justify-center h-[400px] text-sm text-muted-foreground">Loading preview...</div>}>
-                  <CVStudioFrame design={design}>
-                    <LivePreview templateName={resolvedTemplateName} data={liveData} />
-                  </CVStudioFrame>
-                </Suspense>
-              </div>
+              {previewDocument}
             </div>
           </div>
         </div>

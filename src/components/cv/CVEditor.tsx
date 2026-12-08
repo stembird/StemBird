@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Plus, Trash2, Save, X, Eye, EyeOff, ArrowLeft, ChevronDown, ChevronRight, Camera } from 'lucide-react';
+import { Plus, Trash2, Save, X, Eye, EyeOff, Download, ArrowLeft, ChevronDown, ChevronRight, Camera } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import SuggestFieldButton from '@/components/career-tools/SuggestFieldButton';
 import CVDesignToolbar from '@/components/cv/CVDesignToolbar';
@@ -40,6 +40,7 @@ interface CVEditorProps {
   jdText?: string | null;
   onSave: () => void;
   onCancel: () => void;
+  onDownload: (cv: CandidateCV) => void;
   onFullPreviewChange?: (show: boolean) => void;
 }
 
@@ -108,6 +109,7 @@ export default function CVEditor({
   jdText = null,
   onSave,
   onCancel,
+  onDownload,
   onFullPreviewChange,
 }: CVEditorProps) {
   const [saving, setSaving] = useState(false);
@@ -207,6 +209,19 @@ export default function CVEditor({
     ...extras,
   };
   const liveData = toTemplateProps(editorContent, resolvedTemplateName);
+  const contentForSave = {
+    ...cv.content,
+    personal,
+    skills: skills.filter(s => s.trim()),
+    experience: experience.filter(e => e.jobTitle || e.company),
+    education: education.filter(e => e.degree || e.institution),
+    certifications: certifications.filter(c => c.trim()),
+    achievements: achievements.filter(a => a.trim()),
+    languages: languages.filter(l => l.trim()),
+    tools: tools.filter(t => t.trim()),
+    design,
+    ...extras,
+  };
   const previewDocument = (
     <div className="bg-white shadow-lg" style={{ zoom: 0.55, width: 794 }}>
       <Suspense fallback={<div className="flex h-[400px] items-center justify-center text-sm text-muted-foreground">Loading preview...</div>}>
@@ -220,20 +235,7 @@ export default function CVEditor({
   const handleSave = async () => {
     try {
       setSaving(true);
-      const updatedContent = {
-        ...cv.content,
-        personal,
-        skills: skills.filter(s => s.trim()),
-        experience: experience.filter(e => e.jobTitle || e.company),
-        education: education.filter(e => e.degree || e.institution),
-        certifications: certifications.filter(c => c.trim()),
-        achievements: achievements.filter(a => a.trim()),
-        languages: languages.filter(l => l.trim()),
-        tools: tools.filter(t => t.trim()),
-        design,
-        ...extras,
-      };
-      await updateCV(cv.id, { content: updatedContent });
+      await updateCV(cv.id, { content: contentForSave });
       toast({ title: 'Saved', description: 'CV updated successfully' });
       onSave();
     } catch (error: any) {
@@ -242,6 +244,7 @@ export default function CVEditor({
       setSaving(false);
     }
   };
+  const handleDownload = () => onDownload({ ...cv, content: contentForSave });
 
   const openFullPreview = () => {
     setShowFullPreview(true);
@@ -283,10 +286,16 @@ export default function CVEditor({
             </span>
           )}
         </span>
-        <Button className="hidden shrink-0 lg:inline-flex" size="sm" variant="outline" onClick={() => setShowPreview(p => !p)}>
-          {showPreview ? <EyeOff className="h-4 w-4 mr-1" /> : <Eye className="h-4 w-4 mr-1" />}
-          {showPreview ? 'Hide Preview' : 'Show Preview'}
-        </Button>
+        <div className="flex shrink-0 gap-2">
+          <Button size="sm" variant="outline" onClick={handleDownload}>
+            <Download className="mr-1 h-4 w-4" />
+            Download
+          </Button>
+          <Button className="hidden lg:inline-flex" size="sm" variant="outline" onClick={() => setShowPreview(p => !p)}>
+            {showPreview ? <EyeOff className="h-4 w-4 mr-1" /> : <Eye className="h-4 w-4 mr-1" />}
+            {showPreview ? 'Hide Preview' : 'Show Preview'}
+          </Button>
+        </div>
       </div>
       <CVDesignToolbar design={design} templateName={resolvedTemplateName} onChange={setDesign} />
 
@@ -548,10 +557,16 @@ export default function CVEditor({
 
           {/* Save / Cancel */}
           <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 border-t bg-background pt-4 pb-2">
-            <Button variant="outline" onClick={openFullPreview}>
-              <Eye className="mr-2 h-4 w-4" />
-              See full preview
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" onClick={openFullPreview}>
+                <Eye className="mr-2 h-4 w-4" />
+                See full preview
+              </Button>
+              <Button variant="outline" onClick={handleDownload}>
+                <Download className="mr-2 h-4 w-4" />
+                Download
+              </Button>
+            </div>
             <div className="flex gap-2">
               <Button variant="outline" onClick={onCancel} disabled={saving}><X className="h-4 w-4 mr-2" />Cancel</Button>
               <Button onClick={handleSave} disabled={saving}><Save className="h-4 w-4 mr-2" />{saving ? 'Saving...' : 'Save Changes'}</Button>

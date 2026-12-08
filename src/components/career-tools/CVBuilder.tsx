@@ -495,51 +495,69 @@ export default function CVBuilder({
 
   if (isEditing && selectedCV) {
     return (
-      <div
-        className={`flex w-full flex-col gap-4 overflow-x-auto overflow-y-auto ${
-          isFullPreview
-            ? 'fixed inset-0 z-[60] h-dvh bg-background p-0'
-            : 'mx-auto min-h-[calc(100dvh-10rem)] max-w-[1600px] px-0 py-2 sm:px-4'
-        }`}
-      >
-        <div className={isFullPreview ? 'hidden' : ''}>
-          <Button variant="ghost" size="sm" onClick={handleEditorCancel}>
-            <ArrowLeft className="mr-1 h-4 w-4" />
-            Back to CVs
-          </Button>
-          <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#0A66C2] sm:text-2xl">
-            Edit CV: {selectedCV.title}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Edit your details and review the live preview on larger screens.
-          </p>
-        </div>
-        <div className={isFullPreview ? 'hidden' : 'shrink-0'}>
-          <JobTargetingPanel
-            cvs={cvs}
-            activeCv={selectedCV}
-            initialJobId={initialJobId || selectedCV.target_job_id}
-            onCvUpdated={handleCvUpdated}
-          />
-        </div>
+      <>
         <div
-          className={
+          className={`flex w-full flex-col gap-4 overflow-x-auto overflow-y-auto ${
             isFullPreview
-              ? 'min-h-0 flex-1 overflow-hidden'
-              : 'min-h-[70vh] flex-1 overflow-auto rounded-lg border bg-background'
-          }
+              ? 'fixed inset-0 z-[60] h-dvh bg-background p-0'
+              : 'mx-auto min-h-[calc(100dvh-10rem)] max-w-[1600px] px-0 py-2 sm:px-4'
+          }`}
         >
-          <CVEditor
-            cv={selectedCV}
-            templateName={getTemplateName(selectedCV.template_id)}
-            templateData={templates.find((template) => template.id === selectedCV.template_id)?.template_data}
-            jdText={selectedCV.target_jd_text}
-            onSave={handleEditorSave}
-            onCancel={handleEditorCancel}
-            onFullPreviewChange={setIsFullPreview}
-          />
+          <div className={isFullPreview ? 'hidden' : ''}>
+            <Button variant="ghost" size="sm" onClick={handleEditorCancel}>
+              <ArrowLeft className="mr-1 h-4 w-4" />
+              Back to CVs
+            </Button>
+            <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#0A66C2] sm:text-2xl">
+              Edit CV: {selectedCV.title}
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Edit your details and review the live preview on larger screens.
+            </p>
+          </div>
+          <div className={isFullPreview ? 'hidden' : 'shrink-0'}>
+            <JobTargetingPanel
+              cvs={cvs}
+              activeCv={selectedCV}
+              initialJobId={initialJobId || selectedCV.target_job_id}
+              onCvUpdated={handleCvUpdated}
+            />
+          </div>
+          <div
+            className={
+              isFullPreview
+                ? 'min-h-0 flex-1 overflow-hidden'
+                : 'min-h-[70vh] flex-1 overflow-auto rounded-lg border bg-background'
+            }
+          >
+            <CVEditor
+              cv={selectedCV}
+              templateName={getTemplateName(selectedCV.template_id)}
+              templateData={templates.find((template) => template.id === selectedCV.template_id)?.template_data}
+              jdText={selectedCV.target_jd_text}
+              onSave={handleEditorSave}
+              onCancel={handleEditorCancel}
+              onDownload={handleDownload}
+              onFullPreviewChange={setIsFullPreview}
+            />
+          </div>
         </div>
-      </div>
+        {downloadCV && (
+          <CVDownloadDialog
+            open={isDownloading}
+            onOpenChange={setIsDownloading}
+            cv={downloadCV}
+            templateName={getTemplateName(downloadCV.template_id)}
+          />
+        )}
+        <TemplateUnlockDialog
+          checkout={checkout}
+          onOpenChange={(open) => {
+            if (!open) setCheckout(null);
+          }}
+          onSuccess={handlePaid}
+        />
+      </>
     );
   }
 

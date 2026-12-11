@@ -3880,10 +3880,13 @@ export type Database = {
         Row: {
           avatar_url: string | null
           created_at: string | null
+          first_name: string | null
           full_name: string | null
           id: string
           job_alert_emails: boolean | null
+          last_name: string | null
           marketing_emails: boolean | null
+          phone: string | null
           role: string | null
           transactional_emails: boolean | null
           updated_at: string | null
@@ -3892,10 +3895,13 @@ export type Database = {
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
+          first_name?: string | null
           full_name?: string | null
           id?: string
           job_alert_emails?: boolean | null
+          last_name?: string | null
           marketing_emails?: boolean | null
+          phone?: string | null
           role?: string | null
           transactional_emails?: boolean | null
           updated_at?: string | null
@@ -3904,10 +3910,13 @@ export type Database = {
         Update: {
           avatar_url?: string | null
           created_at?: string | null
+          first_name?: string | null
           full_name?: string | null
           id?: string
           job_alert_emails?: boolean | null
+          last_name?: string | null
           marketing_emails?: boolean | null
+          phone?: string | null
           role?: string | null
           transactional_emails?: boolean | null
           updated_at?: string | null

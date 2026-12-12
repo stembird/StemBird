@@ -1,0 +1,54 @@
+# ============================================================
+# StemBird public Next.js application
+# ============================================================
+
+FROM node:20-slim AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+
+FROM node:20-slim AS builder
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+# Cap the build heap. `next build` on a 4 GB Contabo VPS otherwise starts
+# swapping and the Coolify build looks "hung"; raise this only if you see
+# "JavaScript heap out of memory" during the build.
+ENV NODE_OPTIONS=--max-old-space-size=2048
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+FROM node:20-slim AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+ENV NEXT_TELEMETRY_DISABLED=1
+# Must stay below the container memory limit set in docker-compose.coolify.yml,
+# otherwise the kernel OOM-kills the container instead of V8 collecting.
+ENV NODE_OPTIONS=--max-old-space-size=1024
+
+RUN addgroup --system --gid 1001 nodejs \
+    && adduser --system --uid 1001 nextjs
+
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+# ISR writes regenerated HTML and the fetch cache into .next/cache. The path
+# must exist and be owned by the runtime user, otherwise Next logs
+# "Failed to write cache" and every request pays for a cold render. Mount a
+# volume here in Coolify so a redeploy does not throw the cache away.
+RUN mkdir -p /app/.next/cache && chown -R nextjs:nodejs /app/.next
+
+USER nextjs
+EXPOSE 3000
+
+# node:20-slim has no curl/wget, so probe with node itself. /api/health does no
+# database work, which keeps a slow Supabase from marking the app unhealthy.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=5 \
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
+CMD ["node", "server.js"]
+

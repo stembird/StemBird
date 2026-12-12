@@ -6,5 +6,3 @@ worker/.env
 *.tsbuildinfo
 .git
 .gitignore
-Dockerfile
-.dockerignore

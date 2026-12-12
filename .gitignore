@@ -42,3 +42,10 @@ out/
 # Temporarily excluded until PAT has workflow scope
 .github/workflows/
 
+
+# local diagnostics output
+coolify-report.txt
+coolify-logs.txt
+coolify-action.txt
+coolify-extra.txt
+probe-report.txt

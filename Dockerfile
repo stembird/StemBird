@@ -1,14 +1,18 @@
 # ============================================================
 # StemBird background worker image
-# Used by Railway to run the standalone scrape worker.
-#
-# Vercel builds the Next.js app with its own pipeline and
-# ignores this file — this Dockerfile only matters on Railway.
+# Runs scheduled scraping and social automation separately from
+# the public Next.js application.
 # ============================================================
 
 FROM node:20-slim
 
 WORKDIR /app
+
+ENV NEXT_TELEMETRY_DISABLED=1
+# Scraping keeps PDFs, cheerio DOMs and canvas bitmaps in memory. Cap the V8
+# heap so a runaway batch throws "heap out of memory" in this container instead
+# of OOM-killing the web container next to it.
+ENV NODE_OPTIONS=--max-old-space-size=1536
 
 # Install all deps first (better layer caching).
 # npm ci installs devDependencies too (tsx is required at runtime

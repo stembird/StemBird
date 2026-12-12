@@ -1,0 +1,154 @@
+# Migration status — read this instead of scrolling the chat
+
+## RESOLVED (site is back)
+
+`2026-12-12` — the app was wedged. A restart via the Coolify API restored it:
+
+```
+/favicon.ico -> 200 in 773ms     /jobs -> 200 in 376ms   (ISR HIT)
+/robots.txt  -> 200 in 162ms     /      -> 200 in 1118ms  (ISR STALE)
+/sitemap.xml -> 200 in 1577ms    /api/cron/expire-jobs -> 401 (CRON_SECRET is set)
+```
+
+The hidden clue: **static files timed out too**. `/favicon.ico` doesn't touch
+Supabase or the scraper, so the whole Node process was blocked — not a slow page.
+
+## What was actually wrong
+
+| Finding | Evidence |
+| --- | --- |
+| App runs `next start` via **Railpack**, not `Dockerfile.web` | logs: `> next start`, `✓ Ready in 883ms` |
+| Process wedged; restart fixes it | all paths timed out before, all 200 after |
+| Scraper was running **inside the web container** | logs: `[process] Error: <job url> SCRAPER_USER_ID not set` |
+| `SCRAPER_USER_ID` is missing on the web app | same lines; every scrape item fails after fetching the page |
+| Hundreds of stale Server Action POSTs | `Error: Failed to find Server Action "y"` |
+| No Coolify scheduled tasks | API: `scheduled-tasks` = 0 on both apps |
+| Worker container is dead | `status exited:unhealthy`, logs: `Application is not running` |
+| No healthcheck, no memory limit | API: `health_check: off`, `limits: 0 mem / 0 cpu` |
+
+Most likely trigger of the wedge: a scrape batch (admin "Process queue" button or
+an external cron with `CRON_SECRET`) plus a flood of stale Server Action requests,
+all in the one Node process that also serves pages. It never recovers on its own.
+
+## Do next, in this order
+
+1. **Deploy** so `app/api/health` exists. Do **not** enable a healthcheck on
+   `/api/health` until after that deploy — a 404 path would make every container
+   unhealthy and restart-loop.
+2. **Then** turn on the healthcheck in Coolify (app → Healthcheck → path
+   `/api/health`, ~30s interval) so a future wedge self-heals.
+3. **Stop the scraper running on the web container.** `SCRAPER_USER_ID` is unset
+   there, so the work is 100% wasted. Either set it properly or keep scraping on
+   GitHub Actions (`discover.yml` / `process.yml` already do exactly that, on
+   runners, with the secret).
+4. **Fix or remove the `stembird-worker` app.** It's `exited:unhealthy`;
+   `worker/src/env.ts` throws at import when `NEXT_PUBLIC_SUPABASE_URL` or
+   `SUPABASE_SERVICE_ROLE_KEY` is missing. Don't run it *and* the GitHub Actions
+   workflows — that double-scrapes.
+5. Consider switching the web app's build pack from Railpack to Dockerfile
+   (`Dockerfile.web`): it gives a healthcheck, a V8 heap cap, and a persistent
+   `.next/cache`. Optional while the site is stable.
+
+## Access notes
+
+- SSH to `77.216.246.249` is still not working: the `careersasa` key is valid and
+  unencrypted but is not in `authorized_keys` for `root` or any user tried.
+- The Coolify API works with a root token at `https://coolify.stembird.com/api/v1`
+  (API access must stay enabled under Settings → Advanced → "API and MCP").
+  **Revoke the token in Keys & Tokens when we're done.**
+
+## Helper scripts added
+
+| Script | Purpose |
+| --- | --- |
+| `scripts/coolify-report.mjs` | app inventory → `coolify-report.txt` |
+| `scripts/coolify-logs.mjs` | app container logs → `coolify-logs.txt` |
+| `scripts/coolify-action.mjs` | restart / start / stop / deploy → `coolify-action.txt` |
+| `scripts/probe-site.mjs` | timed URL probe → `probe-report.txt` |
+| `scripts/coolify-heavy-crons.mjs` | disable heavy scheduled tasks (dry-run by default) |
+| `scripts/diagnose-coolify.sh` | full VPS collector (needs SSH) |
+| `scripts/fix-coolify-host.sh` | swap / MTU / disk / OOM fixes (needs SSH) |
+
+## Code changes awaiting deploy
+
+- `app/api/health/route.ts` — DB-free liveness probe (new)
+- `Dockerfile.web` — HEALTHCHECK, heap cap, pre-created `.next/cache`
+- `Dockerfile` — worker heap cap
+- `docker-compose.coolify.yml` — no host port publish, healthchecks, memory limits,
+  ISR cache volume, log rotation
+- `worker/src/server.ts` — `/health` answers before the WORKER_SECRET check
+- `next-sitemap.config.js` — accepts `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+
+## What is actually broken (measured, not guessed)
+
+| Probe | Result |
+| --- | --- |
+| `https://stembird.com/api/health` | 504 after 31.4s, later no response at all (15s timeout) |
+| DNS / TCP / TLS to the domain | 12 ms / 230 ms / 1.28 s — fine |
+| `stembird.com` A record | `77.216.246.249` (your VPS, **not** Cloudflare) |
+| `https://coolify.stembird.com/api/v1/health` | 200 in 1.24 s — Coolify itself is healthy |
+| `:3000` / `:3001` on the host | refused — no published port |
+
+**Conclusion:** the app container is up but its Node process is not answering HTTP.
+Proof: `/api/health` does not exist in your deployed build, so a healthy Next.js
+server would 404 it in ~1 ms. Yours hangs until Traefik returns 504.
+
+Ruled out: DNS, TLS, CDN/Cloudflare, Coolify control plane, Supabase, cold ISR.
+
+Still possible: **the event loop is blocked** (a 300-second `scrape-process` job
+running inside the web container) or **the container is OOM restart-looping**.
+
+Corroborating check: your Vercel crons run at 05:00 / 05:30 / 06:00 / 07:00 UTC.
+If the site dies every morning in that window and returns after a restart, the
+heavy cron is the cause.
+
+## Do now
+
+1. **Coolify → project → `stembird.com` app → Restart.** Restores service.
+   A fast 404 on `/api/health` afterwards means healthy (that route isn't deployed yet).
+2. Move the heavy crons off the web container (see below).
+
+## Two ways to let me finish
+
+**A. SSH (best — gives me logs, stats, restart counts).**
+
+```powershell
+$pub = ((Get-Content "$env:USERPROFILE\.ssh\careersasa.pub" -Raw) -replace "`r","").Trim()
+ssh root@77.216.246.249 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo '$pub' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && echo INSTALLED && tail -1 ~/.ssh/authorized_keys"
+```
+
+You should see `INSTALLED` plus the key. If not, paste the output of:
+
+```powershell
+ssh root@77.216.246.249 "whoami; ls -l ~/.ssh/authorized_keys 2>&1; grep -c ssh-ed25519 ~/.ssh/authorized_keys 2>&1"
+```
+
+My key is valid and unencrypted (`cipher=none`), so a `Permission denied` means the
+key is not in `authorized_keys`, or the login user is not `root`.
+
+**B. Coolify API token** (write access to the project). Paste it and I drive
+`https://coolify.stembird.com/api/v1` — list the app, disable the heavy scheduled
+tasks, trigger a clean redeploy. No container logs, but it applies the fix.
+
+## What I run the moment I have SSH
+
+```bash
+docker ps -a --format 'table {{.Names}}\t{{.Status}}'
+docker inspect <web> --format '{{.RestartCount}} {{.State.OOMKilled}}'
+docker logs --tail 200 <web>
+free -h; dmesg -T | grep -i 'killed process'
+docker exec <web> node -e "fetch('http://127.0.0.1:3000/').then(r=>console.log(r.status)).catch(e=>console.log('FAILED',e.message))"
+```
+
+## Repo changes already made (awaiting deploy)
+
+- `app/api/health/route.ts` — DB-free liveness probe (new)
+- `Dockerfile.web` — HEALTHCHECK, heap cap, pre-created `.next/cache`
+- `Dockerfile` — worker heap cap
+- `docker-compose.coolify.yml` — no host port publish, healthchecks, memory limits,
+  persistent ISR cache volume, log rotation
+- `worker/src/server.ts` — `/health` answers before the WORKER_SECRET check
+- `next-sitemap.config.js` — accepts `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `scripts/` — `diagnose-coolify.sh`, `fix-coolify-host.sh`, `coolify-heavy-crons.mjs`
+- `COOLIFY_TROUBLESHOOTING.md`, `COOLIFY_DEPLOYMENT.md` — runbook + corrected cron ownership

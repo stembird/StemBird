@@ -21,6 +21,18 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    // Same guard as /api/cron/scrape-process: without SCRAPER_USER_ID every
+    // item is fetched and then rejected, so a click here pins the web process
+    // for minutes and publishes nothing. Refuse clearly instead.
+    if (!process.env.SCRAPER_USER_ID) {
+      return NextResponse.json(
+        {
+          error: 'SCRAPER_USER_ID is not configured; refusing to run scrape processing',
+        },
+        { status: 503 }
+      )
+    }
+
     const body = await request.json().catch(() => ({}))
     const maxJobs = resolveProcessQueueBatch(body.max)
 

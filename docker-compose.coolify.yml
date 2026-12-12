@@ -1,0 +1,96 @@
+# ============================================================
+# Coolify deployment for StemBird (Contabo VPS)
+#
+# Two services, both reached through Coolify's proxy only:
+#   web    — public Next.js app      (Dockerfile.web, port 3000)
+#   worker — cron + scraping         (Dockerfile,     port 3001 /health)
+#
+# Sizing note: the memory limits below assume at least 4 GB of RAM
+# (8 GB recommended once the worker is scraping). If the VPS is smaller,
+# lower the limits AND the matching NODE_OPTIONS values together — a heap cap
+# above the container limit means the kernel OOM-kills instead of V8 collecting.
+# ============================================================
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    restart: unless-stopped
+    init: true
+    # Do NOT publish 3000 on the host. Coolify's proxy reaches the container
+    # over the coolify network, and a host publish collides with Coolify's own
+    # port allocation (and with a second copy of this stack).
+    expose:
+      - "3000"
+    environment:
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: "--max-old-space-size=1024"
+    volumes:
+      # Persist the ISR / fetch cache across restarts. Without this every
+      # redeploy starts cold, and the first crawler that hits a job page pays
+      # for a full Supabase render — which is what turns a deploy into a
+      # site-wide "gateway timeout" after a DNS cutover.
+      - stembird-next-cache:/app/.next/cache
+    healthcheck:
+      # /api/health does no database work, so a slow Supabase cannot mark the
+      # app unhealthy and trigger a restart loop.
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["npm", "run", "worker:start"]
+    restart: unless-stopped
+    init: true
+    expose:
+      - "3001"
+    environment:
+      WORKER_HTTP_PORT: "3001"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: "--max-old-space-size=1536"
+    healthcheck:
+      # /health is served before the WORKER_SECRET check (worker/src/server.ts),
+      # so this works whether or not a secret is configured.
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 2048M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  stembird-next-cache:
+

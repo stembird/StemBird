@@ -32,14 +32,22 @@ export function startServer() {
   }
 
   const server = http.createServer(async (req, res) => {
+    const url = req.url || '/'
+    const path = url.split('?')[0]
+    const method = req.method || 'GET'
+
+    // Liveness probe runs BEFORE the shared-secret check: a container
+    // healthcheck cannot send x-worker-secret, so gating /health behind it
+    // makes the worker look unhealthy (and restart-loop) whenever
+    // WORKER_SECRET is configured. It does no work and leaks nothing.
+    if (method === 'GET' && path === '/health') {
+      return send(res, 200, { ok: true, ts: new Date().toISOString() })
+    }
+
     const secret = req.headers['x-worker-secret']
     if (env.workerSecret && secret !== env.workerSecret) {
       return send(res, 401, { error: 'Unauthorized' })
     }
-
-    const url = req.url || '/'
-    const path = url.split('?')[0]
-    const method = req.method || 'GET'
 
     try {
       if (method === 'POST' && path === '/discover') {
@@ -59,10 +67,6 @@ export function startServer() {
         const body = await readBody(req)
         const result = await runSocial({ dryRun: body.dry_run === true })
         return send(res, 200, result)
-      }
-
-      if (method === 'GET' && path === '/health') {
-        return send(res, 200, { ok: true, ts: new Date().toISOString() })
       }
 
       return send(res, 404, { error: 'Not found' })

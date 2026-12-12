@@ -15,6 +15,21 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    // Guard: without SCRAPER_USER_ID every queued item is fetched and *then*
+    // rejected ("SCRAPER_USER_ID not set in environment variables"), so this
+    // route burns the batch budget and publishes nothing. It shares its single
+    // Node process with the public site, so a run like that blocks page
+    // rendering. Fail fast instead of doing guaranteed-useless work.
+    if (!process.env.SCRAPER_USER_ID) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'SCRAPER_USER_ID is not configured; refusing to run scrape processing',
+        },
+        { status: 503 }
+      )
+    }
+
     const supabase = createServiceRoleClient()
 
     // Cheap early-exit: if nothing is pending, skip the full worker boot.

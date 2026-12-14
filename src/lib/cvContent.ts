@@ -58,6 +58,8 @@ function normalizeEducation(raw: unknown): CVEducation[] {
     const startDate = str(e.startDate);
     const endDate = str(e.endDate);
     const dates = str(e.dates) || formatDates(startDate, endDate, false);
+    let details = stringArray(e.details || e.highlights);
+    if (details.length === 0 && str(e.details)) details = [str(e.details)];
     return {
       degree: str(e.degree || e.program),
       institution: str(e.institution),
@@ -66,8 +68,22 @@ function normalizeEducation(raw: unknown): CVEducation[] {
       endDate,
       grade: str(e.grade) || undefined,
       thesis: str(e.thesis) || undefined,
+      details,
     };
   });
+}
+
+function normalizeSkillRatings(raw: unknown): Array<{ name: string; level: number }> {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((item) => {
+      const r = asRecord(item);
+      const name = str(r.name || r.skill || r.title);
+      const levelRaw = Number(r.level ?? r.rating ?? r.score);
+      const level = Number.isFinite(levelRaw) ? Math.max(0, Math.min(10, Math.round(levelRaw))) : 0;
+      return { name, level };
+    })
+    .filter((item) => item.name.length > 0);
 }
 
 function normalizeProjects(raw: unknown): CVProject[] {
@@ -190,6 +206,7 @@ export function normalizeCVContent(raw: unknown): CVContent {
     social: asStringList(source.social),
     speaking: normalizeLabeledList(source.speaking, ['event', 'location', 'year']),
     mediaFeatures: asStringList(source.mediaFeatures),
+    skillRatings: normalizeSkillRatings(source.skillRatings),
     design: source.design && typeof source.design === 'object' && !Array.isArray(source.design)
       ? source.design
       : undefined,
@@ -275,6 +292,7 @@ export function toTemplateProps(raw: unknown, _templateName?: string) {
       dates: e.dates || '',
       thesis: e.thesis,
       grade: e.grade,
+      details: e.details || [],
     })),
     certifications: content.certifications,
     achievements: content.achievements,
@@ -305,6 +323,7 @@ export function toTemplateProps(raw: unknown, _templateName?: string) {
     mediaFeatures: content.mediaFeatures || [],
     boardMemberships: content.boardMemberships || [],
     strategicInitiatives: content.strategicInitiatives || [],
+    skillRatings: content.skillRatings || [],
     design: content.design,
   };
 

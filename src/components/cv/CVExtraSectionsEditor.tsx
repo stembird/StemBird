@@ -11,6 +11,7 @@ import type { ExtraFieldDef } from '@/lib/cvTemplateExtras';
 import type { CVDesign, CVExperience, CVProject } from '@/types/careerDocuments';
 
 type SkillCategory = { title: string; skills: string[] };
+type SkillRating = { name: string; level: number };
 
 function asStrings(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
@@ -63,6 +64,18 @@ function asCategories(value: unknown): SkillCategory[] {
     return {
       title: String(record.title || ''),
       skills: Array.isArray(record.skills) ? record.skills.map((skill) => String(skill)) : [''],
+    };
+  });
+}
+
+function asRatings(value: unknown): SkillRating[] {
+  if (!Array.isArray(value)) return [];
+  return value.map((item) => {
+    const record = item && typeof item === 'object' ? (item as Record<string, unknown>) : {};
+    const level = Number(record.level);
+    return {
+      name: String(record.name || ''),
+      level: Number.isFinite(level) ? Math.max(0, Math.min(10, Math.round(level))) : 8,
     };
   });
 }
@@ -273,6 +286,62 @@ export default function CVExtraSectionsEditor({
                   onClick={() => onChange(field.key, [...items, { title: '', skills: [''] }])}
                 >
                   <Plus className="h-4 w-4 mr-1" />Add category
+                </Button>
+              </CardContent>
+            </Card>
+          );
+        }
+
+        if (field.kind === 'skillRatings') {
+          const ratings = asRatings(values[field.key]);
+          return (
+            <Card key={field.key}>
+              <CardHeader className="py-3 px-4">
+                <CardTitle className="text-sm font-semibold">{field.label}</CardTitle>
+              </CardHeader>
+              <CardContent className="pt-0 pb-4 px-4 space-y-3">
+                {field.hint && <p className="text-xs text-muted-foreground">{field.hint}</p>}
+                {ratings.map((rating, index) => (
+                  <div key={`${field.key}-${index}`} className="flex items-center gap-2">
+                    <Input
+                      value={rating.name}
+                      placeholder="Skill name"
+                      onChange={(event) => {
+                        const next = [...ratings];
+                        next[index] = { ...rating, name: event.target.value };
+                        onChange(field.key, next);
+                      }}
+                    />
+                    <Input
+                      type="number"
+                      min={0}
+                      max={10}
+                      className="w-20"
+                      aria-label="Rating out of 10"
+                      value={rating.level}
+                      onChange={(event) => {
+                        const next = [...ratings];
+                        const level = Math.max(0, Math.min(10, Math.round(Number(event.target.value) || 0)));
+                        next[index] = { ...rating, level };
+                        onChange(field.key, next);
+                      }}
+                    />
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="text-destructive px-2"
+                      onClick={() => onChange(field.key, ratings.filter((_, i) => i !== index))}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => onChange(field.key, [...ratings, { name: '', level: 8 }])}
+                >
+                  <Plus className="h-4 w-4 mr-1" />Add rating
                 </Button>
               </CardContent>
             </Card>

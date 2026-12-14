@@ -28,6 +28,8 @@ export async function resolveCVTemplate(
       return (await import('@/components/cv/templates/TechnicalEngineeringTemplate')).default;
     case 'International / ATS Optimized CV':
       return (await import('@/components/cv/templates/ATSOptimizedTemplate')).default;
+    case 'Elegant Sidebar CV':
+      return (await import('@/components/cv/templates/ElegantSidebarTemplate')).default;
     default:
       return (await import('@/components/cv/templates/ClassicTemplate')).default;
   }

@@ -44,6 +44,22 @@ import { normalizeCVContent, toTemplateProps } from './cvContent';
 }
 
 {
+  const rated = toTemplateProps({
+    personal: { name: 'Wanjiku Njeri Kamau' },
+    skills: ['JavaScript', 'SQL'],
+    skillRatings: [{ name: 'JavaScript', level: 12 }, { name: 'SQL', level: '7' }],
+    experience: [],
+    education: [{ degree: 'BSc', institution: 'DeKUT', dates: '2012 – 2015', details: ['Best project award'] }],
+  });
+
+  assert.deepEqual(rated.skillRatings, [
+    { name: 'JavaScript', level: 10 },
+    { name: 'SQL', level: 7 },
+  ]);
+  assert.deepEqual(rated.education[0].details, ['Best project award']);
+}
+
+{
   const empty = normalizeCVContent(null);
   assert.deepEqual(empty.skills, []);
   assert.deepEqual(empty.experience, []);

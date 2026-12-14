@@ -50,6 +50,12 @@ export interface CVEducation {
   endDate?: string;
   grade?: string;
   thesis?: string;
+  details?: string[];
+}
+
+export interface CVSkillRating {
+  name?: string;
+  level?: number;
 }
 
 export interface CVProject {
@@ -86,6 +92,7 @@ export interface CVContent {
   social?: string[];
   speaking?: Array<string | { event?: string; location?: string; year?: string }>;
   mediaFeatures?: string[];
+  skillRatings?: CVSkillRating[];
   design?: CVDesign;
   [key: string]: unknown;
 }

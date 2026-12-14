@@ -10,6 +10,7 @@ import { personalBrandPreviewData } from './personalBrandPreviewData';
 import { academicPreviewData } from './academicPreviewData';
 import { technicalEngineeringPreviewData } from './technicalEngineeringPreviewData';
 import { atsPreviewData } from './atsPreviewData';
+import { elegantSidebarPreviewData } from './elegantSidebarPreviewData';
 
 export interface CVPersonal {
   name?: string;
@@ -39,6 +40,7 @@ export interface CVEducation {
   startDate?: string;
   endDate?: string;
   grade?: string;
+  details?: string[];
 }
 
 export interface CVContent {
@@ -411,6 +413,36 @@ const defaults: Record<string, CVContent> = {
     languages: [],
     tools: [],
   },
+  'Elegant Sidebar CV': {
+    personal: {
+      name: elegantSidebarPreviewData.name,
+      title: elegantSidebarPreviewData.title,
+      email: elegantSidebarPreviewData.contact.email,
+      phone: elegantSidebarPreviewData.contact.phone,
+      location: elegantSidebarPreviewData.contact.location,
+      linkedin: elegantSidebarPreviewData.contact.linkedin,
+      website: elegantSidebarPreviewData.contact.website,
+      summary: elegantSidebarPreviewData.profile,
+    },
+    skills: elegantSidebarPreviewData.skills,
+    experience: elegantSidebarPreviewData.experience.map((e) => ({
+      jobTitle: e.role,
+      company: e.company,
+      location: e.location,
+      ...mapDates(e.dates),
+      details: e.responsibilities,
+    })),
+    education: elegantSidebarPreviewData.education.map((e) => ({
+      degree: e.degree,
+      institution: e.institution,
+      ...mapDates(e.dates),
+      ...(Array.isArray(e.details) ? { details: e.details } : {}),
+    })),
+    certifications: elegantSidebarPreviewData.certifications || [],
+    achievements: [],
+    languages: [],
+    tools: [],
+  },
 };
 
 function extrasForTemplate(key: string | undefined): Record<string, unknown> {
@@ -453,6 +485,8 @@ function extrasForTemplate(key: string | undefined): Record<string, unknown> {
       };
     case 'Technical / Engineering':
       return { projects: technicalEngineeringPreviewData.projects };
+    case 'Elegant Sidebar CV':
+      return { skillRatings: elegantSidebarPreviewData.skillRatings };
     default:
       return {};
   }

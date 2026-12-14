@@ -199,6 +199,11 @@ export const DEFAULT_PRODUCTS: CatalogProduct[] = [
     sort_order: 61,
     metadata: { templateName: 'Academic / Research CV', premium: true },
   }),
+  product('template.cv.elegant-sidebar-cv', 'cv_template', 'Elegant Sidebar CV', 750, {
+    sort_order: 62,
+    description: 'Two-column CV with a soft grey sidebar, navy curved header and footer bands, icon-led personal details, and rated skill dots.',
+    metadata: { templateName: 'Elegant Sidebar CV', premium: true },
+  }),
 
   // Cover letter templates
   product('template.cover-letter.classic-professional', 'cover_letter_template', 'Classic Professional Cover Letter', 250, {

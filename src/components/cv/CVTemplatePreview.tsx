@@ -25,6 +25,7 @@ const templateDescriptions: Record<string, string> = {
   'Academic / Research CV': 'Single-column serif layout designed for academics, researchers, PhD applicants, and fellowship seekers. Highlights research interests, publications, conferences, teaching positions, grants, and academic achievements.',
   'Technical / Engineering CV': 'Two-column layout with sidebar for technical skills, tools, and certifications. Main section highlights engineering projects with measurable outcomes and structured work experience. Ideal for mechanical, electrical, civil, and process engineers.',
   'International / ATS Optimized CV': 'Single-column, plain-text-friendly CV built to pass Applicant Tracking Systems (ATS) like Workday, Greenhouse, Lever, and Taleo. No graphics or icons — just clean, keyword-rich content with standard headings. Essential for remote jobs, international NGOs, multinational companies, and global tech roles.',
+  'Elegant Sidebar CV': 'Two-column CV with a soft grey sidebar, navy curved header and footer bands, icon-led personal details, and a rated skill scale. A polished all-round layout for corporate, tech, and administrative professionals.',
 };
 
 export default function CVTemplatePreview({ templateName, showDescription = false, descriptionOnly = false }: CVTemplatePreviewProps) {
@@ -1669,6 +1670,96 @@ export default function CVTemplatePreview({ templateName, showDescription = fals
             <div>
               <div className="font-semibold text-[4px] uppercase border-b border-gray-400 pb-0.5 mb-0.5 tracking-wide">References</div>
               <div className="text-[3.5px] text-gray-700">Available upon request.</div>
+            </div>
+          </div>
+        );
+
+      case 'Elegant Sidebar CV':
+        return (
+          <div className="w-full aspect-[3/4] bg-white border border-gray-200 rounded overflow-hidden flex text-[3.6px] leading-[1.3] shadow-sm">
+            {/* Sidebar */}
+            <div className="relative w-[33.5%] shrink-0 bg-[#f5f7f9]">
+              <svg viewBox="0 0 200 85" preserveAspectRatio="none" className="absolute left-0 top-0 h-[11%] w-full" aria-hidden="true">
+                <path d="M0 0h200v50.625H0z" fill="#395a86" />
+                <path d="M0 48.625H200V63.625C140 91.625 60 91.625 0 63.625V48.625Z" fill="#395a86" />
+              </svg>
+              <svg viewBox="0 0 200 40" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-[7%] w-full" aria-hidden="true">
+                <path d="M0 0C60 28 140 28 200 0V40H0V0Z" fill="#395a86" />
+              </svg>
+              <div className="relative z-10 flex h-[12%] items-center justify-center px-1 text-center text-[4px] font-bold leading-tight text-white">
+                WANJIKU NJERI KAMAU
+              </div>
+              <div className="relative z-10 px-1.5 pt-1">
+                <div className="border-b border-gray-300 pb-0.5 text-[4.5px] text-[#395a86]">Personal details</div>
+                <div className="mt-1 space-y-[2px] text-[3.3px] text-black">
+                  <div>• Wanjiku Njeri Kamau</div>
+                  <div>• wanjiku.kamau@email.com</div>
+                  <div>• +254 712 456 789</div>
+                  <div>• Kileleshwa, Nairobi, Kenya</div>
+                  <div>• wanjikukamau.co.ke</div>
+                </div>
+              </div>
+            </div>
+            {/* Main */}
+            <div className="min-w-0 flex-1 p-1.5">
+              <div className="mb-1">
+                <div className="border-b border-gray-300 pb-0.5 text-[4.5px] text-[#395a86]">Profile</div>
+                <div className="mt-0.5 text-[3.3px] text-black">An experienced web developer with strong analytical skills and a creative mindset. Confident with JavaScript, SQL and Python, and several development frameworks. Seeking challenging developer roles with the opportunity to progress to a scrum master role.</div>
+              </div>
+              <div className="mb-1">
+                <div className="border-b border-gray-300 pb-0.5 text-[4.5px] text-[#395a86]">Employment</div>
+                <div className="mt-0.5">
+                  <div className="flex justify-between gap-1 text-[3.4px] font-bold text-[#333]">
+                    <span>Web Developer</span>
+                    <span>Feb 2019 - Present</span>
+                  </div>
+                  <div className="text-[3.3px] text-[#395a86]">Savannah Tech Solutions, Nairobi</div>
+                  <div className="mt-0.5 space-y-[1px] text-[3.1px] text-black">
+                    <div>• Developing web applications for Kenyan fintech clients in an Agile Scrum team.</div>
+                    <div>• Programming in JavaScript, Python and SQL.</div>
+                  </div>
+                </div>
+                <div className="mt-1">
+                  <div className="flex justify-between gap-1 text-[3.4px] font-bold text-[#333]">
+                    <span>Junior Developer</span>
+                    <span>Feb 2016 - Jan 2019</span>
+                  </div>
+                  <div className="text-[3.3px] text-[#395a86]">Rift Valley Web Services, Nakuru</div>
+                </div>
+              </div>
+              <div className="mb-1">
+                <div className="border-b border-gray-300 pb-0.5 text-[4.5px] text-[#395a86]">Education</div>
+                <div className="mt-0.5 flex justify-between gap-1 text-[3.4px] font-bold text-[#333]">
+                  <span>BSc (Hons) Computing</span>
+                  <span>Sep 2012 - Jul 2015</span>
+                </div>
+                <div className="text-[3.3px] text-[#395a86]">Dedan Kimathi University of Technology</div>
+              </div>
+              <div className="mb-1">
+                <div className="border-b border-gray-300 pb-0.5 text-[4.5px] text-[#395a86]">Skills</div>
+                <div className="mt-0.5 space-y-[1px] text-[3.1px]">
+                  {['JavaScript', 'SQL', 'Python', 'Scrum / Agile', 'Quality assurance', 'Analytical thinking'].map((skill, index) => (
+                    <div key={skill} className="flex items-center justify-between gap-1">
+                      <span>{skill}</span>
+                      <span className="flex gap-[1px]">
+                        {Array.from({ length: 10 }).map((_, dot) => (
+                          <span
+                            key={dot}
+                            className={`h-[2px] w-[2px] rounded-full ${dot < (index < 4 ? 10 : 8) ? 'bg-[#395a86]' : 'bg-[#b2b2b2]'}`}
+                          />
+                        ))}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="border-b border-gray-300 pb-0.5 text-[4.5px] text-[#395a86]">Certificates</div>
+                <div className="mt-0.5 flex justify-between gap-1 text-[3.1px] font-bold text-[#333]">
+                  <span>Certified Associate in Python Programming</span>
+                  <span>May 2023</span>
+                </div>
+              </div>
             </div>
           </div>
         );

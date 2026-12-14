@@ -1,4 +1,4 @@
-export type ExtraFieldKind = 'strings' | 'projects' | 'skillCategories' | 'experience';
+export type ExtraFieldKind = 'strings' | 'projects' | 'skillCategories' | 'experience' | 'skillRatings';
 
 export interface ExtraFieldDef {
   key: string;
@@ -53,6 +53,15 @@ const CREATIVE: ExtraFieldDef[] = [
   { key: 'projects', label: 'Portfolio Projects', kind: 'projects' },
 ];
 
+const ELEGANT_SIDEBAR: ExtraFieldDef[] = [
+  {
+    key: 'skillRatings',
+    label: 'Skill Ratings',
+    kind: 'skillRatings',
+    hint: 'Rate each skill from 0 to 10 for the dot scale (only skills listed under Skills are displayed).',
+  },
+];
+
 /** Extra editor fields that the current template actually renders. */
 export function extraFieldsForTemplate(templateName?: string): ExtraFieldDef[] {
   switch (templateName) {
@@ -78,6 +87,9 @@ export function extraFieldsForTemplate(templateName?: string): ExtraFieldDef[] {
     case 'Technical / Engineering CV':
     case 'Technical / Engineering':
       return TECHNICAL;
+    case 'Elegant Sidebar CV':
+    case 'Elegant Sidebar':
+      return ELEGANT_SIDEBAR;
     default:
       return [];
   }

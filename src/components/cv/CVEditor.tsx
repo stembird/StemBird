@@ -32,6 +32,7 @@ const PersonalBrandTemplate = lazy(() => import('./templates/PersonalBrandTempla
 const AcademicTemplate = lazy(() => import('./templates/AcademicTemplate'));
 const TechnicalEngineeringTemplate = lazy(() => import('./templates/TechnicalEngineeringTemplate'));
 const ATSOptimizedTemplate = lazy(() => import('./templates/ATSOptimizedTemplate'));
+const ElegantSidebarTemplate = lazy(() => import('./templates/ElegantSidebarTemplate'));
 
 interface CVEditorProps {
   cv: CandidateCV;
@@ -81,6 +82,7 @@ function LivePreview({ templateName, data }: { templateName: string; data: any }
     case 'Academic / Research CV': Template = AcademicTemplate; break;
     case 'Technical / Engineering CV': Template = TechnicalEngineeringTemplate; break;
     case 'International / ATS Optimized CV': Template = ATSOptimizedTemplate; break;
+    case 'Elegant Sidebar CV': Template = ElegantSidebarTemplate; break;
     default: Template = ClassicTemplate;
   }
   return <Template data={data} />;

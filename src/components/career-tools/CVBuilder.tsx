@@ -38,7 +38,7 @@ const TEMPLATE_SECTIONS = [
   {
     title: 'Professional',
     blurb: 'For experienced professionals — work history, achievements, and leadership.',
-    names: ['Classic Professional', 'Modern Professional', 'Executive Leadership'],
+    names: ['Classic Professional', 'Modern Professional', 'Elegant Sidebar CV', 'Executive Leadership'],
   },
   {
     title: 'Entry-Level / Graduate',

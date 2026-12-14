@@ -73,15 +73,21 @@ function normalizeEducation(raw: unknown): CVEducation[] {
   });
 }
 
-function normalizeSkillRatings(raw: unknown): Array<{ name: string; level: number }> {
+function normalizeSkillRatings(
+  raw: unknown,
+): Array<{ name: string; level: number; max: number; label?: string; group?: string }> {
   if (!Array.isArray(raw)) return [];
   return raw
     .map((item) => {
       const r = asRecord(item);
       const name = str(r.name || r.skill || r.title);
+      const maxRaw = Number(r.max);
+      const max = Number.isFinite(maxRaw) && maxRaw > 0 ? Math.min(20, Math.round(maxRaw)) : 10;
       const levelRaw = Number(r.level ?? r.rating ?? r.score);
-      const level = Number.isFinite(levelRaw) ? Math.max(0, Math.min(10, Math.round(levelRaw))) : 0;
-      return { name, level };
+      const level = Number.isFinite(levelRaw) ? Math.max(0, Math.min(max, Math.round(levelRaw))) : 0;
+      const label = str(r.label || r.proficiency || r.text) || undefined;
+      const group = str(r.group || r.category) || undefined;
+      return { name, level, max, ...(label ? { label } : {}), ...(group ? { group } : {}) };
     })
     .filter((item) => item.name.length > 0);
 }
@@ -149,6 +155,7 @@ function normalizePersonal(raw: unknown): CVPersonal {
     linkedin: str(p.linkedin),
     website: str(p.website),
     github: str(p.github),
+    license: str(p.license),
     photoUrl: str(p.photoUrl),
     profile,
     summary: str(p.summary) || profile,
@@ -207,6 +214,11 @@ export function normalizeCVContent(raw: unknown): CVContent {
     speaking: normalizeLabeledList(source.speaking, ['event', 'location', 'year']),
     mediaFeatures: asStringList(source.mediaFeatures),
     skillRatings: normalizeSkillRatings(source.skillRatings),
+    languageRatings: normalizeSkillRatings(source.languageRatings),
+    hobbies: stringArray(source.hobbies),
+    affiliations: stringArray(source.affiliations),
+    courses: stringArray(source.courses),
+    volunteer: normalizeExperience(source.volunteer),
     design: source.design && typeof source.design === 'object' && !Array.isArray(source.design)
       ? source.design
       : undefined,
@@ -280,6 +292,7 @@ export function toTemplateProps(raw: unknown, _templateName?: string) {
       github: p.github || p.website || '',
       institution: p.location || '',
     },
+    license: p.license || '',
     profile: p.profile || p.summary || '',
     objective: p.objective || p.profile || p.summary || '',
     summary: p.summary || p.profile || '',
@@ -324,6 +337,11 @@ export function toTemplateProps(raw: unknown, _templateName?: string) {
     boardMemberships: content.boardMemberships || [],
     strategicInitiatives: content.strategicInitiatives || [],
     skillRatings: content.skillRatings || [],
+    languageRatings: content.languageRatings || [],
+    hobbies: content.hobbies || [],
+    affiliations: content.affiliations || [],
+    courses: content.courses || [],
+    volunteer: experienceAsRole(content.volunteer || []),
     design: content.design,
   };
 

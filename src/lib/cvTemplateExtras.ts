@@ -62,6 +62,30 @@ const ELEGANT_SIDEBAR: ExtraFieldDef[] = [
   },
 ];
 
+const SKILL_RATINGS: ExtraFieldDef[] = [
+  { key: 'skillRatings', label: 'Skill Ratings', kind: 'skillRatings', hint: 'Rate each skill for the bar scale on this template.' },
+];
+
+const LANGUAGE_RATINGS: ExtraFieldDef[] = [
+  { key: 'languageRatings', label: 'Language Ratings', kind: 'skillRatings', hint: 'Languages shown in the Languages section of this template.' },
+];
+
+const HOBBIES: ExtraFieldDef[] = [
+  { key: 'hobbies', label: 'Hobbies', kind: 'strings' },
+];
+
+const AFFILIATIONS: ExtraFieldDef[] = [
+  { key: 'affiliations', label: 'Professional Affiliations', kind: 'strings', hint: 'Use "Organisation — Date" to show a date line.' },
+];
+
+const COURSES: ExtraFieldDef[] = [
+  { key: 'courses', label: 'Courses', kind: 'strings', hint: 'Use "Course title — Date".' },
+];
+
+const VOLUNTEER: ExtraFieldDef[] = [
+  { key: 'volunteer', label: 'Volunteer Work', kind: 'experience' },
+];
+
 /** Extra editor fields that the current template actually renders. */
 export function extraFieldsForTemplate(templateName?: string): ExtraFieldDef[] {
   switch (templateName) {
@@ -90,6 +114,22 @@ export function extraFieldsForTemplate(templateName?: string): ExtraFieldDef[] {
     case 'Elegant Sidebar CV':
     case 'Elegant Sidebar':
       return ELEGANT_SIDEBAR;
+    case 'Professional Header CV':
+      return [...SKILL_RATINGS, ...LANGUAGE_RATINGS];
+    case 'Vertical Crimson CV':
+      return [...LANGUAGE_RATINGS, ...AFFILIATIONS, ...HOBBIES];
+    case 'Horizontal Azure CV':
+      return LANGUAGE_RATINGS;
+    case 'Luxe Rose CV':
+      return SKILL_RATINGS;
+    case 'Modern Terracotta CV':
+      return [...SKILL_RATINGS, ...VOLUNTEER];
+    case 'Classic Teal CV':
+      return AFFILIATIONS;
+    case 'Casual Sand CV':
+      return [...SKILL_RATINGS, ...LANGUAGE_RATINGS, ...COURSES];
+    case 'Chrono Timeline CV':
+      return SKILL_RATINGS;
     default:
       return [];
   }

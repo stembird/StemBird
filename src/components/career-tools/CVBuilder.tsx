@@ -38,7 +38,30 @@ const TEMPLATE_SECTIONS = [
   {
     title: 'Professional',
     blurb: 'For experienced professionals — work history, achievements, and leadership.',
-    names: ['Classic Professional', 'Modern Professional', 'Elegant Sidebar CV', 'Executive Leadership'],
+    names: [
+      'Classic Professional',
+      'Modern Professional',
+      'Elegant Sidebar CV',
+      'Executive Leadership',
+      'Professional Header CV',
+      'Classic Teal CV',
+    ],
+  },
+  {
+    title: 'Modern & Minimal',
+    blurb: 'Clean single-column, timeline, and bold modern layouts.',
+    names: ['Simple Minimal CV', 'Metro Bold CV', 'Chrono Timeline CV', 'Horizontal Azure CV'],
+  },
+  {
+    title: 'Colour & Sidebar',
+    blurb: 'Distinctive colour-blocked and sidebar designs with skill scales.',
+    names: [
+      'Vertical Crimson CV',
+      'Emerald Elegant CV',
+      'Modern Terracotta CV',
+      'Casual Sand CV',
+      'Luxe Rose CV',
+    ],
   },
   {
     title: 'Entry-Level / Graduate',

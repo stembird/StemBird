@@ -14,19 +14,15 @@ export const elegantSidebarPreviewData = {
     "An experienced web developer with strong analytical skills and a creative mindset. Confident with JavaScript, SQL and Python, and several development frameworks. Seeking challenging developer roles with the opportunity to progress to a scrum master role.",
 
   skills: [
-    "JavaScript",
-    "SQL",
-    "Python",
-    "Scrum / Agile frameworks",
+    "JavaScript, SQL and Python",
+    "Scrum Agile frameworks",
     "Quality assurance",
     "Analytical thinking"
   ],
 
   skillRatings: [
-    { name: "JavaScript", level: 10 },
-    { name: "SQL", level: 10 },
-    { name: "Python", level: 10 },
-    { name: "Scrum / Agile frameworks", level: 10 },
+    { name: "JavaScript, SQL and Python", level: 10 },
+    { name: "Scrum Agile frameworks", level: 10 },
     { name: "Quality assurance", level: 8 },
     { name: "Analytical thinking", level: 8 }
   ],
@@ -38,10 +34,10 @@ export const elegantSidebarPreviewData = {
       location: "Nairobi, Kenya",
       dates: "Feb 2019 – Present",
       responsibilities: [
-        "Developing web applications for leading Kenyan fintech and SACCO clients, working as part of an Agile Scrum team.",
-        "Programming in JavaScript, Python and SQL.",
-        "Participating in daily stand-ups to plan upcoming tasks and challenges.",
-        "Testing modules, troubleshooting and fixing bugs for M-Pesa and agency banking applications, surpassing 99.9% uptime."
+        "Developing web applications for leading Kenyan fintech companies, working as part of an Agile Scrum to produce efficient development sprints",
+        "Programming in JavaScript, Python and SQL",
+        "Participating in daily standups to discuss upcoming tasks and challenges",
+        "Testing modules, troubleshooting and fixing bugs for banking applications, surpassing 99.9% uptime"
       ]
     },
     {
@@ -50,9 +46,9 @@ export const elegantSidebarPreviewData = {
       location: "Nakuru, Kenya",
       dates: "Feb 2016 – Jan 2019",
       responsibilities: [
-        "Writing code as part of a team of developers, specialising in retail and e-commerce web applications.",
-        "Bug fixing and providing ongoing maintenance for client websites with 10,000+ visits per month.",
-        "Producing user manuals for clients to explain new CMS functionality."
+        "Writing code as part of a team of developers, specialising in retail web applications",
+        "Bug fixing and providing ongoing maintenance for websites with 10m+ visits per month",
+        "Producing user manuals for clients to explain new CMS functionality"
       ]
     }
   ],
@@ -63,17 +59,17 @@ export const elegantSidebarPreviewData = {
       institution: "Dedan Kimathi University of Technology, Nyeri",
       dates: "Sep 2012 – Jul 2015",
       details: [
-        "Awarded prize for best final-year project, for study on the impact of Agile Scrum framework on project success."
+        "Awarded prize for best dissertation, for study on the impact of Scrum Agile Framework on project success."
       ]
     },
     {
-      degree: "Kenya Certificate of Secondary Education (KCSE)",
+      degree: "Kenya Certificate of Secondary Education (KCSE) in Computer Studies (A), Economics (B) and Mathematics (B)",
       institution: "Kenya High School, Nairobi",
-      dates: "Jan 2008 – Nov 2011"
+      dates: "Sep 2010 – Jun 2012"
     }
   ],
 
   certifications: [
-    "Certified Associate in Python Programming — May 2023"
+    "Certified Associate in Python Programming — May 2018"
   ]
 };

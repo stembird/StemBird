@@ -11,7 +11,7 @@ import type { ExtraFieldDef } from '@/lib/cvTemplateExtras';
 import type { CVDesign, CVExperience, CVProject } from '@/types/careerDocuments';
 
 type SkillCategory = { title: string; skills: string[] };
-type SkillRating = { name: string; level: number };
+type SkillRating = { name: string; level: number; max?: number; label?: string; group?: string };
 
 function asStrings(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
@@ -72,10 +72,17 @@ function asRatings(value: unknown): SkillRating[] {
   if (!Array.isArray(value)) return [];
   return value.map((item) => {
     const record = item && typeof item === 'object' ? (item as Record<string, unknown>) : {};
+    const rawMax = Number(record.max);
+    const max = Number.isFinite(rawMax) && rawMax > 0 ? Math.min(20, Math.round(rawMax)) : 10;
     const level = Number(record.level);
+    const label = typeof record.label === 'string' && record.label ? record.label : undefined;
+    const group = typeof record.group === 'string' && record.group ? record.group : undefined;
     return {
       name: String(record.name || ''),
-      level: Number.isFinite(level) ? Math.max(0, Math.min(10, Math.round(level))) : 8,
+      level: Number.isFinite(level) ? Math.max(0, Math.min(max, Math.round(level))) : Math.min(8, max),
+      ...(max !== 10 ? { max } : {}),
+      ...(label ? { label } : {}),
+      ...(group ? { group } : {}),
     };
   });
 }
@@ -315,13 +322,14 @@ export default function CVExtraSectionsEditor({
                     <Input
                       type="number"
                       min={0}
-                      max={10}
+                      max={rating.max ?? 10}
                       className="w-20"
-                      aria-label="Rating out of 10"
+                      aria-label={`Rating out of ${rating.max ?? 10}`}
                       value={rating.level}
                       onChange={(event) => {
                         const next = [...ratings];
-                        const level = Math.max(0, Math.min(10, Math.round(Number(event.target.value) || 0)));
+                        const max = rating.max ?? 10;
+                        const level = Math.max(0, Math.min(max, Math.round(Number(event.target.value) || 0)));
                         next[index] = { ...rating, level };
                         onChange(field.key, next);
                       }}
@@ -343,6 +351,11 @@ export default function CVExtraSectionsEditor({
                 >
                   <Plus className="h-4 w-4 mr-1" />Add rating
                 </Button>
+                {ratings.some((r) => r.max && r.max !== 10) && (
+                  <p className="text-[11px] text-muted-foreground">
+                    Ratings using a 5-point scale display as dots out of 5 on this template.
+                  </p>
+                )}
               </CardContent>
             </Card>
           );

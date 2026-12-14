@@ -38,6 +38,21 @@ import { extraFieldKeys, extraFieldsForTemplate } from './cvTemplateExtras';
   assert.equal(elegantPersonal.name, 'Wanjiku Njeri Kamau');
   assert.equal(elegantPersonal.phone, '+254 712 456 789');
   assert.ok(Array.isArray(elegant.skillRatings) && (elegant.skillRatings as unknown[]).length > 0);
+
+  const professional = getTemplateDefaultContent('Professional Header CV') as unknown as Record<string, unknown>;
+  const professionalPersonal = professional.personal as { name?: string };
+  assert.equal(professionalPersonal.name, 'Brian Kiprono Mutai');
+  assert.ok(Array.isArray(professional.skillRatings) && (professional.skillRatings as unknown[]).length === 8);
+
+  const vertical = getTemplateDefaultContent('Vertical Crimson CV') as unknown as Record<string, unknown>;
+  assert.ok(Array.isArray(vertical.hobbies) && (vertical.hobbies as unknown[]).length > 0);
+  assert.ok(Array.isArray(vertical.affiliations) && (vertical.affiliations as unknown[]).length > 0);
+
+  const casual = getTemplateDefaultContent('Casual Sand CV') as unknown as Record<string, unknown>;
+  assert.ok(Array.isArray(casual.courses) && (casual.courses as unknown[]).length === 2);
+
+  const modern = getTemplateDefaultContent('Modern Terracotta CV') as unknown as Record<string, unknown>;
+  assert.ok(Array.isArray(modern.volunteer) && (modern.volunteer as unknown[]).length > 0);
 }
 
 console.log('cvTemplateExtras.test.ts: ok');

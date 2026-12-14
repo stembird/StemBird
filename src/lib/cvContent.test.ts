@@ -53,10 +53,32 @@ import { normalizeCVContent, toTemplateProps } from './cvContent';
   });
 
   assert.deepEqual(rated.skillRatings, [
-    { name: 'JavaScript', level: 10 },
-    { name: 'SQL', level: 7 },
+    { name: 'JavaScript', level: 10, max: 10 },
+    { name: 'SQL', level: 7, max: 10 },
   ]);
   assert.deepEqual(rated.education[0].details, ['Best project award']);
+}
+
+{
+  const extended = toTemplateProps({
+    personal: { name: 'Brian Kiprono Mutai', license: 'Full Kenyan driving licence' },
+    skills: [],
+    experience: [],
+    education: [],
+    skillRatings: [{ name: 'Financial statements', level: 8, max: 10, group: 'Accounting skills' }],
+    languageRatings: [{ name: 'French', level: 4, max: 5, label: 'Very good' }],
+    hobbies: ['Hosting Meetup events'],
+    affiliations: ['Member of PMI — Jan 2015 – Present'],
+    courses: ['First Aid Training — Aug 2022'],
+    volunteer: [{ role: 'Treasurer', company: 'Ligi Ndogo FC', dates: 'Aug 2019 – Present', responsibilities: ['Managed finances'] }],
+  });
+
+  assert.equal(extended.license, 'Full Kenyan driving licence');
+  assert.deepEqual(extended.skillRatings, [{ name: 'Financial statements', level: 8, max: 10, group: 'Accounting skills' }]);
+  assert.deepEqual(extended.languageRatings, [{ name: 'French', level: 4, max: 5, label: 'Very good' }]);
+  assert.deepEqual(extended.hobbies, ['Hosting Meetup events']);
+  assert.equal(extended.volunteer[0].role, 'Treasurer');
+  assert.deepEqual(extended.courses, ['First Aid Training — Aug 2022']);
 }
 
 {

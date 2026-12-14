@@ -11,6 +11,17 @@ import { academicPreviewData } from './academicPreviewData';
 import { technicalEngineeringPreviewData } from './technicalEngineeringPreviewData';
 import { atsPreviewData } from './atsPreviewData';
 import { elegantSidebarPreviewData } from './elegantSidebarPreviewData';
+import { professionalHeaderPreviewData } from './professionalHeaderPreviewData';
+import { verticalCrimsonPreviewData } from './verticalCrimsonPreviewData';
+import { horizontalAzurePreviewData } from './horizontalAzurePreviewData';
+import { emeraldSidebarPreviewData } from './emeraldSidebarPreviewData';
+import { luxeRosePreviewData } from './luxeRosePreviewData';
+import { metroBoldPreviewData } from './metroBoldPreviewData';
+import { modernTerracottaPreviewData } from './modernTerracottaPreviewData';
+import { classicTealPreviewData } from './classicTealPreviewData';
+import { casualSandPreviewData } from './casualSandPreviewData';
+import { chronoTimelinePreviewData } from './chronoTimelinePreviewData';
+import { simpleMinimalPreviewData } from './simpleMinimalPreviewData';
 
 export interface CVPersonal {
   name?: string;
@@ -20,7 +31,9 @@ export interface CVPersonal {
   location?: string;
   linkedin?: string;
   website?: string;
+  license?: string;
   summary?: string;
+  profile?: string;
 }
 
 export interface CVExperience {
@@ -52,6 +65,12 @@ export interface CVContent {
   achievements: string[];
   languages: string[];
   tools: string[];
+  skillRatings?: unknown[];
+  languageRatings?: unknown[];
+  hobbies?: string[];
+  affiliations?: string[];
+  courses?: string[];
+  volunteer?: unknown[];
 }
 
 const empty: CVContent = {
@@ -444,6 +463,73 @@ const defaults: Record<string, CVContent> = {
     tools: [],
   },
 };
+
+function previewToDefault(seed: any): CVContent {
+  const experience = (seed.experience || []).map((e: any) => ({
+    jobTitle: e.role,
+    company: e.company,
+    location: e.location,
+    ...mapDates(e.dates),
+    details: e.responsibilities || [],
+  }));
+  const volunteer = (seed.volunteer || []).map((e: any) => ({
+    jobTitle: e.role,
+    company: e.company,
+    location: e.location,
+    ...mapDates(e.dates),
+    details: e.responsibilities || [],
+  }));
+  const education = (seed.education || []).map((e: any) => ({
+    degree: e.degree,
+    institution: e.institution,
+    ...mapDates(e.dates),
+    ...(e.details?.length ? { details: e.details } : {}),
+  }));
+  return {
+    personal: {
+      name: seed.name,
+      title: seed.title,
+      email: seed.contact?.email,
+      phone: seed.contact?.phone,
+      location: seed.contact?.location,
+      website: seed.contact?.website,
+      linkedin: seed.contact?.linkedin,
+      license: seed.license,
+      summary: seed.profile,
+      profile: seed.profile,
+    },
+    skills: seed.skills || [],
+    experience,
+    education,
+    certifications: seed.certifications || [],
+    achievements: [],
+    languages: seed.languages || [],
+    tools: [],
+    ...(seed.skillRatings ? { skillRatings: seed.skillRatings } : {}),
+    ...(seed.languageRatings ? { languageRatings: seed.languageRatings } : {}),
+    ...(seed.hobbies ? { hobbies: seed.hobbies } : {}),
+    ...(seed.affiliations ? { affiliations: seed.affiliations } : {}),
+    ...(seed.courses ? { courses: seed.courses } : {}),
+    ...(seed.volunteer ? { volunteer } : {}),
+  };
+}
+
+const collectionDefaults: Array<[string, any]> = [
+  ['Professional Header CV', professionalHeaderPreviewData],
+  ['Vertical Crimson CV', verticalCrimsonPreviewData],
+  ['Horizontal Azure CV', horizontalAzurePreviewData],
+  ['Emerald Elegant CV', emeraldSidebarPreviewData],
+  ['Luxe Rose CV', luxeRosePreviewData],
+  ['Metro Bold CV', metroBoldPreviewData],
+  ['Modern Terracotta CV', modernTerracottaPreviewData],
+  ['Classic Teal CV', classicTealPreviewData],
+  ['Casual Sand CV', casualSandPreviewData],
+  ['Chrono Timeline CV', chronoTimelinePreviewData],
+  ['Simple Minimal CV', simpleMinimalPreviewData],
+];
+for (const [name, seed] of collectionDefaults) {
+  defaults[name] = previewToDefault(seed);
+}
 
 function extrasForTemplate(key: string | undefined): Record<string, unknown> {
   switch (key) {

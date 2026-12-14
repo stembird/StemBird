@@ -21,6 +21,7 @@ export interface CVPersonal {
   linkedin?: string;
   website?: string;
   github?: string;
+  license?: string;
   summary?: string;
   profile?: string;
   objective?: string;
@@ -56,6 +57,9 @@ export interface CVEducation {
 export interface CVSkillRating {
   name?: string;
   level?: number;
+  max?: number;
+  label?: string;
+  group?: string;
 }
 
 export interface CVProject {
@@ -93,6 +97,11 @@ export interface CVContent {
   speaking?: Array<string | { event?: string; location?: string; year?: string }>;
   mediaFeatures?: string[];
   skillRatings?: CVSkillRating[];
+  languageRatings?: CVSkillRating[];
+  hobbies?: string[];
+  affiliations?: string[];
+  courses?: string[];
+  volunteer?: CVExperience[];
   design?: CVDesign;
   [key: string]: unknown;
 }

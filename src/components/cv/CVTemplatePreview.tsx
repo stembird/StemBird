@@ -5,6 +5,7 @@
  */
 
 import React from 'react';
+import { renderCollectionPreview } from './CVCollectionPreviews';
 
 interface CVTemplatePreviewProps {
   templateName: string;
@@ -26,6 +27,17 @@ const templateDescriptions: Record<string, string> = {
   'Technical / Engineering CV': 'Two-column layout with sidebar for technical skills, tools, and certifications. Main section highlights engineering projects with measurable outcomes and structured work experience. Ideal for mechanical, electrical, civil, and process engineers.',
   'International / ATS Optimized CV': 'Single-column, plain-text-friendly CV built to pass Applicant Tracking Systems (ATS) like Workday, Greenhouse, Lever, and Taleo. No graphics or icons — just clean, keyword-rich content with standard headings. Essential for remote jobs, international NGOs, multinational companies, and global tech roles.',
   'Elegant Sidebar CV': 'Two-column CV with a soft grey sidebar, navy curved header and footer bands, icon-led personal details, and a rated skill scale. A polished all-round layout for corporate, tech, and administrative professionals.',
+  'Professional Header CV': 'Dark slate header band with a profile photo, icon-led contact details and a two-column body for summary, employment, education, certificates and bar-rated skills.',
+  'Vertical Crimson CV': 'Crimson accent strip and pale sidebar carrying icon-led personal details, dot-rated languages, square-bullet skills, affiliations and hobbies, beside a classic career history.',
+  'Horizontal Azure CV': 'Azure top and bottom bands frame a photo sidebar with labelled personal details and skills, next to summary, employment, education and dot-rated languages.',
+  'Emerald Elegant CV': 'Deep emerald sidebar with a sage header band, highlighted qualities and badge-style section headings for profile, employment and education.',
+  'Luxe Rose CV': 'Mauve luxury accents with a resume tile, two-column personal details and photo, profile, proficiency-rated skills, education and employment.',
+  'Metro Bold CV': 'High-contrast black-and-white metro layout with a bold uppercase name, thick rule, black section bars and two-column skills.',
+  'Modern Terracotta CV': 'Terracotta sidebar with icon details and hard/soft skill dot scales, plus a timeline-style main column for profile, employment, education and volunteer work.',
+  'Classic Teal CV': 'Centered classic header with teal section bars and bordered content panels for personal details, profile, employment and professional affiliations.',
+  'Casual Sand CV': 'Warm sand sidebar with labelled personal details, dot-rated skills and languages, alongside a two-column main area for employment, education, certificates and courses.',
+  'Chrono Timeline CV': 'Light grey header with blue accents and a vertical timeline that separates dates from roles, plus bar-rated skills and certificates.',
+  'Simple Minimal CV': 'Clean single-column black-and-white layout with underlined section headings, labelled personal details, profile and full employment history.',
 };
 
 export default function CVTemplatePreview({ templateName, showDescription = false, descriptionOnly = false }: CVTemplatePreviewProps) {
@@ -39,6 +51,8 @@ export default function CVTemplatePreview({ templateName, showDescription = fals
   }
 
   const renderPreview = () => {
+    const collectionPreview = renderCollectionPreview(templateName);
+    if (collectionPreview) return collectionPreview;
     switch (templateName) {
       case 'Classic Professional':
         return (
@@ -1738,14 +1752,14 @@ export default function CVTemplatePreview({ templateName, showDescription = fals
               <div className="mb-1">
                 <div className="border-b border-gray-300 pb-0.5 text-[4.5px] text-[#395a86]">Skills</div>
                 <div className="mt-0.5 space-y-[1px] text-[3.1px]">
-                  {['JavaScript', 'SQL', 'Python', 'Scrum / Agile', 'Quality assurance', 'Analytical thinking'].map((skill, index) => (
+                  {['JavaScript, SQL and Python', 'Scrum Agile frameworks', 'Quality assurance', 'Analytical thinking'].map((skill, index) => (
                     <div key={skill} className="flex items-center justify-between gap-1">
                       <span>{skill}</span>
                       <span className="flex gap-[1px]">
                         {Array.from({ length: 10 }).map((_, dot) => (
                           <span
                             key={dot}
-                            className={`h-[2px] w-[2px] rounded-full ${dot < (index < 4 ? 10 : 8) ? 'bg-[#395a86]' : 'bg-[#b2b2b2]'}`}
+                            className={`h-[2px] w-[2px] rounded-full ${dot < (index < 2 ? 10 : 8) ? 'bg-[#395a86]' : 'bg-[#b2b2b2]'}`}
                           />
                         ))}
                       </span>

@@ -204,6 +204,61 @@ export const DEFAULT_PRODUCTS: CatalogProduct[] = [
     description: 'Two-column CV with a soft grey sidebar, navy curved header and footer bands, icon-led personal details, and rated skill dots.',
     metadata: { templateName: 'Elegant Sidebar CV', premium: true },
   }),
+  product('template.cv.professional-header-cv', 'cv_template', 'Professional Header CV', 750, {
+    sort_order: 63,
+    description: 'Slate header band with photo, contact icons and two-column summary, employment and bar-rated skills.',
+    metadata: { templateName: 'Professional Header CV', premium: true },
+  }),
+  product('template.cv.vertical-crimson-cv', 'cv_template', 'Vertical Crimson CV', 750, {
+    sort_order: 64,
+    description: 'Crimson vertical sidebar with icon details, language dots, square-bullet skills and a clean right-hand career history.',
+    metadata: { templateName: 'Vertical Crimson CV', premium: true },
+  }),
+  product('template.cv.horizontal-azure-cv', 'cv_template', 'Horizontal Azure CV', 750, {
+    sort_order: 65,
+    description: 'Azure blue top and bottom bands framing a photo sidebar, summary, employment, education and rated languages.',
+    metadata: { templateName: 'Horizontal Azure CV', premium: true },
+  }),
+  product('template.cv.emerald-elegant-cv', 'cv_template', 'Emerald Elegant CV', 750, {
+    sort_order: 66,
+    description: 'Emerald sidebar with sage header band, quality highlights and badge-style section headings.',
+    metadata: { templateName: 'Emerald Elegant CV', premium: true },
+  }),
+  product('template.cv.luxe-rose-cv', 'cv_template', 'Luxe Rose CV', 750, {
+    sort_order: 67,
+    description: 'Mauve luxury accents with resume tile, two-column personal details, profile, proficiency skills, education and employment.',
+    metadata: { templateName: 'Luxe Rose CV', premium: true },
+  }),
+  product('template.cv.metro-bold-cv', 'cv_template', 'Metro Bold CV', 750, {
+    sort_order: 68,
+    description: 'High-contrast black-and-white metro layout with bold uppercase headings, thick rule and two-column skills.',
+    metadata: { templateName: 'Metro Bold CV', premium: true },
+  }),
+  product('template.cv.modern-terracotta-cv', 'cv_template', 'Modern Terracotta CV', 750, {
+    sort_order: 69,
+    description: 'Terracotta sidebar with icon details, hard and soft skill dot scales, plus timeline-style main sections.',
+    metadata: { templateName: 'Modern Terracotta CV', premium: true },
+  }),
+  product('template.cv.classic-teal-cv', 'cv_template', 'Classic Teal CV', 750, {
+    sort_order: 70,
+    description: 'Centered classic header with teal section bars and bordered content panels for details, profile, employment and affiliations.',
+    metadata: { templateName: 'Classic Teal CV', premium: true },
+  }),
+  product('template.cv.casual-sand-cv', 'cv_template', 'Casual Sand CV', 750, {
+    sort_order: 71,
+    description: 'Warm sand sidebar with labelled personal details, dot-rated skills and languages, and a clean two-column main area.',
+    metadata: { templateName: 'Casual Sand CV', premium: true },
+  }),
+  product('template.cv.chrono-timeline-cv', 'cv_template', 'Chrono Timeline CV', 750, {
+    sort_order: 72,
+    description: 'Light grey header with blue accents and a vertical timeline that separates dates from roles, plus bar-rated skills.',
+    metadata: { templateName: 'Chrono Timeline CV', premium: true },
+  }),
+  product('template.cv.simple-minimal-cv', 'cv_template', 'Simple Minimal CV', 750, {
+    sort_order: 73,
+    description: 'Clean single-column black-and-white layout with underlined section headings, personal details, profile and employment.',
+    metadata: { templateName: 'Simple Minimal CV', premium: true },
+  }),
 
   // Cover letter templates
   product('template.cover-letter.classic-professional', 'cover_letter_template', 'Classic Professional Cover Letter', 250, {

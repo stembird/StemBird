@@ -33,6 +33,17 @@ const AcademicTemplate = lazy(() => import('./templates/AcademicTemplate'));
 const TechnicalEngineeringTemplate = lazy(() => import('./templates/TechnicalEngineeringTemplate'));
 const ATSOptimizedTemplate = lazy(() => import('./templates/ATSOptimizedTemplate'));
 const ElegantSidebarTemplate = lazy(() => import('./templates/ElegantSidebarTemplate'));
+const ProfessionalHeaderTemplate = lazy(() => import('./templates/ProfessionalHeaderTemplate'));
+const VerticalCrimsonTemplate = lazy(() => import('./templates/VerticalCrimsonTemplate'));
+const HorizontalAzureTemplate = lazy(() => import('./templates/HorizontalAzureTemplate'));
+const EmeraldElegantTemplate = lazy(() => import('./templates/EmeraldElegantTemplate'));
+const LuxeRoseTemplate = lazy(() => import('./templates/LuxeRoseTemplate'));
+const MetroBoldTemplate = lazy(() => import('./templates/MetroBoldTemplate'));
+const ModernTerracottaTemplate = lazy(() => import('./templates/ModernTerracottaTemplate'));
+const ClassicTealTemplate = lazy(() => import('./templates/ClassicTealTemplate'));
+const CasualSandTemplate = lazy(() => import('./templates/CasualSandTemplate'));
+const ChronoTimelineTemplate = lazy(() => import('./templates/ChronoTimelineTemplate'));
+const SimpleMinimalTemplate = lazy(() => import('./templates/SimpleMinimalTemplate'));
 
 interface CVEditorProps {
   cv: CandidateCV;
@@ -65,7 +76,7 @@ function extrasFromRawContent(raw: unknown, templateName?: string): Record<strin
 }
 
 interface Experience { jobTitle: string; company: string; location: string; dates: string; details: string[]; }
-interface Education { degree: string; institution: string; dates: string; }
+interface Education { degree: string; institution: string; dates: string; details?: string[]; }
 
 function LivePreview({ templateName, data }: { templateName: string; data: any }) {
   let Template: React.ComponentType<{ data: any }>;
@@ -83,6 +94,17 @@ function LivePreview({ templateName, data }: { templateName: string; data: any }
     case 'Technical / Engineering CV': Template = TechnicalEngineeringTemplate; break;
     case 'International / ATS Optimized CV': Template = ATSOptimizedTemplate; break;
     case 'Elegant Sidebar CV': Template = ElegantSidebarTemplate; break;
+    case 'Professional Header CV': Template = ProfessionalHeaderTemplate; break;
+    case 'Vertical Crimson CV': Template = VerticalCrimsonTemplate; break;
+    case 'Horizontal Azure CV': Template = HorizontalAzureTemplate; break;
+    case 'Emerald Elegant CV': Template = EmeraldElegantTemplate; break;
+    case 'Luxe Rose CV': Template = LuxeRoseTemplate; break;
+    case 'Metro Bold CV': Template = MetroBoldTemplate; break;
+    case 'Modern Terracotta CV': Template = ModernTerracottaTemplate; break;
+    case 'Classic Teal CV': Template = ClassicTealTemplate; break;
+    case 'Casual Sand CV': Template = CasualSandTemplate; break;
+    case 'Chrono Timeline CV': Template = ChronoTimelineTemplate; break;
+    case 'Simple Minimal CV': Template = SimpleMinimalTemplate; break;
     default: Template = ClassicTemplate;
   }
   return <Template data={data} />;
@@ -145,6 +167,8 @@ export default function CVEditor({
     phone: initial.personal.phone || '',
     email: initial.personal.email || '',
     linkedin: initial.personal.linkedin || '',
+    website: initial.personal.website || '',
+    license: initial.personal.license || '',
     location: initial.personal.location || '',
     profile: initial.personal.profile || '',
     photoUrl: initial.personal.photoUrl || '',
@@ -166,6 +190,7 @@ export default function CVEditor({
       degree: e.degree || '',
       institution: e.institution || '',
       dates: e.dates || '',
+      ...(e.details?.length ? { details: e.details } : {}),
     })),
   );
   const [certifications, setCertifications] = useState<string[]>(initial.certifications);
@@ -364,6 +389,14 @@ export default function CVEditor({
               <div>
                 <Label>LinkedIn</Label>
                 <Input value={personal.linkedin} onChange={e => setPersonal(p => ({ ...p, linkedin: e.target.value }))} placeholder="linkedin.com/in/janewanjiku" />
+              </div>
+              <div>
+                <Label>Website / Portfolio</Label>
+                <Input value={personal.website} onChange={e => setPersonal(p => ({ ...p, website: e.target.value }))} placeholder="janewanjiku.co.ke" />
+              </div>
+              <div>
+                <Label>Driving Licence / Other</Label>
+                <Input value={personal.license} onChange={e => setPersonal(p => ({ ...p, license: e.target.value }))} placeholder="Full Kenyan driving licence (Class B)" />
               </div>
             </div>
             <div className="mt-3">

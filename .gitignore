@@ -52,5 +52,7 @@ probe-report.txt
 coolify-inspect.txt
 coolify-setup-crons.txt
 coolify-verify-env.txt
+coolify-deploy.txt
+coolify-envs.txt
 worker-logs.txt
 

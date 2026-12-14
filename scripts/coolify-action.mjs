@@ -16,7 +16,7 @@ const action = process.argv[2];
 const uuid = process.argv[3];
 const OUT = 'coolify-action.txt';
 
-const ALLOWED = new Set(['restart', 'start', 'stop', 'deploy']);
+const ALLOWED = new Set(['restart', 'start', 'stop', 'deploy', 'cancel']);
 
 function write(text) {
   fs.writeFileSync(OUT, text + '\n', 'utf8');
@@ -31,7 +31,9 @@ async function main() {
   const path =
     action === 'deploy'
       ? `/deploy?uuid=${encodeURIComponent(uuid)}&force=false`
-      : `/applications/${uuid}/${action}`;
+      : action === 'cancel'
+        ? `/deployments/${uuid}/cancel`
+        : `/applications/${uuid}/${action}`;
 
   const res = await fetch(`${BASE}${path}`, {
     method: 'POST',

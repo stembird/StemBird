@@ -30,24 +30,21 @@ Most likely trigger of the wedge: a scrape batch (admin "Process queue" button o
 an external cron with `CRON_SECRET`) plus a flood of stale Server Action requests,
 all in the one Node process that also serves pages. It never recovers on its own.
 
-## Do next, in this order
+## Current state — 2026-12-14
 
-1. **Deploy** so `app/api/health` exists. Do **not** enable a healthcheck on
-   `/api/health` until after that deploy — a 404 path would make every container
-   unhealthy and restart-loop.
-2. **Then** turn on the healthcheck in Coolify (app → Healthcheck → path
-   `/api/health`, ~30s interval) so a future wedge self-heals.
-3. **Stop the scraper running on the web container.** `SCRAPER_USER_ID` is unset
-   there, so the work is 100% wasted. Either set it properly or keep scraping on
-   GitHub Actions (`discover.yml` / `process.yml` already do exactly that, on
-   runners, with the secret).
-4. **Fix or remove the `stembird-worker` app.** It's `exited:unhealthy`;
-   `worker/src/env.ts` throws at import when `NEXT_PUBLIC_SUPABASE_URL` or
-   `SUPABASE_SERVICE_ROLE_KEY` is missing. Don't run it *and* the GitHub Actions
-   workflows — that double-scrapes.
-5. Consider switching the web app's build pack from Railpack to Dockerfile
-   (`Dockerfile.web`): it gives a healthcheck, a V8 heap cap, and a persistent
-   `.next/cache`. Optional while the site is stable.
+All three follow-up tasks are done and verified:
+
+| Task | State |
+| --- | --- |
+| Deploy + healthcheck | Web runs the current image and `https://stembird.com/api/health` returns 200. Coolify healthcheck is enabled (`/robots.txt`, 30 s). |
+| Web no longer wastes scrape work | `SCRAPER_USER_ID=e14cd623-bdad-49a8-a0c7-497bfbbb096e` is back on the web app (the migration had only copied it to the worker). Both scrape routes return `503 SCRAPER_USER_ID is not configured` when it is missing, instead of fetching every queued job and discarding it. |
+| Worker fixed + scheduled | Worker has all Supabase keys, `SCRAPER_USER_ID`, and runs `npm run worker:start` cleanly. Heavy work now runs as three Coolify Scheduled Tasks on the worker (05:00 discover, 05:30 process, 06:30 social/Buffer, UTC); `WORKER_SCHEDULER_ENABLED=false` stops node-cron from double-running them, and `WORKER_PROCESS_BATCH=50` applies per run. |
+
+Deployments no longer hang. The earlier git-step stall was host resource pressure;
+the 2026-12-14 redeploys (`pkfumfuriwp1xbvls4ohlwgw`, `uxkpw2ajnq6kekffc8npdek6`,
+`gelvpo3ijs5ucvic0jzfqrab`) completed normally and the temp-task probes confirmed
+the runtime env inside both containers. The scripts below remain the right tools
+if the host degrades again.
 
 ## Access notes
 
@@ -69,7 +66,7 @@ all in the one Node process that also serves pages. It never recovers on its own
 | `scripts/diagnose-coolify.sh` | full VPS collector (needs SSH) |
 | `scripts/fix-coolify-host.sh` | swap / MTU / disk / OOM fixes (needs SSH) |
 
-## Code changes awaiting deploy
+## Code changes (deployed)
 
 - `app/api/health/route.ts` — DB-free liveness probe (new)
 - `Dockerfile.web` — HEALTHCHECK, heap cap, pre-created `.next/cache`
@@ -80,7 +77,7 @@ all in the one Node process that also serves pages. It never recovers on its own
 - `next-sitemap.config.js` — accepts `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
 
-## What is actually broken (measured, not guessed)
+## Original diagnosis (2026-12-12, before the fixes)
 
 | Probe | Result |
 | --- | --- |
@@ -103,11 +100,12 @@ Corroborating check: your Vercel crons run at 05:00 / 05:30 / 06:00 / 07:00 UTC.
 If the site dies every morning in that window and returns after a restart, the
 heavy cron is the cause.
 
-## Do now
+## If the site wedges again
 
 1. **Coolify → project → `stembird.com` app → Restart.** Restores service.
-   A fast 404 on `/api/health` afterwards means healthy (that route isn't deployed yet).
-2. Move the heavy crons off the web container (see below).
+   `/api/health` returning 200 afterwards means the Node process is answering.
+2. Confirm the heavy tasks are still only on the worker (see
+   `COOLIFY_DEPLOYMENT.md`). Nothing heavy belongs on the web container.
 
 ## Two ways to let me finish
 
@@ -141,7 +139,7 @@ free -h; dmesg -T | grep -i 'killed process'
 docker exec <web> node -e "fetch('http://127.0.0.1:3000/').then(r=>console.log(r.status)).catch(e=>console.log('FAILED',e.message))"
 ```
 
-## Repo changes already made (awaiting deploy)
+## Repo changes already made (deployed)
 
 - `app/api/health/route.ts` — DB-free liveness probe (new)
 - `Dockerfile.web` — HEALTHCHECK, heap cap, pre-created `.next/cache`

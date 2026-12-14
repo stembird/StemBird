@@ -161,7 +161,9 @@ npm run worker:server
 | Process | `WORKER_CRON_PROCESS` | `0 7 * * *` (daily at 07:00) |
 | Social | `WORKER_CRON_SOCIAL` | `0 3,7 * * *` (06:00 and 10:00 EAT; VPS fallback only — production uses Vercel Cron) |
 
-`WORKER_PROCESS_BATCH` controls how many queue items each process run handles (default 10).
+`WORKER_PROCESS_BATCH` controls how many queue items each process run handles
+(default 10). The Coolify setup script raises it to 50 so the daily process task
+drains larger backlogs; the run still stops at `WORKER_PROCESS_BUDGET_MS`.
 
 ### Coolify Scheduled Tasks
 

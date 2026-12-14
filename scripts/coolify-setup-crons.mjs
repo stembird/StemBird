@@ -3,13 +3,16 @@
  * that drive the worker one-shot jobs (discover, process, social/Buffer), and
  * disables the worker's in-process node-cron so nothing runs twice.
  *
+ * Also raises WORKER_PROCESS_BATCH on the worker (default 50 per run) so the
+ * process task drains the scrape_queue backlog faster than the code default 10.
+ *
  * Idempotent: existing matching env/task is updated in place instead of being
  * duplicated. Needs COOLIFY_URL and COOLIFY_TOKEN.
  *
  *   node scripts/coolify-setup-crons.mjs            # dry run (prints plan)
  *   node scripts/coolify-setup-crons.mjs --apply    # apply changes
  *
- * Override targets with WEB_APP / WORKER_APP / SCRAPER_USER.
+ * Override targets with WEB_APP / WORKER_APP / SCRAPER_USER / PROCESS_BATCH.
  */
 import fs from 'node:fs';
 
@@ -20,6 +23,9 @@ const APPLY = process.argv.includes('--apply');
 const WEB_APP = process.env.WEB_APP || 'zccbb6nfb1dja3hm5qvcudma';
 const WORKER_APP = process.env.WORKER_APP || '3armwyhransp00s93zoyp533';
 const SCRAPER_USER_ID = process.env.SCRAPER_USER || 'e14cd623-bdad-49a8-a0c7-497bfbbb096e';
+// 50 items per daily process run (code default is 10). The run still stops at
+// WORKER_PROCESS_BUDGET_MS, so a bigger batch cannot overrun the task timeout.
+const PROCESS_BATCH = process.env.PROCESS_BATCH || '50';
 
 // Matches the schedules the worker originally ran inside node-cron
 // (05:00 discover, 05:30 process, 06:30 social UTC = 08:00 / 08:30 / 09:30 EAT).
@@ -184,6 +190,39 @@ async function ensureWorkerSchedulerDisabled() {
   return res.ok;
 }
 
+async function ensureWorkerProcessBatch() {
+  log('');
+  log(`=== Env WORKER_PROCESS_BATCH=${PROCESS_BATCH} on worker app ${WORKER_APP}`);
+  const envs = await api(`/applications/${WORKER_APP}/envs`);
+  if (!envs.ok) {
+    log(`  GET envs failed: ${envs.status} ${envs.text.slice(0, 200)}`);
+    return false;
+  }
+  const list = Array.isArray(envs.body) ? envs.body : [];
+  const existing = list.filter((e) => e.key === 'WORKER_PROCESS_BATCH');
+  log(`  existing WORKER_PROCESS_BATCH entries: ${existing.length}`);
+
+  if (existing.length > 0 && existing.every((e) => e.value === PROCESS_BATCH)) {
+    log(`  already ${PROCESS_BATCH} — no change`);
+    return true;
+  }
+  if (!APPLY) {
+    log(`  WOULD ${existing.length ? 'update' : 'create'} WORKER_PROCESS_BATCH=${PROCESS_BATCH}`);
+    return true;
+  }
+  const res = existing.length > 0
+    ? await api(`/applications/${WORKER_APP}/envs`, {
+        method: 'PATCH',
+        body: JSON.stringify({ key: 'WORKER_PROCESS_BATCH', value: PROCESS_BATCH, is_preview: false }),
+      })
+    : await api(`/applications/${WORKER_APP}/envs`, {
+        method: 'POST',
+        body: JSON.stringify({ key: 'WORKER_PROCESS_BATCH', value: PROCESS_BATCH, is_preview: false }),
+      });
+  log(`  ${existing.length ? 'PATCH' : 'POST'} -> ${res.status} ${res.text.slice(0, 240)}`);
+  return res.ok;
+}
+
 async function clearWorkerStartCommand() {
   log('');
   log(`=== Worker start_command cleanup (Dockerfile CMD owns it) app ${WORKER_APP}`);
@@ -217,9 +256,10 @@ async function main() {
   const a = await ensureScraperUserId();
   const b = await ensureWorkerTasks();
   const c = await ensureWorkerSchedulerDisabled();
+  const e = await ensureWorkerProcessBatch();
   const d = await clearWorkerStartCommand();
   log('');
-  log(`RESULT web_env=${a} tasks=${b} scheduler_env=${c} start_command=${d}`);
+  log(`RESULT web_env=${a} tasks=${b} scheduler_env=${c} process_batch=${e} start_command=${d}`);
 }
 
 main()

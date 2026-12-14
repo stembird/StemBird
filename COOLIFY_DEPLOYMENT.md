@@ -51,6 +51,10 @@ node-cron (`WORKER_CRON_*`) does not run the same jobs a second time. (If you
 prefer the in-process scheduler instead of Coolify tasks, leave the toggle unset
 and do not create the scheduled tasks.)
 
+Set `WORKER_PROCESS_BATCH=50` on the worker to let each daily process run handle
+up to 50 queue items (code default is 10). The run still stops at
+`WORKER_PROCESS_BUDGET_MS`, so a bigger batch cannot overrun the task timeout.
+
 `SCRAPER_USER_ID` must be present on both services: the worker needs it to
 publish scraped jobs, and the web app needs it for Admin → Scraper Sources →
 Process queue and `/api/cron/scrape-process`.

@@ -1,6 +1,7 @@
 export const personalBrandPreviewData = {
   name: "Grace Wanjiku Mwangi",
   tagline: "Marketing Strategist | Brand Storyteller | Public Speaker",
+  photoUrl: "/assets/job-thumbnails/marketing-professional.jpg",
   
   contact: {
     location: "Nairobi, Kenya",

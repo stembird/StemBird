@@ -1,6 +1,7 @@
 export const classicPreviewData = {
   name: "John Mwangi Kariuki",
   title: "Administrative Officer",
+  photoUrl: "/assets/job-thumbnails/professional-default.jpg",
   contact: {
     phone: "+254 712 345 678",
     email: "johnmwangi@email.com",

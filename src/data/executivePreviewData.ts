@@ -1,6 +1,7 @@
 export const executivePreviewData = {
   name: "David Ochieng Otieno",
   title: "Chief Operations Officer (COO)",
+  photoUrl: "/assets/job-thumbnails/finance-professional.jpg",
   contact: {
     phone: "+254 711 234 567",
     email: "david.otieno@email.com",

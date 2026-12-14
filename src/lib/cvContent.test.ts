@@ -149,4 +149,35 @@ import { normalizeCVContent, toTemplateProps } from './cvContent';
   ]);
 }
 
+{
+  const extra = toTemplateProps({
+    personal: { name: 'Jane', institution: 'University of Nairobi', orcid: '0000-0002', researchgate: 'rgate' },
+    skills: [],
+    experience: [],
+    education: [],
+    referees: 'Available upon request',
+    clients: ['Safaricom', 'KCB'],
+    interests: ['Photography'],
+    professionalMemberships: ['Design Society of Kenya'],
+    openSource: ['Kenya Timezone Library'],
+    technicalWriting: ['Building APIs with Node.js'],
+    volunteerWork: ['Code Mentor – Moringa School'],
+    clientTestimonials: ['Great work — CEO'],
+    professionalAffiliations: ['Marketing Society of Kenya'],
+  });
+
+  assert.equal(extra.contact.institution, 'University of Nairobi');
+  assert.equal(extra.contact.orcid, '0000-0002');
+  assert.equal(extra.contact.researchgate, 'rgate');
+  assert.equal(extra.referees, 'Available upon request');
+  assert.deepEqual(extra.clients, ['Safaricom', 'KCB']);
+  assert.deepEqual(extra.interests, ['Photography']);
+  assert.deepEqual(extra.professionalMemberships, ['Design Society of Kenya']);
+  assert.deepEqual(extra.openSource, ['Kenya Timezone Library']);
+  assert.deepEqual(extra.technicalWriting, ['Building APIs with Node.js']);
+  assert.deepEqual(extra.volunteerWork, ['Code Mentor – Moringa School']);
+  assert.deepEqual(extra.clientTestimonials, ['Great work — CEO']);
+  assert.deepEqual(extra.professionalAffiliations, ['Marketing Society of Kenya']);
+}
+
 console.log('cvContent.test.ts: ok');

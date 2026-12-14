@@ -1,6 +1,7 @@
 export const functionalPreviewData = {
   name: "Mary Achieng Odhiambo",
   title: "Customer Service Specialist",
+  photoUrl: "/assets/job-thumbnails/customer-service-professional.jpg",
   contact: {
     location: "Kisumu, Kenya",
     phone: "+254 710 234 567",

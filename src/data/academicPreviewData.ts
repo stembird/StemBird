@@ -1,6 +1,7 @@
 export const academicPreviewData = {
   name: "Dr. Daniel Mwangi Njoroge",
   title: "Senior Lecturer – Department of Environmental Science",
+  photoUrl: "/assets/job-thumbnails/education-professional.jpg",
 
   contact: {
     institution: "University of Nairobi",

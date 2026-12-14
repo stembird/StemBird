@@ -1,6 +1,7 @@
 export const creativePreviewData = {
   name: "Brian Mwangi Kimani",
   tagline: "Graphic Designer | Brand Identity Specialist",
+  photoUrl: "/assets/job-thumbnails/creative-professional.jpg",
 
   contact: {
     location: "Nairobi, Kenya",

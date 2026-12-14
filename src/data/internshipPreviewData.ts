@@ -1,6 +1,7 @@
 export const internshipPreviewData = {
   name: "Kevin Mutua Muli",
   title: "Student – Diploma in Electrical Engineering",
+  photoUrl: "/assets/job-thumbnails/telecommunications-professional.jpg",
   
   contact: {
     location: "Machakos, Kenya",
@@ -48,6 +49,17 @@ export const internshipPreviewData = {
         "Assisted technicians with electrical line inspection and maintenance.",
         "Observed transformer servicing procedures.",
         "Participated in installation of electrical wiring systems."
+      ]
+    },
+    {
+      role: "Electrical Workshop Trainee",
+      organization: "Machakos Technical Institute",
+      location: "Machakos",
+      dates: "Jan 2024 – Mar 2024",
+      details: [
+        "Wired and tested domestic lighting and socket circuits.",
+        "Practised safe use of multimeters and testing equipment.",
+        "Documented fault-finding exercises for coursework assessment."
       ]
     }
   ],

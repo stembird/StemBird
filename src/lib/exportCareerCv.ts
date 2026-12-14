@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { isBuilderPdfCacheFresh } from '@/lib/applyDocuments';
 import { updateCV, type CandidateCV } from '@/lib/careerTools';
 import { toTemplateProps } from '@/lib/cvContent';
-import { mergeDesign } from '@/lib/cvDesign';
+import { mergeDesign, templateDefaultDesign } from '@/lib/cvDesign';
 import { pdfFilename, renderReactElementToPdfBlob } from '@/lib/documentPdf';
 import CVStudioFrame from '@/components/cv/CVStudioFrame';
 import type { CVDesign } from '@/types/careerDocuments';
@@ -16,7 +16,10 @@ export async function generateCareerCvPdfBlob(
   templateName: string,
 ): Promise<Blob> {
   const Template = await resolveCVTemplate(templateName);
-  const design = mergeDesign(undefined, (cv.content as { design?: CVDesign } | null)?.design);
+  const design = mergeDesign(
+    templateDefaultDesign(templateName),
+    (cv.content as { design?: CVDesign } | null)?.design,
+  );
   return renderReactElementToPdfBlob({
     element: createElement(CVStudioFrame, {
       design,

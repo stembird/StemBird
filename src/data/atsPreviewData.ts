@@ -1,6 +1,7 @@
 export const atsPreviewData = {
   name: "David Ochieng Onyango",
   title: "Data Analyst",
+  photoUrl: "/assets/job-thumbnails/professional-default.jpg",
 
   contact: {
     location: "Nairobi, Kenya",
@@ -46,6 +47,17 @@ export const atsPreviewData = {
         "Supported analytics projects across finance, sales, and operations departments.",
       ],
     },
+    {
+      role: "Reporting Analyst",
+      company: "Kenya National Bureau of Statistics",
+      location: "Nairobi",
+      dates: "2017 – 2019",
+      responsibilities: [
+        "Compiled and validated survey datasets for national reporting.",
+        "Produced monthly dashboards and data quality summaries.",
+        "Supported field teams with data cleaning guidelines.",
+      ],
+    },
   ],
 
   education: [
@@ -64,5 +76,6 @@ export const atsPreviewData = {
   additional: [
     "Languages: English (Fluent), Swahili (Fluent)",
     "Volunteer Data Analyst – DataKind Kenya (2022 – Present)",
+    "Member – Data Science Society of Kenya (2023 – Present)",
   ],
 };

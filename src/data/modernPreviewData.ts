@@ -1,6 +1,7 @@
 export const modernPreviewData = {
   name: "Grace Wanjiku Njoroge",
   title: "Digital Marketing Specialist",
+  photoUrl: "/assets/job-thumbnails/marketing-professional.jpg",
   contact: {
     phone: "+254 723 456 789",
     email: "grace.njoroge@email.com",

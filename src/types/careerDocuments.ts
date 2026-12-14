@@ -21,6 +21,9 @@ export interface CVPersonal {
   linkedin?: string;
   website?: string;
   github?: string;
+  institution?: string;
+  orcid?: string;
+  researchgate?: string;
   license?: string;
   summary?: string;
   profile?: string;

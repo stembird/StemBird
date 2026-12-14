@@ -31,6 +31,9 @@ export interface CVPersonal {
   location?: string;
   linkedin?: string;
   website?: string;
+  institution?: string;
+  orcid?: string;
+  researchgate?: string;
   license?: string;
   photoUrl?: string;
   summary?: string;
@@ -54,6 +57,7 @@ export interface CVEducation {
   startDate?: string;
   endDate?: string;
   grade?: string;
+  thesis?: string;
   details?: string[];
 }
 
@@ -69,6 +73,7 @@ export interface CVContent {
   skillRatings?: unknown[];
   languageRatings?: unknown[];
   additional?: string[];
+  referees?: string;
   hobbies?: string[];
   affiliations?: string[];
   courses?: string[];
@@ -106,6 +111,7 @@ const defaults: Record<string, CVContent> = {
       phone: classicPreviewData.contact.phone,
       location: classicPreviewData.contact.location,
       linkedin: classicPreviewData.contact.linkedin,
+      photoUrl: classicPreviewData.photoUrl,
       summary: classicPreviewData.profile,
     },
     skills: classicPreviewData.skills,
@@ -123,6 +129,7 @@ const defaults: Record<string, CVContent> = {
     })),
     certifications: classicPreviewData.certifications || [],
     achievements: classicPreviewData.achievements || [],
+    referees: classicPreviewData.referees || '',
     languages: [],
     tools: [],
   },
@@ -134,6 +141,7 @@ const defaults: Record<string, CVContent> = {
       phone: modernPreviewData.contact.phone,
       location: modernPreviewData.contact.location,
       linkedin: modernPreviewData.contact.linkedin,
+      photoUrl: modernPreviewData.photoUrl,
       summary: modernPreviewData.profile,
     },
     skills: modernPreviewData.skills,
@@ -151,6 +159,7 @@ const defaults: Record<string, CVContent> = {
     })),
     certifications: modernPreviewData.certifications || [],
     achievements: modernPreviewData.achievements || [],
+    referees: modernPreviewData.referees || '',
     languages: modernPreviewData.languages || [],
     tools: modernPreviewData.tools || [],
   },
@@ -162,6 +171,7 @@ const defaults: Record<string, CVContent> = {
       phone: executivePreviewData.contact.phone,
       location: executivePreviewData.contact.location,
       linkedin: executivePreviewData.contact.linkedin,
+      photoUrl: executivePreviewData.photoUrl,
       summary: executivePreviewData.profile,
     },
     skills: [],
@@ -190,6 +200,7 @@ const defaults: Record<string, CVContent> = {
       phone: graduatePreviewData.contact.phone,
       location: graduatePreviewData.contact.location,
       linkedin: graduatePreviewData.contact.linkedin,
+      photoUrl: graduatePreviewData.photoUrl,
       summary: graduatePreviewData.objective,
     },
     skills: graduatePreviewData.skills,
@@ -218,6 +229,7 @@ const defaults: Record<string, CVContent> = {
       phone: functionalPreviewData.contact.phone,
       location: functionalPreviewData.contact.location,
       linkedin: functionalPreviewData.contact.linkedin,
+      photoUrl: functionalPreviewData.photoUrl,
       summary: functionalPreviewData.summary,
     },
     skills: functionalPreviewData.coreSkills || [],
@@ -245,6 +257,7 @@ const defaults: Record<string, CVContent> = {
       phone: internshipPreviewData.contact.phone,
       location: internshipPreviewData.contact.location,
       linkedin: internshipPreviewData.contact.linkedin,
+      photoUrl: internshipPreviewData.photoUrl,
       summary: internshipPreviewData.objective,
     },
     skills: internshipPreviewData.skills,
@@ -273,6 +286,7 @@ const defaults: Record<string, CVContent> = {
       phone: creativePreviewData.contact.phone,
       location: creativePreviewData.contact.location,
       website: creativePreviewData.contact.website,
+      photoUrl: creativePreviewData.photoUrl,
       summary: creativePreviewData.profile,
     },
     skills: creativePreviewData.skills,
@@ -303,6 +317,7 @@ const defaults: Record<string, CVContent> = {
       location: digitalProfessionalPreviewData.contact.location,
       linkedin: digitalProfessionalPreviewData.contact.linkedin,
       website: digitalProfessionalPreviewData.contact.github,
+      photoUrl: digitalProfessionalPreviewData.photoUrl,
       summary: digitalProfessionalPreviewData.summary,
     },
     skills: digitalProfessionalPreviewData.techStack || [],
@@ -330,6 +345,7 @@ const defaults: Record<string, CVContent> = {
       email: personalBrandPreviewData.contact.email,
       phone: personalBrandPreviewData.contact.phone,
       location: personalBrandPreviewData.contact.location,
+      photoUrl: personalBrandPreviewData.photoUrl,
       summary: personalBrandPreviewData.profile,
     },
     skills: personalBrandPreviewData.skills,
@@ -358,6 +374,10 @@ const defaults: Record<string, CVContent> = {
       email: academicPreviewData.contact.email,
       phone: academicPreviewData.contact.phone,
       location: academicPreviewData.contact.location,
+      institution: academicPreviewData.contact.institution,
+      orcid: academicPreviewData.contact.orcid,
+      researchgate: academicPreviewData.contact.researchgate,
+      photoUrl: academicPreviewData.photoUrl,
       summary: academicPreviewData.profile,
     },
     skills: academicPreviewData.researchInterests || [],
@@ -371,6 +391,7 @@ const defaults: Record<string, CVContent> = {
     education: academicPreviewData.education.map(e => ({
       degree: e.degree,
       institution: e.institution,
+      ...(e.thesis ? { thesis: e.thesis } : {}),
       ...mapDates(e.dates),
     })),
     certifications: [],
@@ -386,6 +407,7 @@ const defaults: Record<string, CVContent> = {
       phone: technicalEngineeringPreviewData.contact.phone,
       location: technicalEngineeringPreviewData.contact.location,
       linkedin: technicalEngineeringPreviewData.contact.linkedin,
+      photoUrl: technicalEngineeringPreviewData.photoUrl,
       summary: technicalEngineeringPreviewData.summary,
     },
     skills: technicalEngineeringPreviewData.skills,
@@ -414,6 +436,7 @@ const defaults: Record<string, CVContent> = {
       phone: atsPreviewData.contact.phone,
       location: atsPreviewData.contact.location,
       linkedin: atsPreviewData.contact.linkedin,
+      photoUrl: atsPreviewData.photoUrl,
       summary: atsPreviewData.summary,
     },
     skills: atsPreviewData.skills,
@@ -547,7 +570,19 @@ function extrasForTemplate(key: string | undefined): Record<string, unknown> {
     case 'Functional / Skills-Based':
       return { skillCategories: functionalPreviewData.skillCategories };
     case 'Creative Portfolio':
-      return { projects: creativePreviewData.projects };
+      return {
+        projects: creativePreviewData.projects,
+        clients: creativePreviewData.clients || [],
+        interests: creativePreviewData.interests || [],
+        professionalMemberships: creativePreviewData.professionalMemberships || [],
+      };
+    case 'Digital Professional':
+      return {
+        projects: digitalProfessionalPreviewData.projects || [],
+        openSource: digitalProfessionalPreviewData.openSource || [],
+        technicalWriting: digitalProfessionalPreviewData.technicalWriting || [],
+        volunteerWork: digitalProfessionalPreviewData.volunteerWork || [],
+      };
     case 'Executive Leadership':
       return {
         boardMemberships: executivePreviewData.boardMemberships,
@@ -572,6 +607,9 @@ function extrasForTemplate(key: string | undefined): Record<string, unknown> {
           [talk.event, talk.location, talk.year].filter(Boolean).join(' — '),
         ),
         mediaFeatures: personalBrandPreviewData.mediaFeatures,
+        publications: personalBrandPreviewData.publications || [],
+        clientTestimonials: personalBrandPreviewData.clientTestimonials || [],
+        professionalAffiliations: personalBrandPreviewData.professionalAffiliations || [],
       };
     case 'Technical / Engineering':
       return { projects: technicalEngineeringPreviewData.projects };

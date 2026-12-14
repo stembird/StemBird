@@ -1,6 +1,7 @@
 export const graduatePreviewData = {
   name: "Brian Kiprono Chebet",
   title: "Recent Graduate – Mechanical Engineering",
+  photoUrl: "/assets/job-thumbnails/engineering-professional.jpg",
   contact: {
     location: "Nakuru, Kenya",
     phone: "+254 712 987 654",
@@ -40,6 +41,17 @@ export const graduatePreviewData = {
         "Assisted engineers with maintenance and inspection of turbine systems.",
         "Participated in safety audits and plant operations monitoring.",
         "Prepared technical reports on equipment performance."
+      ]
+    },
+    {
+      role: "Workshop Attachment Trainee",
+      company: "Rift Valley Mechanical Works",
+      location: "Nakuru",
+      dates: "Jan 2022 – Feb 2022",
+      details: [
+        "Assisted in fabrication and fitting of machine components.",
+        "Learned lathe and milling operations under supervision.",
+        "Maintained tool inventory and workshop safety records."
       ]
     }
   ],

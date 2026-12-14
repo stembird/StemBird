@@ -31,8 +31,25 @@ const FONT_STACK = {
 const FONT_SIZE_PX = { sm: '13px', md: '14px', lg: '16px' } as const;
 const SIZE_SCALE = { sm: 0.92, md: 1, lg: 1.08 } as const;
 
-/** Default accent for the collection templates; matches cv_templates.template_data.colors.primary. */
-const COLLECTION_TEMPLATE_PRIMARY: Record<string, string> = {
+/**
+ * Default accent per template; matches cv_templates.template_data.colors.primary
+ * so gallery samples, the editor, and downloads all start from the same design.
+ */
+const TEMPLATE_PRIMARY: Record<string, string> = {
+  // First-batch templates
+  'Classic Professional': '#111827',
+  'Modern Professional': '#1e40af',
+  'Executive Leadership': '#111827',
+  'Graduate Starter CV': '#111827',
+  'Skills-Based (Functional)': '#111827',
+  'Internship / Industrial Attachment': '#111827',
+  'Creative Portfolio': '#4f46e5',
+  'Digital Professional': '#111827',
+  'Personal Brand CV': '#111827',
+  'Academic / Research CV': '#111827',
+  'Technical / Engineering CV': '#111827',
+  'International / ATS Optimized CV': '#111827',
+  // Collection templates
   'Elegant Sidebar CV': '#395a86',
   'Professional Header CV': '#303846',
   'Vertical Crimson CV': '#990b06',
@@ -47,10 +64,12 @@ const COLLECTION_TEMPLATE_PRIMARY: Record<string, string> = {
   'Simple Minimal CV': '#111827',
 };
 
-export function collectionTemplateDesign(templateName?: string): CVDesign {
+/** Template-default design used for gallery samples and as the fallback when a CV has none saved. */
+export function templateDefaultDesign(templateName?: string): CVDesign {
   return {
     ...DEFAULT_DESIGN,
-    primaryColor: (templateName && COLLECTION_TEMPLATE_PRIMARY[templateName]) || (DEFAULT_DESIGN.primaryColor as string),
+    primaryColor: (templateName && TEMPLATE_PRIMARY[templateName]) || (DEFAULT_DESIGN.primaryColor as string),
+    fontFamily: inferFontFamily(undefined, templateName),
   };
 }
 

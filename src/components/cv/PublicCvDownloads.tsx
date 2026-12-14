@@ -8,7 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import CVStudioFrame from '@/components/cv/CVStudioFrame';
 import { resolveCVTemplate } from '@/components/cv/resolveCVTemplate';
 import { toTemplateProps } from '@/lib/cvContent';
-import { mergeDesign } from '@/lib/cvDesign';
+import { mergeDesign, templateDefaultDesign } from '@/lib/cvDesign';
 import { buildCvWordBlob } from '@/lib/careerDocumentExport';
 import { downloadBlob, wordFilename } from '@/lib/downloadBlob';
 import { downloadReactElementAsPdf, pdfFilename } from '@/lib/documentPdf';
@@ -30,7 +30,10 @@ export default function PublicCvDownloads({
     try {
       setBusy('pdf');
       const Template = (await resolveCVTemplate(templateName)) as ComponentType<{ data: any }>;
-      const design = mergeDesign(undefined, (content as { design?: CVDesign } | null)?.design);
+      const design = mergeDesign(
+        templateDefaultDesign(templateName),
+        (content as { design?: CVDesign } | null)?.design,
+      );
       await downloadReactElementAsPdf({
         element: createElement(CVStudioFrame, {
           design,

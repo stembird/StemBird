@@ -7,6 +7,7 @@ import {
   isSectionHidden,
   mergeDesign,
   normalizeHexColor,
+  templateDefaultDesign,
 } from './cvDesign';
 
 {
@@ -53,6 +54,17 @@ import {
   assert.match(style['--cv-font'], /Georgia/);
   assert.equal(style['--cv-font-size'], '13px');
   assert.equal(style['--cv-line-height'], '1.7');
+}
+
+{
+  assert.equal(templateDefaultDesign('Classic Professional').primaryColor, '#111827');
+  assert.equal(templateDefaultDesign('Classic Professional').fontFamily, 'sans');
+  assert.equal(templateDefaultDesign('Modern Professional').primaryColor, '#1e40af');
+  assert.equal(templateDefaultDesign('Creative Portfolio').primaryColor, '#4f46e5');
+  assert.equal(templateDefaultDesign('Academic / Research CV').fontFamily, 'serif');
+  assert.equal(templateDefaultDesign('Executive Leadership').fontFamily, 'serif');
+  assert.equal(templateDefaultDesign('No Such Template').primaryColor, DEFAULT_DESIGN.primaryColor);
+  assert.equal(templateDefaultDesign(undefined).fontFamily, 'sans');
 }
 
 {

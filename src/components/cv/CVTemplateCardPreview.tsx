@@ -5,40 +5,37 @@ import { resolveCVTemplate } from './resolveCVTemplate';
 import CVStudioFrame from './CVStudioFrame';
 import { getTemplateDefaultContent } from '@/data/templateDefaultContent';
 import { toTemplateProps } from '@/lib/cvContent';
-import { collectionTemplateDesign } from '@/lib/cvDesign';
+import { templateDefaultDesign } from '@/lib/cvDesign';
 
-export const COLLECTION_TEMPLATE_NAMES = new Set([
-  'Elegant Sidebar CV',
-  'Professional Header CV',
-  'Vertical Crimson CV',
-  'Horizontal Azure CV',
-  'Emerald Elegant CV',
-  'Luxe Rose CV',
-  'Metro Bold CV',
-  'Modern Terracotta CV',
-  'Classic Teal CV',
-  'Casual Sand CV',
-  'Chrono Timeline CV',
-  'Simple Minimal CV',
-]);
+const A4_WIDTH = 794;
+const A4_HEIGHT = 1122;
 
 /**
- * Renders the real template with its full sample content, scaled down to card size.
- * This keeps gallery thumbnails identical to the template (rich content, exact layout).
+ * Renders the real CV template with its full sample content, scaled down into a
+ * 3:4 gallery card, using the same CVStudioFrame + design defaults as the editor
+ * and PDF download.
+ *
+ * Rendering the actual template (instead of tiny hand-written mock markup) keeps
+ * the card identical to the downloaded document and stays legible on mobile
+ * browsers and PWAs, where minimum font sizes inflate sub-6px mock text and clip
+ * most of the card away.
  */
-export default function CollectionTemplatePreview({ templateName }: { templateName: string }) {
+export default function CVTemplateCardPreview({ templateName }: { templateName: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [left, setLeft] = useState(0);
   const [Template, setTemplate] = useState<ComponentType<{ data: any }> | null>(null);
-  const data = useMemo(
-    () => toTemplateProps(getTemplateDefaultContent(templateName), templateName),
-    [templateName],
-  );
-  const design = useMemo(() => collectionTemplateDesign(templateName), [templateName]);
+
+  const data = useMemo(() => {
+    const content = getTemplateDefaultContent(templateName);
+    const seed = content.personal?.name ? content : getTemplateDefaultContent('Classic Professional');
+    return toTemplateProps(seed, templateName);
+  }, [templateName]);
+  const design = useMemo(() => templateDefaultDesign(templateName), [templateName]);
 
   useEffect(() => {
     let cancelled = false;
+    setTemplate(null);
     resolveCVTemplate(templateName).then((Component) => {
       if (!cancelled) setTemplate(() => Component);
     });
@@ -54,9 +51,9 @@ export default function CollectionTemplatePreview({ templateName }: { templateNa
       const width = el.clientWidth;
       const height = el.clientHeight;
       if (!width || !height) return;
-      const nextScale = Math.min(width / 794, height / 1122);
+      const nextScale = Math.min(width / A4_WIDTH, height / A4_HEIGHT);
       setScale(nextScale);
-      setLeft((width - 794 * nextScale) / 2);
+      setLeft((width - A4_WIDTH * nextScale) / 2);
     };
     update();
     const observer = new ResizeObserver(update);
@@ -72,7 +69,7 @@ export default function CollectionTemplatePreview({ templateName }: { templateNa
       {Template && scale > 0 && (
         <div
           className="pointer-events-none absolute top-0 origin-top-left select-none"
-          style={{ left, width: 794, height: 1122, transform: `scale(${scale})` }}
+          style={{ left, width: A4_WIDTH, height: A4_HEIGHT, transform: `scale(${scale})` }}
         >
           <CVStudioFrame design={design}>
             <Template data={data} />

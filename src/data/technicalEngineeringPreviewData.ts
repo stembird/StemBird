@@ -1,6 +1,7 @@
 export const technicalEngineeringPreviewData = {
   name: "Samuel Kiprotich Cheruiyot",
   title: "Mechanical Engineer | Manufacturing Operations",
+  photoUrl: "/assets/job-thumbnails/manufacturing-professional.jpg",
 
   contact: {
     location: "Nairobi, Kenya",

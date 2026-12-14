@@ -1,6 +1,7 @@
 export const digitalProfessionalPreviewData = {
   name: "Kevin Otieno Ouma",
   title: "Full Stack Software Developer",
+  photoUrl: "/assets/job-thumbnails/technology-professional.jpg",
   
   contact: {
     location: "Nairobi, Kenya",

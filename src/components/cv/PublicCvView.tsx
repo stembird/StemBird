@@ -6,7 +6,7 @@ import CVStudioFrame from '@/components/cv/CVStudioFrame';
 import PublicCvDownloads from '@/components/cv/PublicCvDownloads';
 import { resolveCVTemplate } from '@/components/cv/resolveCVTemplate';
 import { toTemplateProps } from '@/lib/cvContent';
-import { mergeDesign } from '@/lib/cvDesign';
+import { mergeDesign, templateDefaultDesign } from '@/lib/cvDesign';
 import type { CVDesign } from '@/types/careerDocuments';
 
 export default function PublicCvView({
@@ -19,7 +19,10 @@ export default function PublicCvView({
   templateName: string;
 }) {
   const [Template, setTemplate] = useState<ComponentType<{ data: any }> | null>(null);
-  const design = mergeDesign(undefined, (content as { design?: CVDesign } | null)?.design);
+  const design = mergeDesign(
+    templateDefaultDesign(templateName),
+    (content as { design?: CVDesign } | null)?.design,
+  );
   const name = (content as { personal?: { name?: string } } | null)?.personal?.name || title;
 
   useEffect(() => {

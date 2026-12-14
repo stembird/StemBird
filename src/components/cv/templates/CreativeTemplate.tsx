@@ -42,7 +42,7 @@ interface CreativeTemplateProps {
 
 export default function CreativeTemplate({ data }: CreativeTemplateProps) {
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white grid grid-cols-3 overflow-visible">
+    <div className="w-[794px] min-h-[1122px] bg-white grid grid-cols-3 overflow-visible">
       {/* Sidebar */}
       <aside className="col-span-1 bg-indigo-600 text-white p-8">
         {data.photoUrl && (

@@ -240,6 +240,27 @@ function experienceAsRole(exp: CVExperience[]) {
 }
 
 /**
+ * "Additional Information" list for plain/ATS layouts. Uses an explicit list when present and
+ * otherwise surfaces the extra sections that ATS templates do not render on their own.
+ */
+function additionalInfoFor(content: CVContent, personal: CVPersonal): string[] {
+  const explicit = stringArray(content.additional);
+  if (explicit.length) return explicit;
+
+  const items: string[] = [];
+  const languages = stringArray(content.languages);
+  if (languages.length) items.push(`Languages: ${languages.join(', ')}`);
+  for (const list of [content.activities, content.affiliations, content.courses, content.hobbies]) {
+    for (const item of stringArray(list)) {
+      const value = item.trim();
+      if (value) items.push(value);
+    }
+  }
+  if (personal.license) items.push(`License: ${personal.license}`);
+  return items;
+}
+
+/**
  * Props object every CV template component already accepts.
  * Dual field names (jobTitle/role, details/responsibilities) keep Classic and ATS layouts working.
  */
@@ -328,6 +349,7 @@ export function toTemplateProps(raw: unknown, _templateName?: string) {
     conferences: content.conferences || [],
     grants: content.grants?.length ? content.grants : content.certifications,
     awards: content.awards?.length ? content.awards : content.achievements,
+    additional: additionalInfoFor(content, p),
     techStack: content.skills,
     coreSkills: content.skills,
     skillCategories: content.skillCategories || [],

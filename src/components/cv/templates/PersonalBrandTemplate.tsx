@@ -47,7 +47,7 @@ interface PersonalBrandTemplateProps {
 
 export default function PersonalBrandTemplate({ data }: PersonalBrandTemplateProps) {
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white text-gray-800 overflow-visible">
+    <div className="w-[794px] min-h-[1122px] bg-white text-gray-800 overflow-visible">
       {/* Header */}
       <header className="bg-indigo-600 text-white p-6">
         <div className="flex items-center gap-4">

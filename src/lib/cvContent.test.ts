@@ -121,4 +121,32 @@ import { normalizeCVContent, toTemplateProps } from './cvContent';
   assert.deepEqual(hiddenInternships.attachment, []);
 }
 
+{
+  const explicit = toTemplateProps({
+    personal: { name: 'Jane' },
+    skills: [],
+    experience: [],
+    education: [],
+    additional: ['Languages: English (Fluent)'],
+    languages: ['Swahili'],
+  });
+  assert.deepEqual(explicit.additional, ['Languages: English (Fluent)']);
+
+  const derived = toTemplateProps({
+    personal: { name: 'Jane', license: 'Driving licence' },
+    skills: [],
+    experience: [],
+    education: [],
+    languages: ['English', 'Swahili'],
+    affiliations: ['Member of PMI'],
+    hobbies: ['Running'],
+  });
+  assert.deepEqual(derived.additional, [
+    'Languages: English, Swahili',
+    'Member of PMI',
+    'Running',
+    'License: Driving licence',
+  ]);
+}
+
 console.log('cvContent.test.ts: ok');

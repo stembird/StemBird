@@ -158,7 +158,7 @@ export function companyLine(job: CvTemplateExperience): string {
 
 export function Bullets({
   items,
-  textClassName = "text-[13.5px] leading-[1.4] text-black",
+  textClassName = "text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-black",
   dotColor = "#000000",
   dotSize = 5.5,
   dotTop = 7,

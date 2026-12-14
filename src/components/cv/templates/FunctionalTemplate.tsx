@@ -43,7 +43,7 @@ interface FunctionalTemplateProps {
 
 export default function FunctionalTemplate({ data }: FunctionalTemplateProps) {
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white p-12 text-gray-800 overflow-visible">
+    <div className="w-[794px] min-h-[1122px] bg-white p-12 text-gray-800 overflow-visible">
       {/* Header */}
       <header className="mb-6 border-b-2 border-gray-300 pb-4">
         <div className="flex items-start gap-4">

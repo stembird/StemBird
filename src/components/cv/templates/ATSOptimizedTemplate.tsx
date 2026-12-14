@@ -12,19 +12,20 @@ interface ATSOptimizedData {
   summary: string;
   skills: string[];
   experience: Array<{
-    role: string;
-    company: string;
-    location: string;
-    dates: string;
-    responsibilities: string[];
+    role?: string;
+    company?: string;
+    location?: string;
+    dates?: string;
+    responsibilities?: string[];
+    details?: string[];
   }>;
   education: Array<{
-    degree: string;
-    institution: string;
-    dates: string;
+    degree?: string;
+    institution?: string;
+    dates?: string;
   }>;
-  certifications: string[];
-  additional: string[];
+  certifications?: string[];
+  additional?: string[];
   photoUrl?: string;
 }
 
@@ -33,8 +34,15 @@ interface ATSOptimizedTemplateProps {
 }
 
 export default function ATSOptimizedTemplate({ data }: ATSOptimizedTemplateProps) {
+  const contact = data.contact || ({} as ATSOptimizedData["contact"]);
+  const skills = data.skills || [];
+  const experience = data.experience || [];
+  const education = data.education || [];
+  const certifications = data.certifications || [];
+  const additional = data.additional || [];
+
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white p-10 text-gray-900 overflow-visible">
+    <div className="w-[794px] min-h-[1122px] bg-white p-10 text-gray-900 overflow-visible">
 
       {/* Header */}
       <header className="mb-6">
@@ -46,10 +54,10 @@ export default function ATSOptimizedTemplate({ data }: ATSOptimizedTemplateProps
             <h1 className="text-3xl font-bold">{data.name}</h1>
             <p className="text-sm mt-1 text-gray-700">{data.title}</p>
             <div className="text-sm mt-2 text-gray-700 space-y-0.5">
-              <p>{data.contact.location}</p>
-              <p>{data.contact.phone}</p>
-              <p>{data.contact.email}</p>
-              {data.contact.linkedin && <p>{data.contact.linkedin}</p>}
+              <p>{contact.location}</p>
+              <p>{contact.phone}</p>
+              <p>{contact.email}</p>
+              {contact.linkedin && <p>{contact.linkedin}</p>}
             </div>
           </div>
         </div>
@@ -69,7 +77,7 @@ export default function ATSOptimizedTemplate({ data }: ATSOptimizedTemplateProps
           Core Skills
         </h2>
         <ul className="grid grid-cols-2 text-sm gap-y-1">
-          {data.skills.map((skill, index) => (
+          {skills.map((skill, index) => (
             <li key={index}>• {skill}</li>
           ))}
         </ul>
@@ -80,7 +88,7 @@ export default function ATSOptimizedTemplate({ data }: ATSOptimizedTemplateProps
         <h2 className="text-base font-semibold border-b border-gray-400 pb-1 mb-2 uppercase tracking-wide">
           Professional Experience
         </h2>
-        {data.experience.map((job, index) => (
+        {experience.map((job, index) => (
           <div key={index} className="mb-4">
             <p className="text-sm font-semibold">
               {job.role} — {job.company}
@@ -89,7 +97,7 @@ export default function ATSOptimizedTemplate({ data }: ATSOptimizedTemplateProps
               {job.location} | {job.dates}
             </p>
             <ul className="text-sm list-disc ml-5 space-y-0.5">
-              {job.responsibilities.map((item, i) => (
+              {(job.responsibilities || job.details || []).map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
@@ -102,7 +110,7 @@ export default function ATSOptimizedTemplate({ data }: ATSOptimizedTemplateProps
         <h2 className="text-base font-semibold border-b border-gray-400 pb-1 mb-2 uppercase tracking-wide">
           Education
         </h2>
-        {data.education.map((edu, index) => (
+        {education.map((edu, index) => (
           <div key={index} className="mb-2">
             <p className="text-sm font-semibold">{edu.degree}</p>
             <p className="text-sm">{edu.institution}</p>
@@ -112,13 +120,13 @@ export default function ATSOptimizedTemplate({ data }: ATSOptimizedTemplateProps
       </section>
 
       {/* Certifications */}
-      {data.certifications.length > 0 && (
+      {certifications.length > 0 && (
         <section className="mb-5">
           <h2 className="text-base font-semibold border-b border-gray-400 pb-1 mb-2 uppercase tracking-wide">
             Certifications
           </h2>
           <ul className="text-sm list-disc ml-5 space-y-0.5">
-            {data.certifications.map((cert, index) => (
+            {certifications.map((cert, index) => (
               <li key={index}>{cert}</li>
             ))}
           </ul>
@@ -126,13 +134,13 @@ export default function ATSOptimizedTemplate({ data }: ATSOptimizedTemplateProps
       )}
 
       {/* Additional Information */}
-      {data.additional.length > 0 && (
+      {additional.length > 0 && (
         <section>
           <h2 className="text-base font-semibold border-b border-gray-400 pb-1 mb-2 uppercase tracking-wide">
             Additional Information
           </h2>
           <ul className="text-sm list-disc ml-5 space-y-0.5">
-            {data.additional.map((item, index) => (
+            {additional.map((item, index) => (
               <li key={index}>{item}</li>
             ))}
           </ul>

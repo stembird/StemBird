@@ -11,9 +11,9 @@ import {
   parseEntry,
 } from "./cvTemplateKit";
 
-const RED = "#990b06";
-const SIDEBAR_HEADING = "mb-[10px] border-b border-[#e2e2e2] pb-[8px] text-[23px] font-normal leading-none text-[#990b06]";
-const MAIN_HEADING = "mb-[14px] border-b border-[#e2e2e2] pb-[9px] text-[23px] font-normal leading-none text-[#990b06]";
+const RED = "var(--cv-primary, #990b06)";
+const SIDEBAR_HEADING = "mb-[10px] border-b border-[#e2e2e2] pb-[8px] text-[length:calc(23px*var(--cv-size-scale,1))] font-normal leading-none text-[color:var(--cv-primary,#990b06)]";
+const MAIN_HEADING = "mb-[14px] border-b border-[#e2e2e2] pb-[9px] text-[length:calc(23px*var(--cv-size-scale,1))] font-normal leading-none text-[color:var(--cv-primary,#990b06)]";
 
 export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData }) {
   const c = data.contact || {};
@@ -28,16 +28,16 @@ export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData
   const headline = (data.title || "").split(/\s+with\s+/i)[0];
 
   return (
-    <div className="flex min-h-[1123px] w-[794px] overflow-visible bg-white text-black">
-      <aside className="flex min-h-[1123px] w-[278px] shrink-0">
-        <div className="w-[40px] shrink-0 bg-[#990b06]" />
+    <div className="flex min-h-[1122px] w-[794px] overflow-visible bg-white text-black">
+      <aside className="flex min-h-[1122px] w-[278px] shrink-0">
+        <div className="w-[40px] shrink-0 bg-[color:var(--cv-primary,#990b06)]" />
         <div className="min-w-0 flex-1 bg-[#faf3f3] px-[13px] pb-[40px] pt-[43px]">
           <h2 className={SIDEBAR_HEADING}>Personal details</h2>
           <div className="mb-[22px] space-y-[12px]">
             {details.map((item, index) => (
               <div key={index} className="flex items-start gap-[9px]">
                 <CvIcon name={item.icon} color={RED} className="mt-[2px] h-[20px] w-[20px] shrink-0" />
-                <span className="min-w-0 flex-1 break-words text-[13.5px] leading-[1.4] text-black">{item.text}</span>
+                <span className="min-w-0 flex-1 break-words text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-black">{item.text}</span>
               </div>
             ))}
           </div>
@@ -48,7 +48,7 @@ export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData
               <div className="space-y-[13px]">
                 {languages.map((language, index) => (
                   <div key={index} className="flex items-center justify-between gap-2">
-                    <span className="text-[13.5px] text-black">{language.name}</span>
+                    <span className="text-[length:calc(13.5px*var(--cv-size-scale,1))] text-black">{language.name}</span>
                     <Dots level={language.level} max={language.max} color={RED} emptyColor="#cc8582" size={10} gap={3.4} />
                   </div>
                 ))}
@@ -68,7 +68,7 @@ export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData
                 indent={0}
                 gap={7}
                 listClassName="space-y-[9px]"
-                textClassName="text-[13.5px] leading-[1.4] text-black"
+                textClassName="text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-black"
               />
             </section>
           )}
@@ -81,8 +81,8 @@ export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData
                   const parsed = parseEntry(item);
                   return (
                     <div key={index}>
-                      <p className="text-[13.5px] font-bold leading-[1.4] text-black">{parsed.title}</p>
-                      {parsed.date && <p className="text-[13.5px] font-bold leading-[1.4] text-[#990b06]">{parsed.date}</p>}
+                      <p className="text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold leading-[1.4] text-black">{parsed.title}</p>
+                      {parsed.date && <p className="text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold leading-[1.4] text-[color:var(--cv-primary,#990b06)]">{parsed.date}</p>}
                     </div>
                   );
                 })}
@@ -102,18 +102,18 @@ export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData
                 indent={0}
                 gap={7}
                 listClassName="space-y-[9px]"
-                textClassName="text-[13.5px] leading-[1.4] text-black"
+                textClassName="text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-black"
               />
             </section>
           )}
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 px-[16px] pb-[40px] pt-[47px]">
-        <h1 className="text-[33px] font-bold leading-none text-[#990b06]">{data.name}</h1>
-        {data.title && <p className="mt-[15px] text-[14.5px] leading-[1.35] text-black">{data.title}</p>}
-        {headline && <p className="mt-[32px] text-[23px] leading-none text-[#990b06]">{headline}</p>}
-        {profile && <p className="mt-[22px] text-[13.5px] leading-[1.42] text-black">{profile}</p>}
+      <main className="min-w-0 flex-1 px-[16px] pb-[16px] pt-[47px]">
+        <h1 className="text-[length:calc(33px*var(--cv-size-scale,1))] font-bold leading-none text-[color:var(--cv-primary,#990b06)]">{data.name}</h1>
+        {data.title && <p className="mt-[15px] text-[length:calc(14.5px*var(--cv-size-scale,1))] leading-[1.35] text-black">{data.title}</p>}
+        {headline && <p className="mt-[32px] text-[length:calc(23px*var(--cv-size-scale,1))] leading-none text-[color:var(--cv-primary,#990b06)]">{headline}</p>}
+        {profile && <p className="mt-[22px] text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.42] text-black">{profile}</p>}
 
         {(data.experience || []).length > 0 && (
           <section className="mt-[24px]">
@@ -122,10 +122,10 @@ export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData
               {(data.experience || []).map((job, index) => (
                 <div key={index}>
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-[13.5px] font-bold leading-tight text-[#333333]">{experienceRole(job)}</h3>
-                    <span className="shrink-0 text-right text-[13.5px] font-bold leading-tight text-[#990b06]">{job.dates}</span>
+                    <h3 className="text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold leading-tight text-[#333333]">{experienceRole(job)}</h3>
+                    <span className="shrink-0 text-right text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold leading-tight text-[color:var(--cv-primary,#990b06)]">{job.dates}</span>
                   </div>
-                  <p className="text-[13.5px] leading-[1.4] text-[#990b06]">{companyLine(job)}</p>
+                  <p className="text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-[color:var(--cv-primary,#990b06)]">{companyLine(job)}</p>
                   <Bullets items={experienceDetails(job)} dotColor="#000000" dotSize={5.5} dotTop={7} />
                 </div>
               ))}
@@ -140,12 +140,12 @@ export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData
               {(data.education || []).map((edu, index) => (
                 <div key={index}>
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-[13.5px] font-bold leading-tight text-[#333333]">{edu.degree || edu.program}</h3>
-                    <span className="shrink-0 text-right text-[13.5px] font-bold leading-tight text-[#990b06]">{edu.dates}</span>
+                    <h3 className="text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold leading-tight text-[#333333]">{edu.degree || edu.program}</h3>
+                    <span className="shrink-0 text-right text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold leading-tight text-[color:var(--cv-primary,#990b06)]">{edu.dates}</span>
                   </div>
-                  <p className="text-[13.5px] leading-[1.4] text-[#990b06]">{edu.institution}</p>
+                  <p className="text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-[color:var(--cv-primary,#990b06)]">{edu.institution}</p>
                   {(edu.details || []).map((line, i) => (
-                    <p key={i} className="text-[13.5px] leading-[1.42] text-black">{line}</p>
+                    <p key={i} className="text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.42] text-black">{line}</p>
                   ))}
                 </div>
               ))}

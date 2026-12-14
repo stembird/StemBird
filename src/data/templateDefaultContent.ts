@@ -68,6 +68,7 @@ export interface CVContent {
   tools: string[];
   skillRatings?: unknown[];
   languageRatings?: unknown[];
+  additional?: string[];
   hobbies?: string[];
   affiliations?: string[];
   courses?: string[];
@@ -429,6 +430,7 @@ const defaults: Record<string, CVContent> = {
       ...mapDates(e.dates),
     })),
     certifications: atsPreviewData.certifications || [],
+    additional: atsPreviewData.additional || [],
     achievements: [],
     languages: [],
     tools: [],

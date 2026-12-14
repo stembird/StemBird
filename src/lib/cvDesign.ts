@@ -29,7 +29,30 @@ const FONT_STACK = {
 } as const;
 
 const FONT_SIZE_PX = { sm: '13px', md: '14px', lg: '16px' } as const;
-const SIZE_ZOOM = { sm: 0.92, md: 1, lg: 1.08 } as const;
+const SIZE_SCALE = { sm: 0.92, md: 1, lg: 1.08 } as const;
+
+/** Default accent for the collection templates; matches cv_templates.template_data.colors.primary. */
+const COLLECTION_TEMPLATE_PRIMARY: Record<string, string> = {
+  'Elegant Sidebar CV': '#395a86',
+  'Professional Header CV': '#303846',
+  'Vertical Crimson CV': '#990b06',
+  'Horizontal Azure CV': '#2f71a0',
+  'Emerald Elegant CV': '#31473c',
+  'Luxe Rose CV': '#aa6f7c',
+  'Metro Bold CV': '#000000',
+  'Modern Terracotta CV': '#953b2c',
+  'Classic Teal CV': '#368a7c',
+  'Casual Sand CV': '#aa956f',
+  'Chrono Timeline CV': '#3e94e4',
+  'Simple Minimal CV': '#111827',
+};
+
+export function collectionTemplateDesign(templateName?: string): CVDesign {
+  return {
+    ...DEFAULT_DESIGN,
+    primaryColor: (templateName && COLLECTION_TEMPLATE_PRIMARY[templateName]) || (DEFAULT_DESIGN.primaryColor as string),
+  };
+}
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value)
@@ -111,7 +134,7 @@ export function designCssVars(design?: CVDesign): CSSProperties {
     '--cv-font': FONT_STACK[family],
     '--cv-font-size': FONT_SIZE_PX[size],
     '--cv-line-height': String(spacing),
-    '--cv-size-zoom': String(SIZE_ZOOM[size]),
+    '--cv-size-scale': String(SIZE_SCALE[size]),
   } as CSSProperties;
 }
 

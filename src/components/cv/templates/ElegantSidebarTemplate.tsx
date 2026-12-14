@@ -62,9 +62,9 @@ const ICON_PATHS = {
     "M312.04-114.02q-83.15 0-140.58-57.44-57.44-57.43-57.44-140.58 0-38.96 14.74-75.42 14.74-36.45 42.7-64.17l146.95-146.96 47.74 48.74L219.2-403.89q-18.77 18.52-28.53 42.42-9.76 23.9-9.76 49.43 0 54.8 38.17 92.46 38.16 37.67 92.96 37.67 25.53 0 49.31-9.88t42.54-28.41l146.96-145.95 47.74 47.74-146.96 146.95q-27.96 27.72-64.29 42.58-36.34 14.86-75.3 14.86Zm81.48-230.76-48.74-48.74 221.94-220.7 47.5 47.74-220.7 221.7Zm248.31-16.87-48.98-47.5 147.19-147.2q17.29-17.28 27.17-40.18 9.88-22.9 9.88-48.43 0-54.56-37.67-93.22-37.66-38.67-92.22-38.67-25.77 0-49.05 9.26-23.28 9.26-41.8 27.79l-147.2 146.95-47.5-47.74 146.96-146.95q27.72-27.72 64.05-43.2 36.34-15.48 75.54-15.48 82.91 0 140.46 58.06 57.56 58.05 57.56 140.96 0 39.44-14.98 75.78-14.98 36.33-42.46 63.81L641.83-361.65Z",
 } as const;
 
-const NAVY = "#395a86";
+const NAVY = "var(--cv-primary, #395a86)";
 const SECTION_HEADING =
-  "mb-[16px] border-b border-[#c8c8c8] pb-[10px] text-[24px] font-normal leading-none text-[#395a86]";
+  "mb-[16px] border-b border-[#c8c8c8] pb-[10px] text-[length:calc(24px*var(--cv-size-scale,1))] font-normal leading-none text-[color:var(--cv-primary,#395a86)]";
 
 function DetailIcon({ path }: { path: string }) {
   return (
@@ -88,7 +88,7 @@ function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="mt-[3px] space-y-[3px]">
       {visible.map((item, index) => (
-        <li key={index} className="flex items-start pl-[10.5px] text-[13.5px] leading-[1.4] text-black">
+        <li key={index} className="flex items-start pl-[10.5px] text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-black">
           <span className="mr-[11px] mt-[7px] h-[5.5px] w-[5.5px] shrink-0 rounded-full bg-black" />
           <span className="min-w-0 flex-1">{item}</span>
         </li>
@@ -135,7 +135,7 @@ export default function ElegantSidebarTemplate({ data }: ElegantSidebarTemplateP
   ].filter((item) => String(item.text || "").trim());
 
   return (
-    <div className="flex w-[794px] min-h-[1123px] overflow-visible bg-white text-[13.5px] leading-[1.38] text-black">
+    <div className="flex w-[794px] min-h-[1122px] overflow-visible bg-white text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.38] text-black">
       {/* Sidebar */}
       <aside className="relative w-[267px] shrink-0 overflow-visible bg-[#f5f7f9]">
         <svg
@@ -156,19 +156,19 @@ export default function ElegantSidebarTemplate({ data }: ElegantSidebarTemplateP
           <path d="M0 0C60 28 140 28 200 0V40H0V0Z" fill={NAVY} />
         </svg>
 
-        <div className="relative z-10 flex h-[68px] items-center justify-center px-[20px] text-center text-[20px] font-bold leading-tight text-white">
+        <div className="relative z-10 flex h-[68px] items-center justify-center px-[20px] text-center text-[length:calc(20px*var(--cv-size-scale,1))] font-bold leading-tight text-white">
           {data.name}
         </div>
 
         <div className="relative z-10 px-[20px] pt-[26px]">
-          <h2 className="border-b border-[#c8c8c8] pb-[10px] text-[24px] font-normal leading-none text-[#395a86]">
+          <h2 className="border-b border-[#c8c8c8] pb-[10px] text-[length:calc(24px*var(--cv-size-scale,1))] font-normal leading-none text-[color:var(--cv-primary,#395a86)]">
             Personal details
           </h2>
           <div className="mt-[14px] space-y-[11px]">
             {personalDetails.map((item, index) => (
               <div key={index} className="flex items-start gap-[12px]">
                 <DetailIcon path={item.icon} />
-                <p className="min-w-0 flex-1 break-words text-[13.5px] leading-[1.4] text-black">
+                <p className="min-w-0 flex-1 break-words text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-black">
                   {item.text}
                 </p>
               </div>
@@ -178,11 +178,11 @@ export default function ElegantSidebarTemplate({ data }: ElegantSidebarTemplateP
       </aside>
 
       {/* Main content */}
-      <main className="min-w-0 flex-1 px-[20px] pb-[40px] pt-[38px]">
+      <main className="min-w-0 flex-1 px-[20px] pb-[18px] pt-[38px]">
         {summary && (
           <section className="mb-[32px]">
             <h2 className={SECTION_HEADING}>Profile</h2>
-            <p className="text-[13.5px] leading-[1.4] text-black">{summary}</p>
+            <p className="text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-black">{summary}</p>
           </section>
         )}
 
@@ -197,13 +197,13 @@ export default function ElegantSidebarTemplate({ data }: ElegantSidebarTemplateP
                 return (
                   <div key={index}>
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-[13.5px] font-bold text-[#333333]">{role}</h3>
-                      <span className="shrink-0 text-right text-[13.5px] font-bold text-[#333333]">
+                      <h3 className="text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold text-[#333333]">{role}</h3>
+                      <span className="shrink-0 text-right text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold text-[#333333]">
                         {job.dates}
                       </span>
                     </div>
                     {companyLine && (
-                      <p className="text-[13.5px] leading-[1.4] text-[#395a86]">{companyLine}</p>
+                      <p className="text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-[color:var(--cv-primary,#395a86)]">{companyLine}</p>
                     )}
                     <BulletList items={details} />
                   </div>
@@ -219,15 +219,15 @@ export default function ElegantSidebarTemplate({ data }: ElegantSidebarTemplateP
               {education.map((edu, index) => (
                 <div key={index}>
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-[13.5px] font-bold text-[#333333]">
+                    <h3 className="text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold text-[#333333]">
                       {edu.degree || edu.program || ""}
                     </h3>
-                    <span className="shrink-0 text-right text-[13.5px] font-bold text-[#333333]">
+                    <span className="shrink-0 text-right text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold text-[#333333]">
                       {edu.dates}
                     </span>
                   </div>
                   {edu.institution && (
-                    <p className="text-[13.5px] leading-[1.4] text-[#395a86]">{edu.institution}</p>
+                    <p className="text-[length:calc(13.5px*var(--cv-size-scale,1))] leading-[1.4] text-[color:var(--cv-primary,#395a86)]">{edu.institution}</p>
                   )}
                   <BulletList items={edu.details || []} />
                 </div>
@@ -242,7 +242,7 @@ export default function ElegantSidebarTemplate({ data }: ElegantSidebarTemplateP
             <div className="space-y-[12px]">
               {skills.map((skill, index) => (
                 <div key={index} className="flex items-center justify-between gap-4">
-                  <span className="min-w-0 break-words text-[13.5px] text-black">{skill.name}</span>
+                  <span className="min-w-0 break-words text-[length:calc(13.5px*var(--cv-size-scale,1))] text-black">{skill.name}</span>
                   <span className="flex shrink-0 items-center gap-[3.4px]">
                     {Array.from({ length: 10 }).map((_, dot) => (
                       <span
@@ -266,11 +266,11 @@ export default function ElegantSidebarTemplate({ data }: ElegantSidebarTemplateP
                 const parsed = splitCertificate(cert);
                 return (
                   <div key={index} className="flex items-start justify-between gap-3">
-                    <span className="min-w-0 break-words text-[13.5px] font-bold text-[#333333]">
+                    <span className="min-w-0 break-words text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold text-[#333333]">
                       {parsed.title}
                     </span>
                     {parsed.date && (
-                      <span className="shrink-0 text-right text-[13.5px] font-bold text-[#333333]">
+                      <span className="shrink-0 text-right text-[length:calc(13.5px*var(--cv-size-scale,1))] font-bold text-[#333333]">
                         {parsed.date}
                       </span>
                     )}

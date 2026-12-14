@@ -2,8 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { resolveCVTemplate } from './resolveCVTemplate';
+import CVStudioFrame from './CVStudioFrame';
 import { getTemplateDefaultContent } from '@/data/templateDefaultContent';
 import { toTemplateProps } from '@/lib/cvContent';
+import { collectionTemplateDesign } from '@/lib/cvDesign';
 
 export const COLLECTION_TEMPLATE_NAMES = new Set([
   'Elegant Sidebar CV',
@@ -33,6 +35,7 @@ export default function CollectionTemplatePreview({ templateName }: { templateNa
     () => toTemplateProps(getTemplateDefaultContent(templateName), templateName),
     [templateName],
   );
+  const design = useMemo(() => collectionTemplateDesign(templateName), [templateName]);
 
   useEffect(() => {
     let cancelled = false;
@@ -51,7 +54,7 @@ export default function CollectionTemplatePreview({ templateName }: { templateNa
       const width = el.clientWidth;
       const height = el.clientHeight;
       if (!width || !height) return;
-      const nextScale = Math.min(width / 794, height / 1123);
+      const nextScale = Math.min(width / 794, height / 1122);
       setScale(nextScale);
       setLeft((width - 794 * nextScale) / 2);
     };
@@ -69,9 +72,11 @@ export default function CollectionTemplatePreview({ templateName }: { templateNa
       {Template && scale > 0 && (
         <div
           className="pointer-events-none absolute top-0 origin-top-left select-none"
-          style={{ left, width: 794, height: 1123, transform: `scale(${scale})` }}
+          style={{ left, width: 794, height: 1122, transform: `scale(${scale})` }}
         >
-          <Template data={data} />
+          <CVStudioFrame design={design}>
+            <Template data={data} />
+          </CVStudioFrame>
         </div>
       )}
     </div>

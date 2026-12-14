@@ -39,7 +39,7 @@ interface AcademicTemplateProps {
 
 export default function AcademicTemplate({ data }: AcademicTemplateProps) {
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white p-10 text-gray-900 overflow-visible">
+    <div className="w-[794px] min-h-[1122px] bg-white p-10 text-gray-900 overflow-visible">
       {/* Header */}
       <header className="mb-5 border-b-2 border-gray-800 pb-4">
         <div className="flex items-start gap-4">

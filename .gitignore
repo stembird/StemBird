@@ -33,6 +33,7 @@ out/
 # Temporary files
 *DESKTOP-*.ts
 *DESKTOP-*.tsxtmp/
+.tmp-*
 
 # Env / secrets
 .env

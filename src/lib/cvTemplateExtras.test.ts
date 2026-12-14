@@ -53,6 +53,9 @@ import { extraFieldKeys, extraFieldsForTemplate } from './cvTemplateExtras';
 
   const modern = getTemplateDefaultContent('Modern Terracotta CV') as unknown as Record<string, unknown>;
   assert.ok(Array.isArray(modern.volunteer) && (modern.volunteer as unknown[]).length > 0);
+
+  const ats = getTemplateDefaultContent('International / ATS Optimized CV') as unknown as Record<string, unknown>;
+  assert.ok(Array.isArray(ats.additional) && (ats.additional as unknown[]).length > 0);
 }
 
 console.log('cvTemplateExtras.test.ts: ok');

@@ -40,7 +40,7 @@ interface TechnicalEngineeringTemplateProps {
 
 export default function TechnicalEngineeringTemplate({ data }: TechnicalEngineeringTemplateProps) {
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white grid grid-cols-3 text-gray-800 overflow-visible">
+    <div className="w-[794px] min-h-[1122px] bg-white grid grid-cols-3 text-gray-800 overflow-visible">
 
       {/* Sidebar */}
       <aside className="col-span-1 bg-gray-100 p-8 overflow-visible">
@@ -116,7 +116,7 @@ export default function TechnicalEngineeringTemplate({ data }: TechnicalEngineer
           {data.projects.map((project, index) => (
             <div key={index} className="mb-3">
               <p className="text-xs font-bold text-gray-900">{project.title}</p>
-              <p className="text-[10px] text-gray-500 mb-0.5">
+              <p className="text-[length:calc(10px*var(--cv-size-scale,1))] text-gray-500 mb-0.5">
                 {project.company} | {project.year}
               </p>
               <p className="text-xs text-gray-700 leading-relaxed">{project.description}</p>
@@ -135,7 +135,7 @@ export default function TechnicalEngineeringTemplate({ data }: TechnicalEngineer
               <p className="text-xs font-bold text-gray-900">
                 {job.role} — {job.company}
               </p>
-              <p className="text-[10px] text-gray-500 mb-1">
+              <p className="text-[length:calc(10px*var(--cv-size-scale,1))] text-gray-500 mb-1">
                 {job.location} | {job.dates}
               </p>
               {job.responsibilities && (
@@ -158,7 +158,7 @@ export default function TechnicalEngineeringTemplate({ data }: TechnicalEngineer
             <div key={index} className="mb-2">
               <p className="text-xs font-bold text-gray-900">{edu.degree}</p>
               <p className="text-xs text-gray-700">{edu.institution}</p>
-              <p className="text-[10px] text-gray-500">{edu.dates}</p>
+              <p className="text-[length:calc(10px*var(--cv-size-scale,1))] text-gray-500">{edu.dates}</p>
             </div>
           ))}
         </section>

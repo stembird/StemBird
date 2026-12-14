@@ -47,7 +47,7 @@ interface DigitalProfessionalTemplateProps {
 
 export default function DigitalProfessionalTemplate({ data }: DigitalProfessionalTemplateProps) {
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white grid grid-cols-3 text-gray-800 overflow-visible">
+    <div className="w-[794px] min-h-[1122px] bg-white grid grid-cols-3 text-gray-800 overflow-visible">
       {/* Sidebar */}
       <aside className="col-span-1 bg-gray-900 text-white p-6">
         {data.photoUrl && (
@@ -146,12 +146,12 @@ export default function DigitalProfessionalTemplate({ data }: DigitalProfessiona
           {data.projects.map((project, index) => (
             <div key={index} className="mb-3">
               <p className="text-xs font-semibold">{project.name}</p>
-              <p className="text-[10px] text-gray-600 italic mb-0.5">
+              <p className="text-[length:calc(10px*var(--cv-size-scale,1))] text-gray-600 italic mb-0.5">
                 {project.tech}
               </p>
               <p className="text-xs leading-relaxed">{project.description}</p>
               {project.link && (
-                <p className="text-[10px] text-gray-600 mt-0.5">{project.link}</p>
+                <p className="text-[length:calc(10px*var(--cv-size-scale,1))] text-gray-600 mt-0.5">{project.link}</p>
               )}
             </div>
           ))}
@@ -168,7 +168,7 @@ export default function DigitalProfessionalTemplate({ data }: DigitalProfessiona
               <p className="text-xs font-semibold">
                 {job.role} — {job.company}
               </p>
-              <p className="text-[10px] text-gray-600 mb-1">
+              <p className="text-[length:calc(10px*var(--cv-size-scale,1))] text-gray-600 mb-1">
                 {job.location} | {job.dates}
               </p>
               {job.responsibilities && job.responsibilities.length > 0 && (
@@ -194,7 +194,7 @@ export default function DigitalProfessionalTemplate({ data }: DigitalProfessiona
             <div key={index} className="mb-2">
               <p className="text-xs font-semibold">{edu.degree}</p>
               <p className="text-xs">{edu.institution}</p>
-              <p className="text-[10px] text-gray-600">
+              <p className="text-[length:calc(10px*var(--cv-size-scale,1))] text-gray-600">
                 {edu.dates}
                 {edu.gpa && ` | GPA: ${edu.gpa}`}
               </p>

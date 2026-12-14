@@ -33,7 +33,7 @@ export default function CasualSandTemplate({ data }: { data: CvTemplateData }) {
       <h1 className="ml-[33px] mt-[14px] text-[33px] font-bold leading-none text-black">{data.name}</h1>
 
       <div className="mt-[10px] flex flex-1 items-stretch pb-[40px]">
-        <aside className="ml-[33px] w-[228px] shrink-0 bg-[#aa956f] px-[13px] pb-[30px] pt-[20px] text-white">
+        <aside className="ml-[33px] w-[228px] shrink-0 bg-[#aa956f] px-[13px] pb-[30px] pt-[25px] text-white">
           <h2 className={SIDE_HEADING}>Personal details</h2>
           <div className="mb-[22px] space-y-[11px]">
             {details.map((row, index) => (
@@ -73,7 +73,7 @@ export default function CasualSandTemplate({ data }: { data: CvTemplateData }) {
           )}
         </aside>
 
-        <main className="min-w-0 flex-1 pl-[34px] pr-[33px] pt-[18px]">
+        <main className="min-w-0 flex-1 pl-[34px] pr-[33px] pt-[25px]">
           {(data.experience || []).length > 0 && (
             <section className="mb-[24px]">
               <h2 className={MAIN_HEADING}>Employment</h2>

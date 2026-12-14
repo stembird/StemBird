@@ -1,6 +1,7 @@
 export const horizontalAzurePreviewData = {
   name: "Annie Achieng Otieno",
   title: "Administrative Professional",
+  photoUrl: "/assets/job-thumbnails/hr-professional.jpg",
   contact: {
     email: "annie.otieno@email.com",
     phone: "+254 722 379 512",

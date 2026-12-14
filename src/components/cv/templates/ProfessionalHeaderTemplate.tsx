@@ -12,7 +12,7 @@ import {
 } from "./cvTemplateKit";
 
 const SLATE = "#303846";
-const HEADING = "mb-[14px] border-b border-[#e2e2e2] pb-[9px] text-[20px] font-normal leading-none text-[#303846]";
+const HEADING = "mb-[14px] text-[20px] font-normal leading-none text-[#303846]";
 
 export default function ProfessionalHeaderTemplate({ data }: { data: CvTemplateData }) {
   const c = data.contact || {};
@@ -26,7 +26,7 @@ export default function ProfessionalHeaderTemplate({ data }: { data: CvTemplateD
         {data.photoUrl && (
           <img src={data.photoUrl} alt="" className="absolute left-0 top-0 h-[167px] w-[167px] object-cover" />
         )}
-        <div className={data.photoUrl ? "pl-[200px] pr-[40px] pt-[58px]" : "px-[40px] pt-[58px]"}>
+        <div className={data.photoUrl ? "pl-[200px] pr-[40px] pt-[71px]" : "px-[40px] pt-[71px]"}>
           <h1 className="text-[33px] font-normal leading-none text-white">{data.name}</h1>
           <div className="mt-[14px] flex flex-wrap items-center gap-x-[16px] gap-y-[4px] text-[12px] leading-none text-[#979ba2]">
             {c.email && (
@@ -57,17 +57,17 @@ export default function ProfessionalHeaderTemplate({ data }: { data: CvTemplateD
         </div>
       </header>
 
-      <div className="flex gap-[44px] px-[33px] pb-[40px] pt-[32px]">
+      <div className="flex gap-[33px] px-[33px] pb-[40px] pt-[32px]">
         <div className="w-[461px] shrink-0">
           {profile && (
-            <section className="mb-[26px]">
+            <section className="mb-[24px] border-b border-[#e2e2e2] pb-[24px]">
               <h2 className={HEADING}>Summary</h2>
               <p className="text-[13.5px] leading-[1.45] text-black">{profile}</p>
             </section>
           )}
 
           {(data.experience || []).length > 0 && (
-            <section className="mb-[26px]">
+            <section className="mb-[24px] border-b border-[#e2e2e2] pb-[24px]">
               <h2 className={HEADING}>Employment</h2>
               <div className="space-y-[18px]">
                 {(data.experience || []).map((job, index) => (
@@ -95,7 +95,7 @@ export default function ProfessionalHeaderTemplate({ data }: { data: CvTemplateD
           )}
 
           {(data.education || []).length > 0 && (
-            <section className="mb-[26px]">
+            <section className="mb-[24px] border-b border-[#e2e2e2] pb-[24px]">
               <h2 className={HEADING}>Education</h2>
               <div className="space-y-[14px]">
                 {(data.education || []).map((edu, index) => (

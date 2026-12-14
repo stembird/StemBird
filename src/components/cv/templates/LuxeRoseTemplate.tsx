@@ -37,18 +37,18 @@ export default function LuxeRoseTemplate({ data }: { data: CvTemplateData }) {
         <div className="absolute left-[53px] top-0 flex h-[100px] w-[100px] items-end justify-center bg-[#aa6f7c] pb-[8px] text-[13.5px] leading-none text-white">
           Resume
         </div>
-        <h1 className="absolute left-[253px] top-[67px] text-[33px] font-normal leading-none text-[#aa6f7c]">
+        <h1 className="absolute left-[253px] top-[74px] text-[33px] font-normal leading-none text-[#aa6f7c]">
           {data.name}
         </h1>
       </header>
 
-      <div className="px-[53px] pb-[40px]">
+      <div className="px-[53px] pb-[40px] pt-[52px]">
         <section className="mb-[24px] relative">
           <SectionTitle>Personal details</SectionTitle>
           {data.photoUrl && (
-            <img src={data.photoUrl} alt="" className="absolute right-0 top-[34px] h-[133px] w-[133px] object-cover" />
+            <img src={data.photoUrl} alt="" className="absolute right-0 top-[29px] h-[133px] w-[133px] object-cover" />
           )}
-          <div className={data.photoUrl ? "max-w-[560px] space-y-[12px]" : "space-y-[12px]"}>
+          <div className={data.photoUrl ? "max-w-[540px] space-y-[12px]" : "space-y-[12px]"}>
             {details.map((row, index) => (
               <div key={index} className="grid grid-cols-[200px_1fr] gap-x-[10px]">
                 <span className="text-[13.5px] font-bold leading-[1.35] text-[#aa6f7c]">{row.label}</span>

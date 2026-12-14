@@ -1,6 +1,7 @@
 export const luxeRosePreviewData = {
   name: "Anthony Omondi Odhiambo",
   title: "Market Research Interviewer",
+  photoUrl: "/assets/job-thumbnails/marketing-professional.jpg",
   contact: {
     email: "anthony.odhiambo@email.com",
     phone: "+254 788 665 612",

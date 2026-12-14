@@ -11,7 +11,14 @@ import {
 } from "./cvTemplateKit";
 
 const TERRA_ACCENT = "#953b2c"; void TERRA_ACCENT;
-const SIDE_HEADING = "mb-[14px] border-b border-white/60 pb-[6px] text-[20px] font-normal leading-none text-white";
+function SideTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mb-[14px] flex items-center gap-[10px]">
+      <h2 className="shrink-0 text-[20px] font-normal leading-none text-white">{children}</h2>
+      <span className="h-[1px] flex-1 bg-white/80" />
+    </div>
+  );
+}
 
 function MainTitle({ children }: { children: React.ReactNode }) {
   return (
@@ -38,8 +45,8 @@ export default function ModernTerracottaTemplate({ data }: { data: CvTemplateDat
   return (
     <div className="flex min-h-[1123px] w-[794px] overflow-visible bg-white text-black">
       <aside className="w-[267px] shrink-0 bg-[#953b2c] px-[20px] pb-[40px] pt-[36px] text-white">
-        <p className="mb-[18px] text-center text-[20px] leading-none text-white">Resume</p>
-        <h2 className={SIDE_HEADING}>Personal details</h2>
+        <p className="mb-[28px] text-center text-[20px] leading-none text-white">Resume</p>
+        <SideTitle>Personal details</SideTitle>
         <div className="mb-[24px] space-y-[12px]">
           {details.map((row, index) => (
             <div key={index} className="flex items-start gap-[10px]">
@@ -51,7 +58,7 @@ export default function ModernTerracottaTemplate({ data }: { data: CvTemplateDat
 
         {hardSkills.length > 0 && (
           <>
-            <h2 className={SIDE_HEADING}>Hard skills</h2>
+            <SideTitle>Hard skills</SideTitle>
             <div className="mb-[24px] space-y-[13px]">
               {hardSkills.map((skill, index) => (
                 <div key={index} className="flex items-center justify-between gap-2">
@@ -65,7 +72,7 @@ export default function ModernTerracottaTemplate({ data }: { data: CvTemplateDat
 
         {softSkills.length > 0 && (
           <>
-            <h2 className={SIDE_HEADING}>Soft skills</h2>
+            <SideTitle>Soft skills</SideTitle>
             <div className="space-y-[13px]">
               {softSkills.map((skill, index) => (
                 <div key={index} className="flex items-center justify-between gap-2">
@@ -78,7 +85,7 @@ export default function ModernTerracottaTemplate({ data }: { data: CvTemplateDat
         )}
       </aside>
 
-      <main className="min-w-0 flex-1 px-[33px] pb-[40px] pt-[32px]">
+      <main className="min-w-0 flex-1 px-[33px] pb-[40px] pt-[38px]">
         {profile && (
           <section className="mb-[26px]">
             <MainTitle>Profile</MainTitle>

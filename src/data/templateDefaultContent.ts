@@ -32,6 +32,7 @@ export interface CVPersonal {
   linkedin?: string;
   website?: string;
   license?: string;
+  photoUrl?: string;
   summary?: string;
   profile?: string;
 }
@@ -495,6 +496,7 @@ function previewToDefault(seed: any): CVContent {
       website: seed.contact?.website,
       linkedin: seed.contact?.linkedin,
       license: seed.license,
+      photoUrl: seed.photoUrl,
       summary: seed.profile,
       profile: seed.profile,
     },

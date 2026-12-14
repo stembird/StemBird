@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { renderCollectionPreview } from './CVCollectionPreviews';
+import CollectionTemplatePreview, { COLLECTION_TEMPLATE_NAMES } from './CollectionTemplatePreview';
 
 interface CVTemplatePreviewProps {
   templateName: string;
@@ -51,8 +51,9 @@ export default function CVTemplatePreview({ templateName, showDescription = fals
   }
 
   const renderPreview = () => {
-    const collectionPreview = renderCollectionPreview(templateName);
-    if (collectionPreview) return collectionPreview;
+    if (COLLECTION_TEMPLATE_NAMES.has(templateName)) {
+      return <CollectionTemplatePreview templateName={templateName} />;
+    }
     switch (templateName) {
       case 'Classic Professional':
         return (

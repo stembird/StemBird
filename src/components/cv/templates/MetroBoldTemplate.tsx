@@ -16,7 +16,7 @@ function splitColon(value: string) {
 function MetroSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mb-[30px]">
-      <div className="mb-[18px] inline-block bg-black px-[8px] py-[4px] text-[21px] font-normal uppercase leading-none text-white">
+      <div className="mb-[12px] inline-block bg-black px-[8px] py-[4px] text-[21px] font-normal uppercase leading-none text-white">
         {title}
       </div>
       {children}
@@ -30,10 +30,10 @@ export default function MetroBoldTemplate({ data }: { data: CvTemplateData }) {
   const contactLine = [c.email, c.phone].filter(Boolean).join(", ");
 
   return (
-    <div className="min-h-[1123px] w-[794px] overflow-visible bg-white px-[40px] pb-[40px] pt-[56px] text-black">
+    <div className="min-h-[1123px] w-[794px] overflow-visible bg-white px-[40px] pb-[40px] pt-[63px] text-black">
       <h1 className="text-[47px] font-bold uppercase leading-none text-black">{data.name}</h1>
-      {data.title && <p className="mt-[12px] text-[17px] font-bold leading-[1.25] text-black">{data.title}</p>}
-      <div className="mb-[28px] mt-[20px] h-[5px] w-full bg-black" />
+      {data.title && <p className="mt-[25px] text-[17px] font-bold leading-[1.25] text-black">{data.title}</p>}
+      <div className="mb-[27px] mt-[12px] h-[5px] w-full bg-black" />
 
       <MetroSection title="Personal details">
         <div className="space-y-[6px] text-[13.5px] leading-[1.4] text-black">

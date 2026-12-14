@@ -54,12 +54,11 @@ export default function SimpleMinimalTemplate({ data }: { data: CvTemplateData }
         <SimpleSection title="Employment">
           <div className="space-y-[24px]">
             {(data.experience || []).map((job, index) => (
-              <div key={index}>
-                <p className="text-[13.5px] font-bold leading-[1.4] text-black">
-                  {job.dates} {experienceRole(job)}
-                </p>
-                <p className="pl-[233px] text-[13.5px] font-bold leading-[1.4] text-black">{companyLine(job)}</p>
-                <div className="pl-[233px]">
+              <div key={index} className="grid grid-cols-[233px_1fr] gap-x-[10px]">
+                <span className="text-[13.5px] font-bold leading-[1.4] text-black">{job.dates}</span>
+                <div className="min-w-0">
+                  <p className="text-[13.5px] font-bold leading-[1.4] text-black">{experienceRole(job)}</p>
+                  <p className="text-[13.5px] font-bold leading-[1.4] text-black">{companyLine(job)}</p>
                   <Bullets items={experienceDetails(job)} dotColor="#000000" dotSize={5.5} dotTop={7} indent={10.5} gap={11} />
                 </div>
               </div>

@@ -31,7 +31,7 @@ export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData
     <div className="flex min-h-[1123px] w-[794px] overflow-visible bg-white text-black">
       <aside className="flex min-h-[1123px] w-[278px] shrink-0">
         <div className="w-[40px] shrink-0 bg-[#990b06]" />
-        <div className="min-w-0 flex-1 bg-[#faf3f3] px-[13px] pb-[40px] pt-[30px]">
+        <div className="min-w-0 flex-1 bg-[#faf3f3] px-[13px] pb-[40px] pt-[43px]">
           <h2 className={SIDEBAR_HEADING}>Personal details</h2>
           <div className="mb-[22px] space-y-[12px]">
             {details.map((item, index) => (
@@ -109,11 +109,11 @@ export default function VerticalCrimsonTemplate({ data }: { data: CvTemplateData
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 px-[16px] pb-[40px] pt-[28px]">
+      <main className="min-w-0 flex-1 px-[16px] pb-[40px] pt-[47px]">
         <h1 className="text-[33px] font-bold leading-none text-[#990b06]">{data.name}</h1>
-        {data.title && <p className="mt-[8px] text-[14.5px] leading-[1.35] text-black">{data.title}</p>}
-        {headline && <p className="mt-[16px] text-[23px] leading-none text-[#990b06]">{headline}</p>}
-        {profile && <p className="mt-[12px] text-[13.5px] leading-[1.42] text-black">{profile}</p>}
+        {data.title && <p className="mt-[15px] text-[14.5px] leading-[1.35] text-black">{data.title}</p>}
+        {headline && <p className="mt-[32px] text-[23px] leading-none text-[#990b06]">{headline}</p>}
+        {profile && <p className="mt-[22px] text-[13.5px] leading-[1.42] text-black">{profile}</p>}
 
         {(data.experience || []).length > 0 && (
           <section className="mt-[24px]">

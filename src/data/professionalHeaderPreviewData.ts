@@ -1,6 +1,7 @@
 export const professionalHeaderPreviewData = {
   name: "Brian Kiprono Mutai",
   title: "Chartered Accountant (CPA-K)",
+  photoUrl: "/assets/job-thumbnails/finance-professional.jpg",
   contact: {
     email: "brian.mutai@email.com",
     phone: "+254 722 814 590",

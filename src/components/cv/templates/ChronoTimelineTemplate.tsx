@@ -42,7 +42,7 @@ export default function ChronoTimelineTemplate({ data }: { data: CvTemplateData 
 
   return (
     <div className="min-h-[1123px] w-[794px] overflow-visible bg-white text-black">
-      <header className="bg-[#f5f5f5] px-[27px] pb-[24px] pt-[42px]">
+      <header className="min-h-[216px] bg-[#f5f5f5] px-[27px] pb-[28px] pt-[34px]">
         <h1 className="text-[33px] font-bold leading-none text-[#3e94e4]">{data.name}</h1>
         <div className="mt-[10px] flex flex-wrap items-center gap-x-[16px] gap-y-[5px] text-[13.5px] leading-none text-black">
           {c.email && (
@@ -73,7 +73,7 @@ export default function ChronoTimelineTemplate({ data }: { data: CvTemplateData 
         {profile && <p className="mt-[14px] text-[13.5px] leading-[1.42] text-black">{profile}</p>}
       </header>
 
-      <div className="relative pb-[40px] pt-[22px]">
+      <div className="relative pb-[40px] pt-[26px]">
         <div className="absolute bottom-0 left-[240px] top-0 w-[1px] bg-[#e5e7eb]" />
 
         {(data.experience || []).length > 0 && (

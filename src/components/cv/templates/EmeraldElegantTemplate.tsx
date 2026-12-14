@@ -31,6 +31,7 @@ export default function EmeraldElegantTemplate({ data }: { data: CvTemplateData 
 
   return (
     <div className="relative flex min-h-[1123px] w-[794px] overflow-visible bg-white text-black">
+      <img src="/cv-backgrounds/elegant-dots.png" alt="" className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover" />
       <div className="absolute left-[47px] top-[47px] z-10 h-[223px] w-[700px] bg-[#a8bfa0]">
         <div className="pl-[33px] pt-[45px] text-white">
           <h1 className="text-[46px] font-bold uppercase leading-[1.05]">{data.name}</h1>
@@ -46,7 +47,7 @@ export default function EmeraldElegantTemplate({ data }: { data: CvTemplateData 
         </div>
       </div>
 
-      <aside className="relative w-[267px] shrink-0 bg-[#31473c] px-[33px] pb-[40px] pt-[318px] text-white">
+      <aside className="relative z-10 w-[267px] shrink-0 bg-[#31473c] px-[33px] pb-[40px] pt-[318px] text-white">
         {(data.languages || []).length > 0 && (
           <section className="mb-[24px]">
             <h2 className={SIDE_HEADING}>Languages</h2>
@@ -81,7 +82,7 @@ export default function EmeraldElegantTemplate({ data }: { data: CvTemplateData 
         )}
       </aside>
 
-      <main className="min-w-0 flex-1 bg-white px-[33px] pb-[40px] pt-[316px]">
+      <main className="relative z-10 min-w-0 flex-1 px-[33px] pb-[40px] pt-[316px]">
         {profile && (
           <section className="mb-[24px]">
             <h2 className={HEADING_BADGE}>Profile</h2>

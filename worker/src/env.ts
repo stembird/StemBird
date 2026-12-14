@@ -17,6 +17,14 @@ export const env = {
   cronDiscover: optional('WORKER_CRON_DISCOVER', '0 6 * * *'),
   cronProcess: optional('WORKER_CRON_PROCESS', '0 7 * * *'),
   cronSocial: optional('WORKER_CRON_SOCIAL', '0 3,7 * * *'),
+  /**
+   * Set to false/0/off when Coolify Scheduled Tasks own the schedule (the
+   * worker one-shots are then executed via `docker exec`). Leaving node-cron
+   * enabled in the same container would double-run every job.
+   */
+  schedulerEnabled: !['0', 'false', 'off', 'no'].includes(
+    String(process.env.WORKER_SCHEDULER_ENABLED ?? 'true').trim().toLowerCase()
+  ),
   processBatch: parseInt(optional('WORKER_PROCESS_BATCH', '10'), 10) || 10,
   /** Soft time budget per process run (ms). Defaults to 240s — safe under most hosts. */
   processBudgetMs: parseInt(optional('WORKER_PROCESS_BUDGET_MS', '240000'), 10) || 240000,

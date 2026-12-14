@@ -163,6 +163,23 @@ npm run worker:server
 
 `WORKER_PROCESS_BATCH` controls how many queue items each process run handles (default 10).
 
+### Coolify Scheduled Tasks
+
+On Coolify the schedule can live in the Coolify UI instead of node-cron. Create
+three Scheduled Tasks on the **worker** application:
+
+| Task | Frequency (UTC) | Command |
+|------|-----------------|---------|
+| Discover jobs | `0 5 * * *` | `npm run worker:discover` |
+| Process jobs | `30 5 * * *` | `npm run worker:process` |
+| Social auto-queue (Buffer) | `30 6 * * *` | `npm run worker:social` |
+
+Then set `WORKER_SCHEDULER_ENABLED=false` so the worker's in-process node-cron
+does not run the same jobs twice. Leave it unset (defaults to enabled) when the
+worker is the only scheduler.
+
+`scripts/coolify-setup-crons.mjs` creates/updates these tasks via the Coolify API.
+
 ## HTTP trigger (optional)
 
 Enable in `.env`:
@@ -186,6 +203,6 @@ The Vercel admin buttons now dispatch GitHub Actions workflows instead (see abov
 ## Notes
 
 - Env vars must match the Vercel app (same Supabase project).
-- `SCRAPER_USER_ID` is still required — it's the user that owns scraped/published jobs (see `src/lib/scrapeProcess.ts`).
+- `SCRAPER_USER_ID` is still required — it's the user that owns scraped/published jobs (see `src/lib/scrapeProcess.ts`). It must also be set on the **web** app so Admin → Scraper Sources → Process queue and `/api/cron/scrape-process` work.
 - AI enrichment uses the same provider chain as the app: **DeepSeek → Gemini**. Add `DEEPSEEK_API_KEY` to `.env` to use DeepSeek.
 - Social auto-queue sends **3 posts per channel per Nairobi day** through Buffer Free (`addToQueue`). Routing is exclusive: featured/professional → LinkedIn, visual/youth → Instagram, high-volume/entry → Facebook. The same job is never generated for two platforms. Set three posting times per channel in Buffer so the queue drips through the day.

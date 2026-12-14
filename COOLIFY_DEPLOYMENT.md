@@ -20,7 +20,8 @@ worker services need at least:
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `NEXT_PUBLIC_SITE_URL`
 - `CRON_SECRET`
-- `SCRAPER_USER_ID`
+- `SCRAPER_USER_ID` (required on **both** web and worker — the admin/scrape
+  process routes run in the web container and reject everything without it)
 
 Add provider keys for AI and Buffer as needed.
 
@@ -36,11 +37,23 @@ Keep only one canonical domain in application links, redirects, and SEO.
 running the same job double the load and are the most common cause of a site that
 "mostly doesn't load" on a single VPS.
 
-The worker service owns all scraping and processing:
+The worker service owns all scraping and processing. Create these three
+**Coolify Scheduled Tasks on the worker application** (Scheduled Tasks tab):
 
-- `WORKER_CRON_DISCOVER` → scrape discover
-- `WORKER_CRON_PROCESS` → scrape process
-- `WORKER_CRON_SOCIAL` → social queue
+| Task | Frequency (UTC) | Command |
+| --- | --- | --- |
+| Discover jobs | `0 5 * * *` | `npm run worker:discover` |
+| Process jobs | `30 5 * * *` | `npm run worker:process` |
+| Social auto-queue (Buffer) | `30 6 * * *` | `npm run worker:social` |
+
+Then set `WORKER_SCHEDULER_ENABLED=false` on the worker so its in-process
+node-cron (`WORKER_CRON_*`) does not run the same jobs a second time. (If you
+prefer the in-process scheduler instead of Coolify tasks, leave the toggle unset
+and do not create the scheduled tasks.)
+
+`SCRAPER_USER_ID` must be present on both services: the worker needs it to
+publish scraped jobs, and the web app needs it for Admin → Scraper Sources →
+Process queue and `/api/cron/scrape-process`.
 
 Do **not** recreate the heavy routes from `vercel.json` as Coolify scheduled tasks
 on the web service. `/api/cron/scrape-process` allows itself 300 s of work
@@ -63,7 +76,9 @@ Authorization: Bearer <CRON_SECRET>
 - `/api/cron/email-automations`
 - `/api/cron/social-auto-queue`
 
-Use the schedules from `vercel.json` as the starting point.
+Use the schedules from `vercel.json` as the starting point. If the lightweight
+routes are scheduled on the web app, do not also create the matching worker task
+— own each schedule exactly once.
 
 If the site times out at all, work through `COOLIFY_TROUBLESHOOTING.md` before
 changing anything else — it starts with a one-command diagnostic

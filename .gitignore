@@ -49,3 +49,8 @@ coolify-logs.txt
 coolify-action.txt
 coolify-extra.txt
 probe-report.txt
+coolify-inspect.txt
+coolify-setup-crons.txt
+coolify-verify-env.txt
+worker-logs.txt
+

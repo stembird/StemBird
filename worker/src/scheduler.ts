@@ -25,6 +25,13 @@ async function guarded(name: string, fn: () => Promise<unknown>) {
 export function startScheduler(): ScheduledTask[] {
   const tasks: ScheduledTask[] = []
 
+  if (!env.schedulerEnabled) {
+    console.log(
+      '[scheduler] disabled via WORKER_SCHEDULER_ENABLED — schedules are owned by Coolify Scheduled Tasks'
+    )
+    return tasks
+  }
+
   if (
     !cron.validate(env.cronDiscover) ||
     !cron.validate(env.cronProcess) ||

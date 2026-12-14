@@ -41,7 +41,8 @@ async function main() {
     method: 'POST',
     body: JSON.stringify({
       name: '__verify_scraper_env',
-      command: 'printenv SCRAPER_USER_ID || true',
+      // Emit only PRESENT/MISSING so Coolify's secret redaction cannot mask it.
+      command: 'if [ -n "$SCRAPER_USER_ID" ]; then echo SCRAPER_USER_ID_PRESENT; else echo SCRAPER_USER_ID_MISSING; fi',
       frequency: '0 0 1 1 *',
       timeout: 30,
       enabled: false,
@@ -59,7 +60,8 @@ async function main() {
       await sleep(2000);
       const runs = await api(`/applications/${APP}/scheduled-tasks/${taskUuid}/executions`);
       const list = Array.isArray(runs.body) ? runs.body : [];
-      if (list.length > 0) {
+      const latest = list[0];
+      if (latest && latest.status && latest.status !== 'running') {
         log(`executions: ${list.length}`);
         log(JSON.stringify(list.slice(0, 3), null, 2).slice(0, 2500));
         return;

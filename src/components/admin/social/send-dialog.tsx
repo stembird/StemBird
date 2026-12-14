@@ -23,7 +23,18 @@ import { AlertTriangle, Loader2, RefreshCw, Send } from 'lucide-react'
 import { toast } from 'sonner'
 import { authedFetch } from './api'
 import { PLATFORM_LABELS, formatDateTime } from './format'
+import {
+  POSTING_WINDOW_LABEL,
+  formatBufferQueueSlotsEat,
+  isWithinPostingWindowEat,
+} from '@/lib/social/postingWindow'
 import type { BufferChannel, BufferStatusDTO, PublishMode, SocialPostDTO } from '@/lib/social/types'
+
+/** Format a Date for a `datetime-local` input (device local time, not UTC). */
+function toLocalDateTimeInputValue(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
 
 interface Props {
   post: SocialPostDTO
@@ -112,6 +123,10 @@ export function SendToBufferDialog({
       const due = new Date(dueAtLocal)
       if (isNaN(due.getTime()) || due.getTime() <= Date.now()) {
         toast.error('Scheduled time must be in the future')
+        return
+      }
+      if (!isWithinPostingWindowEat(due)) {
+        toast.error(`Schedule posts between ${POSTING_WINDOW_LABEL}`)
         return
       }
     }
@@ -237,12 +252,24 @@ export function SendToBufferDialog({
                 </div>
               </RadioGroup>
               {mode === 'schedule' && (
-                <Input
-                  type="datetime-local"
-                  value={dueAtLocal}
-                  onChange={(e) => setDueAtLocal(e.target.value)}
-                  min={new Date(Date.now() + 5 * 60 * 1000).toISOString().slice(0, 16)}
-                />
+                <>
+                  <Input
+                    type="datetime-local"
+                    value={dueAtLocal}
+                    onChange={(e) => setDueAtLocal(e.target.value)}
+                    min={toLocalDateTimeInputValue(new Date(Date.now() + 5 * 60 * 1000))}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Posts must publish between {POSTING_WINDOW_LABEL}. Out-of-window times
+                    are moved to the nearest allowed time.
+                  </p>
+                </>
+              )}
+              {mode === 'queue' && (
+                <p className="text-xs text-muted-foreground">
+                  Buffer publishes queued posts at your channel&apos;s posting schedule (currently{' '}
+                  {formatBufferQueueSlotsEat()} EAT), inside the {POSTING_WINDOW_LABEL} window.
+                </p>
               )}
             </div>
 

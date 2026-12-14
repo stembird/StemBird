@@ -41,8 +41,17 @@ export async function POST(
       mode === 'schedule' && typeof body.dueAt === 'string' && body.dueAt
         ? body.dueAt
         : null
-    if (mode === 'schedule' && !dueAt) {
-      return NextResponse.json({ error: 'A scheduled time is required' }, { status: 400 })
+    if (mode === 'schedule') {
+      if (!dueAt) {
+        return NextResponse.json({ error: 'A scheduled time is required' }, { status: 400 })
+      }
+      const dueMs = new Date(dueAt).getTime()
+      if (!Number.isFinite(dueMs)) {
+        return NextResponse.json({ error: 'Scheduled time is not a valid date/time' }, { status: 400 })
+      }
+      if (dueMs <= Date.now()) {
+        return NextResponse.json({ error: 'Scheduled time must be in the future' }, { status: 400 })
+      }
     }
 
     const outcome = await publishToBuffer(auth.adminClient, {

@@ -1,6 +1,9 @@
 /**
  * Auto-queue job posts to Buffer: 3 per channel per Nairobi day.
  *
+ * Queue slots (08:00 / 12:30 / 17:00 EAT) all fall inside the 06:00–21:00 EAT
+ * Buffer posting window enforced for custom schedules in postingWindow.ts.
+ *
  * LinkedIn ← featured / professional
  * Facebook ← high-volume / entry
  * Instagram ← visual / youth

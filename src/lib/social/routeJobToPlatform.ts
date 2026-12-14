@@ -253,9 +253,10 @@ export function remainingDailySlots(
  * True when a StemBird "scheduled" row is still waiting in Buffer's queue.
  *
  * Auto-queue uses Buffer addToQueue and stores status=scheduled. Buffer then
- * publishes at 08:00 / 12:30 / 17:00 EAT, but we never flip the row to
- * published. Counting every historical scheduled row against the Free-plan
- * 10-slot cap makes the cron silently queue nothing after a few days.
+ * publishes at 08:00 / 12:30 / 17:00 EAT (all inside the 06:00–21:00 EAT posting
+ * window), but we never flip the row to published. Counting every historical
+ * scheduled row against the Free-plan 10-slot cap makes the cron silently queue
+ * nothing after a few days.
  */
 export function occupiesBufferQueue(
   row: { scheduled_at?: string | null; created_at?: string | null },

@@ -203,6 +203,64 @@ assertThrows(
   assert(input.dueAt === dueAt, 'dueAt forwarded')
 }
 
+// --- schedule must fall within 06:00–21:00 East Africa Time (UTC+3) ---
+{
+  const start = buildCreatePostVariables({
+    channelId: 'ch_1',
+    text: 'Hello',
+    mode: 'schedule',
+    dueAt: '2026-08-20T03:00:00.000Z', // 06:00 EAT
+  })
+  assert(start.dueAt === '2026-08-20T03:00:00.000Z', '06:00 EAT boundary allowed')
+
+  const end = buildCreatePostVariables({
+    channelId: 'ch_1',
+    text: 'Hello',
+    mode: 'schedule',
+    dueAt: '2026-08-20T18:00:00.000Z', // 21:00 EAT
+  })
+  assert(end.dueAt === '2026-08-20T18:00:00.000Z', '21:00 EAT boundary allowed')
+
+  const offset = buildCreatePostVariables({
+    channelId: 'ch_1',
+    text: 'Hello',
+    mode: 'schedule',
+    dueAt: '2026-08-20T13:00:00+03:00', // 13:00 EAT
+  })
+  assert(offset.dueAt === '2026-08-20T10:00:00.000Z', 'offset dueAt canonicalised to UTC')
+
+  assertThrows(
+    () =>
+      buildCreatePostVariables({
+        channelId: 'ch_1',
+        text: 'Hello',
+        mode: 'schedule',
+        dueAt: '2026-08-20T02:59:00.000Z', // 05:59 EAT
+      }),
+    'East Africa Time (EAT)'
+  )
+  assertThrows(
+    () =>
+      buildCreatePostVariables({
+        channelId: 'ch_1',
+        text: 'Hello',
+        mode: 'schedule',
+        dueAt: '2026-08-20T18:01:00.000Z', // 21:01 EAT
+      }),
+    'East Africa Time (EAT)'
+  )
+  assertThrows(
+    () =>
+      buildCreatePostVariables({
+        channelId: 'ch_1',
+        text: 'Hello',
+        mode: 'schedule',
+        dueAt: 'tomorrow 9am',
+      }),
+    'not a valid date'
+  )
+}
+
 // --- job OG image URL matches the public share-card path ---
 {
   const job = { id: 'uuid-1', job_slug: 'nurse-nairobi', slug: null }

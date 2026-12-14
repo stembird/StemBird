@@ -20,6 +20,11 @@ import {
   BufferAccountInfo,
   BufferChannel,
 } from './types'
+import {
+  POSTING_WINDOW_LABEL,
+  isWithinPostingWindowEat,
+  isValidScheduleDate,
+} from './postingWindow'
 
 const BUFFER_API_BASE = 'https://api.buffer.com'
 /** Buffer waits on image-dimension fetch during createPost; OG cards can take several seconds on a cache miss. */
@@ -316,7 +321,15 @@ export function buildCreatePostVariables(input: CreatePostInput): Record<string,
     if (!input.dueAt) {
       throw new BufferApiError('A scheduled time is required when scheduling a post')
     }
-    payload.dueAt = input.dueAt
+    if (!isValidScheduleDate(input.dueAt)) {
+      throw new BufferApiError('Scheduled time is not a valid date/time')
+    }
+    if (!isWithinPostingWindowEat(input.dueAt)) {
+      throw new BufferApiError(
+        `Scheduled posts must fall between ${POSTING_WINDOW_LABEL}.`
+      )
+    }
+    payload.dueAt = new Date(input.dueAt).toISOString()
   }
 
   const linkAttachment = link

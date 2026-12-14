@@ -28,6 +28,7 @@
     "test:social-route": "npx tsx src/lib/social/routeJobToPlatform.test.ts",
     "test:social-auto-queue": "npx tsx src/lib/social/autoQueueJobs.test.ts",
     "test:social-copy": "npx tsx src/lib/social/socialPostCopy.test.ts",
+    "test:social-posting-window": "npx tsx src/lib/social/postingWindow.test.ts",
     "test:career-tips": "npx tsx src/lib/careerTips.test.ts",
     "test:job-industry-model": "npx tsx src/lib/jobIndustryModel.test.ts",
     "test:enrich-job": "npx tsx src/lib/enrichJobById.test.ts",

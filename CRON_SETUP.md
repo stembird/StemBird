@@ -32,6 +32,7 @@ The job management system requires periodic tasks to:
 - **Scrape Process**: Daily at 7:00 AM UTC (`0 7 * * *`) — publishes pending queue items (default 20/run)
 - **Email Automations**: Daily at 8:00 AM UTC (`0 8 * * *`)
 - **Social Auto-Queue**: 03:00 and 07:00 UTC (`0 3,7 * * *`) — 06:00 and 10:00 EAT, so the Buffer 08:00 / 12:30 / 17:00 slots are filled before they fire.
+- **Buffer posting window**: every Buffer post must publish between 06:00 and 21:00 East Africa Time (Africa/Nairobi, UTC+3). Queue posts use the Buffer channel posting schedule (08:00 / 12:30 / 17:00 EAT, all inside the window); custom-scheduled posts are clamped into the window server-side (`src/lib/social/postingWindow.ts`).
 
 ### Endpoints
 

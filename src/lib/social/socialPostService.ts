@@ -19,6 +19,10 @@ import {
   warmPublicImageUrl,
 } from './bufferAdapter'
 import { generatePostCopy, jobOgImageUrl, type JobForCopy } from './socialPostCopy'
+import {
+  isValidScheduleDate,
+  normalizeScheduledDueAtEat,
+} from './postingWindow'
 import type {
   BufferChannel,
   BufferStatusDTO,
@@ -410,6 +414,29 @@ export async function publishToBuffer(
     }
   }
 
+  // Custom schedules must land inside 06:00–21:00 East Africa Time. Out-of-window
+  // requests are snapped to the nearest allowed instant (see postingWindow.ts).
+  let dueAt: string | null = null
+  if (input.mode === 'schedule') {
+    if (!input.dueAt) {
+      return {
+        ok: false,
+        post: null,
+        duplicate: null,
+        error: 'A scheduled time is required when scheduling a post.',
+      }
+    }
+    if (!isValidScheduleDate(input.dueAt)) {
+      return {
+        ok: false,
+        post: null,
+        duplicate: null,
+        error: 'Scheduled time is not a valid date/time.',
+      }
+    }
+    dueAt = normalizeScheduledDueAtEat(input.dueAt).dueAt.toISOString()
+  }
+
   // 3. Resolve the Buffer key server-side.
   const resolved = await resolveBufferApiKey(adminClient)
   if (!resolved) {
@@ -441,7 +468,7 @@ export async function publishToBuffer(
       channelId: input.channelId,
       text: post.post_text,
       mode: input.mode,
-      dueAt: input.mode === 'schedule' ? input.dueAt : null,
+      dueAt: input.mode === 'schedule' ? dueAt : null,
       channelName,
       service: channelService,
       mediaUrl,
@@ -458,7 +485,7 @@ export async function publishToBuffer(
       channel_id: input.channelId,
       channel_service: channelService,
       channel_name: channelName,
-      scheduled_at: created.dueAt ?? (input.mode === 'schedule' ? input.dueAt : null),
+      scheduled_at: created.dueAt ?? (input.mode === 'schedule' ? dueAt : null),
       published_at: isNow ? new Date().toISOString() : null,
       error_message: null,
       is_repost: input.isRepost ?? post.is_repost,

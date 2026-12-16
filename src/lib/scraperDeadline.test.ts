@@ -33,6 +33,15 @@ assert.equal(
 )
 assert.equal(extractApplicationDeadline('<p>No dates here</p>'), null)
 
+// Regression: a deadline phrase that does not parse to a date must return null
+// instead of looping forever (the exec() loop used non-global regexes, so
+// exec() kept returning the same first match — 100% CPU spin).
+assert.equal(extractApplicationDeadline('<p>Deadline: as soon as possible</p>'), null)
+assert.equal(
+  extractApplicationDeadline('<p>Apply by sending your CV to our HR office</p>'),
+  null
+)
+
 const now = new Date('2026-07-18T12:00:00Z')
 assert.equal(isDeadlineExpired('2026-07-17', now), true)
 assert.equal(isDeadlineExpired('2026-07-18', now), false)

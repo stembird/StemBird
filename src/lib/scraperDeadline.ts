@@ -117,19 +117,30 @@ export function extractApplicationDeadline(
     .replace(/&nbsp;/gi, ' ')
     .replace(/\s+/g, ' ')
 
+  // NOTE: these patterns MUST be global (`g`). The loop below calls `exec()`
+  // repeatedly; a non-global regex returns the same first match forever, which
+  // spins the event loop at 100% CPU whenever a deadline phrase does not parse
+  // to a date (e.g. "Deadline: as soon as possible"). That froze the web
+  // container's healthcheck and wedged the worker on MyJobMag pages.
   const patterns = [
-    /application\s+deadline\s*[:-]\s*([^\n<]{5,60})/i,
-    /\bdeadline\s*[:-]\s*([^\n<]{5,60})/i,
-    /closing\s+date\s*[:-]\s*([^\n<]{5,60})/i,
-    /applications?\s+close\s*(?:on)?\s*[:-]?\s*([^\n<]{5,60})/i,
-    /apply\s+by\s*[:-]?\s*([^\n<]{5,60})/i,
-    /last\s+day\s+(?:to\s+apply|for\s+application)s?\s*[:-]?\s*([^\n<]{5,60})/i,
+    /application\s+deadline\s*[:-]\s*([^\n<]{5,60})/gi,
+    /closing\s+date\s*[:-]\s*([^\n<]{5,60})/gi,
+    /\bdeadline\s*[:-]\s*([^\n<]{5,60})/gi,
+    /applications?\s+close\s*(?:on)?\s*[:-]?\s*([^\n<]{5,60})/gi,
+    /apply\s+by\s*[:-]?\s*([^\n<]{5,60})/gi,
+    /last\s+day\s+(?:to\s+apply|for\s+application)s?\s*[:-]?\s*([^\n<]{5,60})/gi,
   ]
 
   for (const pattern of patterns) {
     pattern.lastIndex = 0
     let match: RegExpExecArray | null
     while ((match = pattern.exec(text)) !== null) {
+      // Guard against zero-length matches (defensive: none of the patterns can
+      // match empty, but a future edit must never reintroduce an infinite loop).
+      if (match[0].length === 0) {
+        pattern.lastIndex += 1
+        continue
+      }
       const candidate = match[1].trim()
       // Stop at sentence junk after the date (NBSP / company blurb)
       const clipped = candidate.split(/\s{2,}|\u00a0/)[0]?.trim() || candidate

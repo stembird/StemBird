@@ -311,10 +311,12 @@ and prefer `redirect: non-www` so both hostnames resolve to one canonical proxy 
    Railpack `start_command`, so the ISR cache path, `HEALTHCHECK` and heap cap in the
    image are the ones that run. Queue a redeploy after it — the change applies on
    the next build, not immediately.
-3. **Check the duplicate scheduler** before blaming memory again: the GitHub Actions
-   workflows (`discover.yml` 04:30 UTC, `process.yml` 05:30 + 18:30 UTC) and the
-   Coolify worker tasks (05:00 discover, 05:30 process, 06:30 social) run the same
-   jobs. Own each schedule once (see `COOLIFY_DEPLOYMENT.md`).
+3. **Check for stray schedulers** before blaming memory again: the only live scraper
+   schedule is the three Coolify worker tasks (05:00 discover, 05:30 process, 06:30
+   social UTC — verify through the executions API). The heavy cron routes now refuse
+   to run in the web container anyway (`SCRAPE_IN_WEB_ENABLED`), so a leftover
+   external cron (cron-job.org / EasyCron as in `CRON_SETUP.md`) gets a JSON 503
+   instead of blocking the site. If one still exists, delete it at the provider.
 
 ---
 
@@ -337,20 +339,13 @@ catch that, in order of how quickly they fire:
    reports and never restarts. GitHub Actions schedules can be delayed a few minutes
    and are paused after 60 days of repository inactivity.
 
-   `.gitignore` currently excludes `.github/workflows/` ("Temporarily excluded until
-   PAT has workflow scope"), so the workflow file has to be force-added and pushed
-   with a credential that has the `workflow` scope (or created in the GitHub web UI):
-
-   ```bash
-   git add -f .github/workflows/site-watchdog.yml
-   git commit -m "ci(site): schedule the watchdog"
-   git push            # fails with "refusing to allow ... workflow" without the scope
-   ```
-
-   Until it is pushed, `bash scripts/site-watchdog.sh` does the same thing by hand, or
-   from cron on any machine that is not the VPS (set `COOLIFY_URL` and
-   `COOLIFY_TOKEN`; `RECHECK_SECONDS` / `BOOT_SECONDS` / `POLL_SECONDS` shorten the
-   waits if you are testing).
+   It is live: `.github/workflows/site-watchdog.yml` was force-added (`git add -f`;
+   `.gitignore` still excludes `.github/workflows/` because most tokens lack the
+   `workflow` scope), the `COOLIFY_URL` / `COOLIFY_TOKEN` repository secrets are set,
+   and a manual run completed green (run 49746310503). Any future edit to the file
+   still needs `git add -f` and a token with the `workflow` scope. The script also
+   runs by hand: `bash scripts/site-watchdog.sh` (`RECHECK_SECONDS` / `BOOT_SECONDS`
+   / `POLL_SECONDS` shorten the waits).
 3. **An external uptime monitor** (UptimeRobot / Better Stack free tier) on
    `https://stembird.com/api/health` — the only independent alert if GitHub's
    scheduler is the thing that is late. Point it at `/api/health`, not `/`: that route
@@ -373,7 +368,7 @@ catch that, in order of how quickly they fire:
 | `scripts/coolify-heavy-crons.mjs` | **new** Coolify API tool | disables the 300-second cron routes on the web app without clicking through the UI |
 | `scripts/fix-coolify-host.sh` | **new** host fixer | swap, OOM history, MTU, disk and container health in one idempotent command |
 | `scripts/coolify-harden-web.mjs` | **new** Coolify API tool | applies the heap cap, memory limit and `/api/health` healthcheck to the app — the protections above that a Railpack build never receives (`--dockerfile` switches the build pack to `Dockerfile.web`, `--canonical-apex` sets `redirect: non-www`, `--worker` also caps the worker) |
-| `scripts/site-watchdog.sh` + `.github/workflows/site-watchdog.yml` | **new** off-VPS probe | every 10 min: probes `/api/health` on both domains, restarts the web app through the Coolify API after two failures (never during a deploy), records `[site-watchdog]` issues. The workflow file needs `git add -f` + a PAT with `workflow` scope — `.gitignore` hides `.github/workflows/` |
+| `scripts/site-watchdog.sh` + `.github/workflows/site-watchdog.yml` | **new** off-VPS probe | every 10 min: probes `/api/health` on both domains, restarts the web app through the Coolify API after two failures (never during a deploy), records `[site-watchdog]` issues. On GitHub with secrets set (verified run); edits need `git add -f` + a `workflow`-scoped token |
 
 ## Verify after redeploying
 

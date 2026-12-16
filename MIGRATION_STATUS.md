@@ -139,23 +139,28 @@ Done through the Coolify API (no SSH):
 | Worker `limits_memory` | `0` → **`2048m`** |
 | Restart | web restarted 07:24 UTC, worker restarted 07:25 UTC; web `running:healthy`, `/api/health` 200 on both hosts |
 
-Still open:
+Finished later the same morning (2026-12-16):
 
-- Find/stop the HTTP caller of the heavy scrape routes (no proxy access log in
-  Traefik, so the old container logs were the only evidence and a restart lost
-  them). Options: rotate `CRON_SECRET` (the worker tasks do not use it; the
-  light `/api/cron/*` routes would 401 if an external cron still calls them),
-  or add a guard that refuses heavy scrape work on the web container.
-- Coolify notifications (Status Changed / Deployment Failure / Server Disk Usage)
-  are still to be enabled in the UI.
-- Watchdog secrets (`COOLIFY_URL`, `COOLIFY_TOKEN`) are not set on GitHub yet (no
-  `gh` CLI on this machine); the workflow also needs `git add -f` + a
-  `workflow`-scoped token.
-- App still runs `next start` from Railpack (Next warns: `"next start" does not
-  work with "output: standalone"`). `node scripts/coolify-harden-web.mjs --apply
-  --dockerfile --deploy` switches it to `Dockerfile.web` (`node server.js`).
-- Duplicate schedules: GitHub Actions `discover.yml`/`process.yml` and the
-  Coolify worker tasks still own the same jobs (`COOLIFY_DEPLOYMENT.md`).
+| Item | Result |
+| --- | --- |
+| Heavy scrape routes guarded | `/api/cron/scrape-discover` and `/api/cron/scrape-process` answer `503` with JSON and do no work unless `SCRAPE_IN_WEB_ENABLED=true` (commit `c3c297e`; verified live — light routes still `401` on `CRON_SECRET`) |
+| Deploy of the guard | rolling update `pebcdyccba5rq6lgbgk5nrjc` (GitHub App triggered on push), finished 07:51 UTC, new container healthy on `/api/health` before the old one was removed — zero downtime |
+| Watchdog wired | GitHub secrets `COOLIFY_URL` + `COOLIFY_TOKEN` set (sealed box); `.github/workflows/site-watchdog.yml` force-added and pushed; `workflow_dispatch` run **49746310503 = success** |
+| Coolify notification events | `status_change_email_notifications` and `server_reachable_email_notifications` switched on (deployment failure / scheduled task failure / restart limit / disk usage were already on) |
+| Duplicate schedules | not actually a duplicate: `discover.yml`/`process.yml` were never pushed to GitHub (only `site-watchdog.yml` exists there); the only live scraper schedule is the 3 Coolify worker tasks. Docs corrected |
+| Stray external cron caller | cannot be named (no proxy access log, old container logs gone), but now harmless: the guarded routes refuse the work even with a valid `CRON_SECRET` |
+
+Only remaining follow-up:
+
+- **Coolify email delivery is not configured** — `smtp_enabled=false`,
+  `resend_enabled=false` on the team's email settings. The event toggles are on,
+  but nothing is sent until SMTP or Resend is configured in
+  Coolify → Settings → Notifications (the app has no `RESEND_API_KEY` either —
+  its logs say `[Email] Send failed: RESEND_API_KEY environment variable is not set`).
+- Optional: the app still runs `next start` from Railpack (Next warns
+  `"next start" does not work with "output: standalone"`). `node
+  scripts/coolify-harden-web.mjs --apply --dockerfile --deploy` switches it to
+  `Dockerfile.web` (`node server.js`) on the next build.
 
 
 ## If the site wedges again

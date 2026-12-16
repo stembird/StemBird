@@ -53,11 +53,12 @@ bundle on the hard-coded fallbacks in `src/lib/supabaseEnv.ts`.
 `scripts/site-watchdog.sh` (scheduled by `.github/workflows/site-watchdog.yml` every
 10 minutes) probes `https://stembird.com/api/health` from GitHub, restarts the web
 app through the Coolify API after two consecutive failures, and records a
-`[site-watchdog]` issue. It needs the `COOLIFY_URL` and `COOLIFY_TOKEN` repository
-secrets. `.gitignore` excludes `.github/workflows/` until the PAT has the `workflow`
-scope, so force-add the workflow (`git add -f .github/workflows/site-watchdog.yml`)
-or run the script from cron elsewhere. The rest of the alerting stack is in
-`COOLIFY_TROUBLESHOOTING.md` ("Make sure it cannot stay down").
+`[site-watchdog]` issue. It is wired up: the workflow is on GitHub (force-added,
+since `.gitignore` excludes `.github/workflows/`), the `COOLIFY_URL` and
+`COOLIFY_TOKEN` repository secrets are set, and a manual run completed green. Edits
+to the workflow still need `git add -f` and a token with the `workflow` scope. The
+rest of the alerting stack is in `COOLIFY_TROUBLESHOOTING.md` ("Make sure it cannot
+stay down").
 
 ## Scheduled jobs
 
@@ -65,16 +66,14 @@ or run the script from cron elsewhere. The rest of the alerting stack is in
 running the same job double the load and are the most common cause of a site that
 "mostly doesn't load" on a single VPS.
 
-Two more schedulers live in this repository and count towards the same rule:
-
-- `.github/workflows/discover.yml` — `npm run worker:discover`, daily 04:30 UTC
-- `.github/workflows/process.yml` — `npm run worker:process`, daily 05:30 and 18:30 UTC
-
-They run on GitHub's runners (free CPU and RAM, nothing added to the VPS), while
-the three Coolify tasks below run inside the worker container on the VPS at 05:00 /
-05:30 / 06:30 UTC. Pick one owner per job. If the GitHub workflows stay, disable
-the matching Coolify discover/process tasks — otherwise the queue is worked twice
-and the VPS does scraping work it does not need to do.
+The live scheduler is the three Coolify worker tasks below (05:00 / 05:30 / 06:30
+UTC — confirmed through the Coolify executions API on 2026-12-16). The repository
+also contains legacy `.github/workflows/discover.yml` and `process.yml` from the
+Vercel-Hobby era (CLI runs at 04:30 / 05:30 / 18:30 UTC) that were **never pushed
+to GitHub**: `.gitignore` excludes `.github/workflows/`, and the only workflow on
+GitHub is `site-watchdog.yml`. If you ever push those two, make them
+`workflow_dispatch` only or disable the matching Coolify tasks — own each schedule
+once, never both.
 
 The worker service owns all scraping and processing. Create these three
 **Coolify Scheduled Tasks on the worker application** (Scheduled Tasks tab):

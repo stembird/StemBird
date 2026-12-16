@@ -31,11 +31,50 @@ Configure the Coolify web service for `stembird.com` and `www.stembird.com`.
 Do not change DNS until both domains resolve through Coolify successfully.
 Keep only one canonical domain in application links, redirects, and SEO.
 
+## Runtime limits, healthcheck and monitoring
+
+`docker-compose.coolify.yml` and `Dockerfile.web` only apply when the app is built
+from them. The same runtime settings can be applied to the live app through the
+Coolify API:
+
+```powershell
+node scripts/coolify-harden-web.mjs --apply            # NODE_OPTIONS heap cap, limits_memory, /api/health healthcheck
+node scripts/coolify-harden-web.mjs --apply --worker   # same for the worker (/health on 3001)
+node scripts/coolify-harden-web.mjs --apply --dockerfile --deploy   # build from Dockerfile.web on the next deploy
+```
+
+Next.js inlines `NEXT_PUBLIC_*` at build time. When Coolify builds the app (Railpack
+or Dockerfile), mark `NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `NEXT_PUBLIC_SITE_URL` as *Available at
+buildtime* in the app's environment settings: Coolify injects the matching `ARG`
+lines into the Dockerfile, and a variable marked runtime-only leaves the browser
+bundle on the hard-coded fallbacks in `src/lib/supabaseEnv.ts`.
+
+`scripts/site-watchdog.sh` (scheduled by `.github/workflows/site-watchdog.yml` every
+10 minutes) probes `https://stembird.com/api/health` from GitHub, restarts the web
+app through the Coolify API after two consecutive failures, and records a
+`[site-watchdog]` issue. It needs the `COOLIFY_URL` and `COOLIFY_TOKEN` repository
+secrets. `.gitignore` excludes `.github/workflows/` until the PAT has the `workflow`
+scope, so force-add the workflow (`git add -f .github/workflows/site-watchdog.yml`)
+or run the script from cron elsewhere. The rest of the alerting stack is in
+`COOLIFY_TROUBLESHOOTING.md` ("Make sure it cannot stay down").
+
 ## Scheduled jobs
 
 **Own every schedule exactly once — never in both services.** Two scrapers
 running the same job double the load and are the most common cause of a site that
 "mostly doesn't load" on a single VPS.
+
+Two more schedulers live in this repository and count towards the same rule:
+
+- `.github/workflows/discover.yml` — `npm run worker:discover`, daily 04:30 UTC
+- `.github/workflows/process.yml` — `npm run worker:process`, daily 05:30 and 18:30 UTC
+
+They run on GitHub's runners (free CPU and RAM, nothing added to the VPS), while
+the three Coolify tasks below run inside the worker container on the VPS at 05:00 /
+05:30 / 06:30 UTC. Pick one owner per job. If the GitHub workflows stay, disable
+the matching Coolify discover/process tasks — otherwise the queue is worked twice
+and the VPS does scraping work it does not need to do.
 
 The worker service owns all scraping and processing. Create these three
 **Coolify Scheduled Tasks on the worker application** (Scheduled Tasks tab):

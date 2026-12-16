@@ -100,12 +100,77 @@ Corroborating check: your Vercel crons run at 05:00 / 05:30 / 06:00 / 07:00 UTC.
 If the site dies every morning in that window and returns after a restart, the
 heavy cron is the cause.
 
+## 2026-12-16 — 503 on stembird.com / www.stembird.com (RESOLVED 07:26 UTC)
+
+Symptom: both `stembird.com` and `www.stembird.com` served the Coolify error page
+**"This site is not available at the moment … Served by Coolify … 503"** (every
+route, including the sslip.io host — so it was not a www-only domain problem).
+
+What it was: the web container was **`running:unhealthy`**, not stopped. Its
+Docker healthcheck (`/robots.txt`, 30 s interval / 10 s timeout / 3 retries) was
+failing because the single Node process was busy — the container logs showed
+full scrape runs inside the web process (`[discover] Partial success: 17 ok,
+5 failed, 865 queued`, then dozens of `[process] … Career tips generation
+failed`) plus repeated failing image fetches during homepage ISR renders
+(`Industry model image fetch error: Error: fetch failed`), plus
+`Failed to find Server Action` / `Could not find the module … in the React
+Server Manifest` errors. Traefik (Coolify 4.7.11, `--providers.docker`) then had
+no usable backend for the router and its error-pages middleware served the 503
+page. Restarting the container restored service — it had been down since the
+morning scrape window (worker tasks ran 05:00 / 05:30 / 06:30 UTC).
+
+Note: the worker's own scheduled tasks run in the worker container via
+`docker exec` (confirmed via the executions API: 05:00 discover `177 queued`,
+0 failed). The `[discover]` run in the web logs had different numbers
+(17 ok / 5 failed / 865 queued), so **something is still calling the heavy
+`/api/cron/scrape-discover` and `/api/cron/scrape-process` routes (or the admin
+scrape routes) over HTTP inside the web container** — most likely an external
+cron from the Vercel era (see `CRON_SETUP.md`: cron-job.org / EasyCron) with the
+`CRON_SECRET` header, or a manual admin "Process queue" run. That is cause A from
+`COOLIFY_TROUBLESHOOTING.md` and it is not yet identified.
+
+Done through the Coolify API (no SSH):
+
+| Change | Value |
+| --- | --- |
+| Web healthcheck path | `/robots.txt` → **`/api/health`** (DB-free, fast), start period 60 → 90 s |
+| Web `limits_memory` | `0` → **`1536m`** (cgroup `memory.max` = 1610612736 verified inside the container) |
+| Web env `NODE_OPTIONS` | added **`--max-old-space-size=1024`** (verified present in the container) |
+| Worker `limits_memory` | `0` → **`2048m`** |
+| Restart | web restarted 07:24 UTC, worker restarted 07:25 UTC; web `running:healthy`, `/api/health` 200 on both hosts |
+
+Still open:
+
+- Find/stop the HTTP caller of the heavy scrape routes (no proxy access log in
+  Traefik, so the old container logs were the only evidence and a restart lost
+  them). Options: rotate `CRON_SECRET` (the worker tasks do not use it; the
+  light `/api/cron/*` routes would 401 if an external cron still calls them),
+  or add a guard that refuses heavy scrape work on the web container.
+- Coolify notifications (Status Changed / Deployment Failure / Server Disk Usage)
+  are still to be enabled in the UI.
+- Watchdog secrets (`COOLIFY_URL`, `COOLIFY_TOKEN`) are not set on GitHub yet (no
+  `gh` CLI on this machine); the workflow also needs `git add -f` + a
+  `workflow`-scoped token.
+- App still runs `next start` from Railpack (Next warns: `"next start" does not
+  work with "output: standalone"`). `node scripts/coolify-harden-web.mjs --apply
+  --dockerfile --deploy` switches it to `Dockerfile.web` (`node server.js`).
+- Duplicate schedules: GitHub Actions `discover.yml`/`process.yml` and the
+  Coolify worker tasks still own the same jobs (`COOLIFY_DEPLOYMENT.md`).
+
+
 ## If the site wedges again
 
-1. **Coolify → project → `stembird.com` app → Restart.** Restores service.
+1. **Read the status code first**: 504 = container up but Node blocked (the Dec 12
+   case); 503 Coolify page = no live container (cause F). Both are fixed fastest by
+   **Coolify → project → `stem-bird:main` → Restart** (or
+   `node scripts/coolify-action.mjs restart zccbb6nfb1dja3hm5qvcudma`).
    `/api/health` returning 200 afterwards means the Node process is answering.
-2. Confirm the heavy tasks are still only on the worker (see
+2. Confirm the heavy tasks are still only on one scheduler (see
    `COOLIFY_DEPLOYMENT.md`). Nothing heavy belongs on the web container.
+3. If the container is *not* running: `node scripts/coolify-extra.mjs` for a failed
+   deployment and `node scripts/coolify-logs.mjs <uuid> 200` for the boot error;
+   `node scripts/coolify-harden-web.mjs` shows whether the memory limit and heap
+   cap are actually set.
 
 ## Two ways to let me finish
 

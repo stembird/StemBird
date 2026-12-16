@@ -1,0 +1,51 @@
+name: Site watchdog
+
+# Probes the public site from GitHub's runners — a different network from the
+# VPS — and restarts the web application when it is down. Coolify's 503 error
+# page ("This site is not available at the moment") means the proxy has no live
+# container behind the route: the container stopped, crashed or was OOM-killed.
+# A restart brings it back while the root cause is fixed. See
+# COOLIFY_TROUBLESHOOTING.md (cause F).
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   COOLIFY_URL    e.g. https://coolify.stembird.com
+#   COOLIFY_TOKEN  Coolify -> Keys & Tokens -> API token (write access to the project)
+# Without them the workflow only reports; it never restarts anything.
+#
+# Optional repository variable WEB_APP overrides the application UUID.
+on:
+  schedule:
+    # Every 10 minutes. GitHub can delay scheduled runs by a few minutes and
+    # pauses schedules after 60 days without repository activity — keep a real
+    # uptime monitor pointed at /api/health as the independent alert.
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    name: Probe and revive
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
+      COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+      WEB_APP: ${{ vars.WEB_APP || 'zccbb6nfb1dja3hm5qvcudma' }}
+      APEX: stembird.com
+      WWW: www.stembird.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Probe and revive
+        # The logic lives in scripts/site-watchdog.sh (tracked and runnable by
+        # hand: `bash scripts/site-watchdog.sh`). Exits 1 when the site is still
+        # down, which makes GitHub email the workflow owner.
+        run: bash scripts/site-watchdog.sh

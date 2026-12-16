@@ -7,6 +7,21 @@ import { PROCESS_QUEUE_BATCH, resolveProcessQueueBatch } from '@/lib/scrapeProce
 export const maxDuration = 300
 
 export async function GET(request: NextRequest) {
+  // Same guard as /api/cron/scrape-discover: a multi-minute batch inside the
+  // web container blocks every page render and trips the healthcheck, which is
+  // what turns the site into a 503 (COOLIFY_TROUBLESHOOTING.md causes A/F).
+  // The worker container owns this work now.
+  if (process.env.SCRAPE_IN_WEB_ENABLED !== 'true') {
+    return NextResponse.json(
+      {
+        success: false,
+        error:
+          'Heavy scraping runs on the worker container; set SCRAPE_IN_WEB_ENABLED=true on this app to allow it here',
+      },
+      { status: 503 }
+    )
+  }
+
   try {
     const authHeader = request.headers.get('authorization')
     const cronSecret = process.env.CRON_SECRET

@@ -52,6 +52,7 @@ coolify-extra.txt
 probe-report.txt
 coolify-inspect.txt
 coolify-setup-crons.txt
+coolify-harden-web.txt
 coolify-verify-env.txt
 coolify-deploy.txt
 coolify-envs.txt

@@ -7,6 +7,7 @@ bottom; every step either fixes the problem or tells you which cause you have.
 
 | What you see | What it means |
 | --- | --- |
+| **503 / "This site is not available at the moment" — "Served by Coolify"** | Traefik matched the route but has **no live container** behind it: the web container is stopped, crash-looping, OOM-killed, or Coolify is mid-deploy (old container removed, new one not up). Nothing is "slow" — there is nothing to answer at all. See cause F. |
 | **504 / "Gateway Timeout"** | The proxy *found* your container but got no response in time. **This is not DNS and not TLS.** The app is up but too slow, blocked, or restarting. |
 | 502 Bad Gateway | Container is down, crashed, or listening on a port Coolify does not expect. |
 | 404 | The proxy has no route for that `Host` header (domain/port not assigned to the service). |
@@ -14,6 +15,11 @@ bottom; every step either fixes the problem or tells you which cause you have.
 
 So: a 504 means the request reaches Node. The question is only *which* of these
 is true — and the diagnostic script answers it in one run.
+
+A **503 with the Coolify error page** is the other failure class: the router exists
+(so it is not a domain/DNS problem) but has no healthy container to forward to.
+That is what `www.stembird.com` returned on 2026-12-16. Use `docker ps` / the
+Coolify app status to see *why* the container is not there — cause F below.
 
 ## Step 0 — collect everything at once
 
@@ -121,6 +127,13 @@ pushes a small VPS over the edge.
 If you *must* keep a heavy route on the web app, trigger it via the worker's HTTP
 endpoint instead (`POST http://<worker>:3001/process` with `x-worker-secret`) so
 the work leaves the request path.
+
+The code now enforces this for the two heaviest routes: `/api/cron/scrape-discover`
+and `/api/cron/scrape-process` answer `503` with a JSON error and do **no work**
+unless `SCRAPE_IN_WEB_ENABLED=true` is set on the app. An old Vercel-era external
+cron (see `CRON_SETUP.md` — cron-job.org / EasyCron) still pointed at those URLs
+can no longer wedge the web container. Admin → Scraper Sources → Process queue
+still runs in the web container because an admin triggers it deliberately.
 
 ---
 
@@ -249,11 +262,108 @@ While proxied, also confirm Coolify issued a valid certificate for both
 
 ---
 
+## Cause F — 503 "This site is not available at the moment" (no live container)
+
+Coolify's proxy serves that branded page (footer: *Served by Coolify*) for **5xx**
+responses from behind the router. A **503** specifically means Traefik has the route
+for `Host: www.stembird.com` (otherwise you would get 404) but the load balancer has
+zero servers: the web container is **not running**.
+
+The four things that leave it not running, in the order they happen on a small VPS:
+
+| Trigger | How to confirm it |
+| --- | --- |
+| **OOM kill / crash loop.** The web app has no memory limit and no `NODE_OPTIONS` heap cap when it is built by Railpack (see `coolify-report.txt`: `limits: 0 mem`), while the worker scrapes with `NODE_OPTIONS=--max-old-space-size=1536` and `WORKER_PROCESS_BATCH=50` on the same host. With no swap, the kernel picks the biggest process. | `docker inspect <web> --format '{{.RestartCount}} {{.State.OOMKilled}}'` and `dmesg -T \| grep -i 'killed process'` (scripts/diagnose-coolify.sh sections 2–3). |
+| **A deploy that removed the old container and never produced a healthy new one.** Coolify stops the previous container as part of the replace step; if the new container crashes at boot (missing env, bad build, `next build` OOM on the VPS) the site stays 503 until someone intervenes. | `node scripts/coolify-extra.mjs <app-uuid>` for the deployment list, `node scripts/coolify-deploy-status.mjs <deployment-uuid>` for the failing step, `node scripts/coolify-logs.mjs <app-uuid> 200` for boot errors. |
+| **Disk full / Docker daemon trouble** — the container cannot be created or cannot write. | `df -h /`, `systemctl status docker` (scripts/fix-coolify-host.sh). |
+| **Coolify itself mid-restart** (proxy or its scheduler restarted). Usually self-heals in under a minute. | 503 clears on its own; `https://coolify.stembird.com/api/v1/health` answers. |
+
+A 503 on **only** `www.stembird.com` while `https://stembird.com` is 200 is a domain
+problem, not a container problem: the `www` host is no longer bound to the running
+service (or the app's domain list changed on the last deploy). Check the Domains tab,
+and prefer `redirect: non-www` so both hostnames resolve to one canonical proxy route
+(`node scripts/coolify-harden-web.mjs --canonical-apex` sets it through the API).
+
+### Fix
+
+1. **Restart the web application** — either in Coolify (project → `stem-bird:main` →
+   Restart) or from your machine:
+
+   ```powershell
+   $env:COOLIFY_URL = "https://coolify.stembird.com"; $env:COOLIFY_TOKEN = "1|..."
+   node scripts/coolify-action.mjs restart zccbb6nfb1dja3hm5qvcudma
+   node scripts/probe-site.mjs            # writes probe-report.txt
+   ```
+
+   `/api/health` returning 200 afterwards means the process is back.
+2. **Remove the cause** — apply the protections the repo already declares but the
+   Railpack-built app never received (heap cap, memory limit, `/api/health`
+   healthcheck):
+
+   ```powershell
+   node scripts/coolify-harden-web.mjs             # dry run, prints current vs wanted
+   node scripts/coolify-harden-web.mjs --apply     # PATCH limits + healthcheck + NODE_OPTIONS
+   node scripts/coolify-harden-web.mjs --apply --worker   # also cap the worker
+   node scripts/coolify-harden-web.mjs --apply --dockerfile --deploy   # ...and build from Dockerfile.web
+   ```
+
+   `--dockerfile` switches the app from Railpack to `Dockerfile.web` and clears the
+   Railpack `start_command`, so the ISR cache path, `HEALTHCHECK` and heap cap in the
+   image are the ones that run. Queue a redeploy after it — the change applies on
+   the next build, not immediately.
+3. **Check the duplicate scheduler** before blaming memory again: the GitHub Actions
+   workflows (`discover.yml` 04:30 UTC, `process.yml` 05:30 + 18:30 UTC) and the
+   Coolify worker tasks (05:00 discover, 05:30 process, 06:30 social) run the same
+   jobs. Own each schedule once (see `COOLIFY_DEPLOYMENT.md`).
+
+---
+
+## Make sure it cannot stay down
+
+The failure modes above are all "the container died and stayed dead". Three layers
+catch that, in order of how quickly they fire:
+
+1. **Coolify notifications** (Settings → Notifications): enable *Status Changed*
+   (fires when a container stops outside a deploy — crashes, `docker kill`),
+   *Deployment Failure* and *Server Disk Usage*. This is the earliest signal that
+   something died, and it arrives even when the site is unreachable.
+2. **The in-repo watchdog** (`scripts/site-watchdog.sh`, scheduled every 10 min by
+   `.github/workflows/site-watchdog.yml`): probes `https://stembird.com/api/health`
+   and `https://www.stembird.com/api/health` from GitHub's runners — a completely
+   different network from the VPS. If the apex fails twice in a row it calls the
+   Coolify restart API (skipped while a deployment is in flight), waits, re-probes,
+   and opens (or comments on) a `[site-watchdog]` GitHub issue. It needs the
+   repository secrets `COOLIFY_URL` and `COOLIFY_TOKEN`; without them it only
+   reports and never restarts. GitHub Actions schedules can be delayed a few minutes
+   and are paused after 60 days of repository inactivity.
+
+   `.gitignore` currently excludes `.github/workflows/` ("Temporarily excluded until
+   PAT has workflow scope"), so the workflow file has to be force-added and pushed
+   with a credential that has the `workflow` scope (or created in the GitHub web UI):
+
+   ```bash
+   git add -f .github/workflows/site-watchdog.yml
+   git commit -m "ci(site): schedule the watchdog"
+   git push            # fails with "refusing to allow ... workflow" without the scope
+   ```
+
+   Until it is pushed, `bash scripts/site-watchdog.sh` does the same thing by hand, or
+   from cron on any machine that is not the VPS (set `COOLIFY_URL` and
+   `COOLIFY_TOKEN`; `RECHECK_SECONDS` / `BOOT_SECONDS` / `POLL_SECONDS` shorten the
+   waits if you are testing).
+3. **An external uptime monitor** (UptimeRobot / Better Stack free tier) on
+   `https://stembird.com/api/health` — the only independent alert if GitHub's
+   scheduler is the thing that is late. Point it at `/api/health`, not `/`: that route
+   does no database work, so it fails only when the site is really down.
+
+---
+
 ## What this repo now does differently
 
 | File | Change | Why |
 | --- | --- | --- |
 | `app/api/health/route.ts` | **new** liveness route, no DB work | lets you tell "container down" from "page slow" in one curl |
+| `app/api/cron/scrape-discover/route.ts`, `app/api/cron/scrape-process/route.ts` | refuse to run unless `SCRAPE_IN_WEB_ENABLED=true` | a stray external cron can no longer block the web Node process and trip the healthcheck |
 | `Dockerfile.web` | `HEALTHCHECK`, `NODE_OPTIONS` heap cap, pre-created `.next/cache`, telemetry off | no more silent OOM loops; ISR writes actually land |
 | `Dockerfile` (worker) | `NODE_OPTIONS` heap cap | a runaway scrape dies with a clear error instead of taking the web container with it |
 | `docker-compose.coolify.yml` | `expose` instead of publishing 3000, healthchecks, memory limits, ISR cache volume, log rotation | no host-port collisions, restarts detected, cache survives deploys, disk cannot fill up |
@@ -262,6 +372,8 @@ While proxied, also confirm Coolify issued a valid certificate for both
 | `scripts/diagnose-coolify.sh` | **new** one-shot collector | the commands in this document, runnable in one go |
 | `scripts/coolify-heavy-crons.mjs` | **new** Coolify API tool | disables the 300-second cron routes on the web app without clicking through the UI |
 | `scripts/fix-coolify-host.sh` | **new** host fixer | swap, OOM history, MTU, disk and container health in one idempotent command |
+| `scripts/coolify-harden-web.mjs` | **new** Coolify API tool | applies the heap cap, memory limit and `/api/health` healthcheck to the app — the protections above that a Railpack build never receives (`--dockerfile` switches the build pack to `Dockerfile.web`, `--canonical-apex` sets `redirect: non-www`, `--worker` also caps the worker) |
+| `scripts/site-watchdog.sh` + `.github/workflows/site-watchdog.yml` | **new** off-VPS probe | every 10 min: probes `/api/health` on both domains, restarts the web app through the Coolify API after two failures (never during a deploy), records `[site-watchdog]` issues. The workflow file needs `git add -f` + a PAT with `workflow` scope — `.gitignore` hides `.github/workflows/` |
 
 ## Verify after redeploying
 

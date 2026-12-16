@@ -21,6 +21,11 @@ export default {
   additionalPaths: async (config) => {
     const result = [
       {
+        loc: '/cv-maker',
+        changefreq: 'weekly',
+        priority: 0.9,
+      },
+      {
         loc: '/companies',
         changefreq: 'daily',
         priority: 0.8,

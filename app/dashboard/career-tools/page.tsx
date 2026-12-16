@@ -22,16 +22,19 @@ export default function CareerToolsPage() {
   const [activeTab, setActiveTab] = useState('cv-builder');
   const [jobId, setJobId] = useState<string | null>(null);
   const [cvId, setCvId] = useState<string | null>(null);
+  const [templateId, setTemplateId] = useState<string | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const nextJobId = params.get('jobId');
     const nextCvId = params.get('cvId');
+    const nextTemplateId = params.get('template');
     const tab = params.get('tab');
     setJobId(nextJobId);
     setCvId(nextCvId);
+    setTemplateId(nextTemplateId);
     if (tab === 'cover-letter') setActiveTab('cover-letter');
-    else if (nextJobId || nextCvId) setActiveTab('cv-builder');
+    else if (nextJobId || nextCvId || nextTemplateId) setActiveTab('cv-builder');
   }, []);
 
   return (
@@ -62,7 +65,7 @@ export default function CareerToolsPage() {
 
         <TabsContent value="cv-builder" className="space-y-4">
           <ToolErrorBoundary fallbackTitle="CV Builder is unavailable">
-            <CVBuilder initialJobId={jobId} initialCvId={cvId} />
+            <CVBuilder initialJobId={jobId} initialCvId={cvId} initialTemplateId={templateId} />
           </ToolErrorBoundary>
         </TabsContent>
 

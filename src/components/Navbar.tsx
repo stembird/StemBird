@@ -11,7 +11,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { Briefcase, LogOut, Linkedin, FileText, LayoutTemplate, PenLine } from "lucide-react";
+import { Briefcase, LogOut, Linkedin, FileText, LayoutTemplate, PenLine, Sparkles } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -32,6 +32,12 @@ const careerBoostLinks = [
     href: "/services/cv",
     description: "Build a CV that gets interviews",
     icon: FileText,
+  },
+  {
+    title: "Free CV Maker",
+    href: "/cv-maker",
+    description: "Build an ATS-ready CV in minutes",
+    icon: Sparkles,
   },
   {
     title: "CV Templates",

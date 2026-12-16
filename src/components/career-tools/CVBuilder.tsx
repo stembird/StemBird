@@ -83,9 +83,11 @@ const TEMPLATE_SECTIONS = [
 export default function CVBuilder({
   initialJobId = null,
   initialCvId = null,
+  initialTemplateId = null,
 }: {
   initialJobId?: string | null;
   initialCvId?: string | null;
+  initialTemplateId?: string | null;
 }) {
   const [cvs, setCvs] = useState<CandidateCV[]>([]);
   const [templates, setTemplates] = useState<CVTemplate[]>([]);
@@ -101,6 +103,7 @@ export default function CVBuilder({
   const [isSwitchingTemplate, setIsSwitchingTemplate] = useState(false);
   const [loading, setLoading] = useState(true);
   const autoOpenedRef = useRef(false);
+  const initialTemplateOpenedRef = useRef(false);
   const { toast } = useToast();
   const router = useRouter();
   const {
@@ -138,6 +141,17 @@ export default function CVBuilder({
       }
     }
   }, [loading, cvs, initialCvId, initialJobId]);
+
+  // Deep link from /cv-maker ("Use this template"): open the chosen template's
+  // dialog once the templates have loaded.
+  useEffect(() => {
+    if (loading || initialTemplateOpenedRef.current || !initialTemplateId || templates.length === 0) return;
+    const match = templates.find((t) => t.id === initialTemplateId || t.name === initialTemplateId);
+    if (!match) return;
+    initialTemplateOpenedRef.current = true;
+    setSelectedTemplate(match);
+    setShowTemplateDialog(true);
+  }, [loading, templates, initialTemplateId]);
 
   function requireAuth(actionLabel = 'use CV templates') {
     toast({

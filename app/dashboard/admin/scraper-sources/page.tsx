@@ -508,6 +508,11 @@ export default function AdminScraperSourcesPage() {
           <p className="text-muted-foreground mt-1">
             Kenyan government portals and employer ATS feeds ingested into StemBird.
           </p>
+          <p className="text-muted-foreground mt-1 max-w-2xl text-xs">
+            Discover, process and enrich run on the worker container (Coolify scheduled tasks) — the
+            buttons on this page return 503 here unless the web app is deployed with
+            SCRAPE_IN_WEB_ENABLED=true, because heavy work in the web container blocks the site.
+          </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2">
           <Button

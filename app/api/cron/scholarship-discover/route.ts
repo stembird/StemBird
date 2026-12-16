@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { runScholarshipDiscover } from '@/lib/scholarshipDiscover'
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient'
+import { heavyScrapeBlocked } from '@/lib/scrapeInWebGuard'
 
 /** Pro plan: discover scholarship listings across all active scholarship sources. */
 export const maxDuration = 300
 
 export async function GET(request: NextRequest) {
+  const blocked = heavyScrapeBlocked()
+  if (blocked) return blocked
+
   try {
     const authHeader = request.headers.get('authorization')
     const cronSecret = process.env.CRON_SECRET

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { processQueuedJobs } from "@/lib/jobParsingOptimized";
+import { heavyScrapeBlocked } from "@/lib/scrapeInWebGuard";
 
 export const runtime = "edge";
 
@@ -16,6 +17,9 @@ export async function GET(request: NextRequest) {
         { status: 401 }
       );
     }
+
+    const blocked = heavyScrapeBlocked();
+    if (blocked) return blocked;
 
     // Process up to 10 jobs at a time
     await processQueuedJobs(10);

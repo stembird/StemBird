@@ -2,11 +2,15 @@ import { NextRequest, NextResponse } from 'next/server'
 import { runScholarshipProcessBatch } from '@/lib/scholarshipProcess'
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient'
 import { PROCESS_QUEUE_BATCH, resolveProcessQueueBatch } from '@/lib/scrapeProcessBatch'
+import { heavyScrapeBlocked } from '@/lib/scrapeInWebGuard'
 
 /** Pro plan: up to 300s for HTML fetch + AI parsing of scholarship pages. */
 export const maxDuration = 300
 
 export async function GET(request: NextRequest) {
+  const blocked = heavyScrapeBlocked()
+  if (blocked) return blocked
+
   try {
     const authHeader = request.headers.get('authorization')
     const cronSecret = process.env.CRON_SECRET

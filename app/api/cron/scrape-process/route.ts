@@ -2,25 +2,14 @@ import { NextRequest, NextResponse } from 'next/server'
 import { runScrapeProcessBatch } from '@/lib/scrapeProcess'
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient'
 import { PROCESS_QUEUE_BATCH, resolveProcessQueueBatch } from '@/lib/scrapeProcessBatch'
+import { heavyScrapeBlocked } from '@/lib/scrapeInWebGuard'
 
 /** Pro plan: up to 300s for heavy PDF/AI scrape processing. */
 export const maxDuration = 300
 
 export async function GET(request: NextRequest) {
-  // Same guard as /api/cron/scrape-discover: a multi-minute batch inside the
-  // web container blocks every page render and trips the healthcheck, which is
-  // what turns the site into a 503 (COOLIFY_TROUBLESHOOTING.md causes A/F).
-  // The worker container owns this work now.
-  if (process.env.SCRAPE_IN_WEB_ENABLED !== 'true') {
-    return NextResponse.json(
-      {
-        success: false,
-        error:
-          'Heavy scraping runs on the worker container; set SCRAPE_IN_WEB_ENABLED=true on this app to allow it here',
-      },
-      { status: 503 }
-    )
-  }
+  const blocked = heavyScrapeBlocked()
+  if (blocked) return blocked
 
   try {
     const authHeader = request.headers.get('authorization')

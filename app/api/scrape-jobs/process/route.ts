@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { runScrapeProcessOne } from '@/lib/scrapeProcess'
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient'
+import { heavyScrapeBlocked } from '@/lib/scrapeInWebGuard'
 
 export const maxDuration = 300
 
@@ -9,6 +10,9 @@ export async function POST(request: NextRequest) {
   if (secret !== process.env.SCRAPER_SECRET) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const blocked = heavyScrapeBlocked()
+  if (blocked) return blocked
 
   try {
     const result = await runScrapeProcessOne(createServiceRoleClient())

@@ -1,5 +1,9 @@
 name: Site watchdog
 
+# NOTE: the schedule trigger has not produced any run since the workflow was
+# added (only workflow_dispatch has run). Re-pushed 2026-12-16 to re-register it;
+# until GitHub actually fires it, use an external uptime monitor on /api/health.
+#
 # Probes the public site from GitHub's runners — a different network from the
 # VPS — and restarts the web application when it is down. Coolify's 503 error
 # page ("This site is not available at the moment") means the proxy has no live

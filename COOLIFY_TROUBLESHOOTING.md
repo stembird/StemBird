@@ -128,12 +128,28 @@ If you *must* keep a heavy route on the web app, trigger it via the worker's HTT
 endpoint instead (`POST http://<worker>:3001/process` with `x-worker-secret`) so
 the work leaves the request path.
 
-The code now enforces this for the two heaviest routes: `/api/cron/scrape-discover`
-and `/api/cron/scrape-process` answer `503` with a JSON error and do **no work**
-unless `SCRAPE_IN_WEB_ENABLED=true` is set on the app. An old Vercel-era external
-cron (see `CRON_SETUP.md` — cron-job.org / EasyCron) still pointed at those URLs
-can no longer wedge the web container. Admin → Scraper Sources → Process queue
-still runs in the web container because an admin triggers it deliberately.
+The code now enforces this everywhere heavy work can be reached over HTTP.
+`src/lib/scrapeInWebGuard.ts` refuses (JSON `503`, **no work**) unless
+`SCRAPE_IN_WEB_ENABLED=true` is set on the app, and it is called by:
+
+- `/api/cron/scrape-discover`, `/api/cron/scrape-process`
+- `/api/cron/scholarship-discover`, `/api/cron/scholarship-process`
+- `/api/cron/enrich-jobs`, `/api/cron/reenrich-scraped-jobs`, `/api/cron/process-jobs`
+- `/api/admin/scraper-sources/{process,discover,reenrich}` and
+  `/api/admin/scraper-sources/scholarships/{discover,process}`
+- `/api/scrape-jobs/{discover,process}`
+
+That second group matters: on 2026-12-16 the site went down a second time
+(11:10–15:09 UTC, `running:unhealthy` → 503) because the admin page's
+**"Process queue (all)" auto-loop** (`app/dashboard/admin/scraper-sources/page.tsx`,
+`runProcess`) keeps calling `/api/admin/scraper-sources/process` — up to 500
+rounds of 270 s each — inside the web container. One click kept the single Node
+process busy for hours; the container logged `[process] … Career tips generation
+failed: no AI API keys configured` and the healthcheck kept failing. The admin
+buttons still exist but now return a clear 503 message; drain the queue by
+running the worker's **Process jobs** scheduled task (Coolify → worker →
+Scheduled Tasks → Execute) instead. Only set `SCRAPE_IN_WEB_ENABLED=true` on the
+web app for a deliberate, short one-off.
 
 ---
 
@@ -358,7 +374,7 @@ catch that, in order of how quickly they fire:
 | File | Change | Why |
 | --- | --- | --- |
 | `app/api/health/route.ts` | **new** liveness route, no DB work | lets you tell "container down" from "page slow" in one curl |
-| `app/api/cron/scrape-discover/route.ts`, `app/api/cron/scrape-process/route.ts` | refuse to run unless `SCRAPE_IN_WEB_ENABLED=true` | a stray external cron can no longer block the web Node process and trip the healthcheck |
+| `app/api/cron/scrape-discover/route.ts`, `app/api/cron/scrape-process/route.ts` + `src/lib/scrapeInWebGuard.ts` | refuse to run unless `SCRAPE_IN_WEB_ENABLED=true` (cron, admin and scrape-jobs heavy routes) | neither a stray external cron nor the admin "Process queue (all)" auto-loop can block the web Node process and trip the healthcheck |
 | `Dockerfile.web` | `HEALTHCHECK`, `NODE_OPTIONS` heap cap, pre-created `.next/cache`, telemetry off | no more silent OOM loops; ISR writes actually land |
 | `Dockerfile` (worker) | `NODE_OPTIONS` heap cap | a runaway scrape dies with a clear error instead of taking the web container with it |
 | `docker-compose.coolify.yml` | `expose` instead of publishing 3000, healthchecks, memory limits, ISR cache volume, log rotation | no host-port collisions, restarts detected, cache survives deploys, disk cannot fill up |

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/adminAuth'
 import { runReenrichScrapedJobs } from '@/lib/reenrichScrapedJobs'
+import { heavyScrapeBlocked } from '@/lib/scrapeInWebGuard'
 
 export const runtime = 'nodejs'
 /** Pro plan: AI normalize + enrich published scraped jobs using production keys. */
@@ -24,6 +25,9 @@ export async function POST(request: NextRequest) {
   if (auth.ok === false) {
     return NextResponse.json({ error: auth.message }, { status: auth.status })
   }
+
+  const blocked = heavyScrapeBlocked()
+  if (blocked) return blocked
 
   try {
     const body = await request.json().catch(() => ({}))

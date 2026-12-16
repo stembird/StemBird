@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/adminAuth'
 import { runScrapeProcessBatch } from '@/lib/scrapeProcess'
 import { resolveProcessQueueBatch } from '@/lib/scrapeProcessBatch'
+import { heavyScrapeBlocked } from '@/lib/scrapeInWebGuard'
 
 export const runtime = 'nodejs'
 /** Pro plan: process a batch of queue items in one admin action. */
@@ -19,6 +20,9 @@ export async function POST(request: NextRequest) {
   if (auth.ok === false) {
     return NextResponse.json({ error: auth.message }, { status: auth.status })
   }
+
+  const blocked = heavyScrapeBlocked()
+  if (blocked) return blocked
 
   try {
     // Same guard as /api/cron/scrape-process: without SCRAPER_USER_ID every

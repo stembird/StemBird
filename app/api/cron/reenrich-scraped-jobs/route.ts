@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { runReenrichScrapedJobs } from '@/lib/reenrichScrapedJobs'
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient'
+import { heavyScrapeBlocked } from '@/lib/scrapeInWebGuard'
 
 /** Pro plan: AI re-parse batches of already-published scraped jobs. */
 export const maxDuration = 300
@@ -14,6 +15,9 @@ function authorize(request: NextRequest): boolean {
 }
 
 async function handle(request: NextRequest) {
+  const blocked = heavyScrapeBlocked()
+  if (blocked) return blocked
+
   if (!authorize(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }

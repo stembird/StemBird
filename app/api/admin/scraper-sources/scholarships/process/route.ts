@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/adminAuth'
 import { runScholarshipProcessBatch, DUPLICATE_MESSAGE } from '@/lib/scholarshipProcess'
 import { resolveProcessQueueBatch } from '@/lib/scrapeProcessBatch'
+import { heavyScrapeBlocked } from '@/lib/scrapeInWebGuard'
 
 export const runtime = 'nodejs'
 /** Pro plan: process a batch of scholarship queue items in one admin action. */
@@ -20,6 +21,9 @@ export async function POST(request: NextRequest) {
   if (auth.ok === false) {
     return NextResponse.json({ error: auth.message }, { status: auth.status })
   }
+
+  const blocked = heavyScrapeBlocked()
+  if (blocked) return blocked
 
   try {
     const body = await request.json().catch(() => ({}))

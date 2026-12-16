@@ -100,6 +100,31 @@ Corroborating check: your Vercel crons run at 05:00 / 05:30 / 06:00 / 07:00 UTC.
 If the site dies every morning in that window and returns after a restart, the
 heavy cron is the cause.
 
+## 2026-12-16 (second outage) — 503 11:10 → 15:09 UTC, admin auto-loop (RESOLVED)
+
+Same symptom, different trigger. After the 11:09 UTC deploy the container was
+healthy; then it turned `running:unhealthy` and stayed there until 15:09 UTC.
+Logs showed only two lines after boot:
+`[process] Error: … Career tips generation failed: no AI API keys configured`.
+
+Cause: the admin page **Scraper Sources → "Process queue (all)"** runs
+`runProcess()` (`app/dashboard/admin/scraper-sources/page.tsx`) — an auto-loop of
+up to **500 rounds**, each POSTing `/api/admin/scraper-sources/process`
+(270 s soft budget) **inside the web container**. One click blocks page rendering
+for hours → healthcheck fails → proxy 503. The route needed a real admin token,
+so this was an admin-initiated action, not a bot.
+
+Fix: shared `src/lib/scrapeInWebGuard.ts`
+(`heavyScrapeBlocked()` → JSON 503 unless `SCRAPE_IN_WEB_ENABLED=true`) applied
+to all heavy HTTP routes — cron scrape/scholarship/enrich/process-jobs, admin
+scraper-sources process/discover/reenrich and scholarships discover/process, and
+scrape-jobs discover/process. Admin page shows a note pointing at the worker's
+Coolify scheduled task. Restart restored the site; verified healthy after.
+
+Also confirmed again that the GitHub Actions **watchdog schedule has never
+fired** — only the 07:43 UTC `workflow_dispatch` run exists. Needs a different
+trigger (external uptime cron) until GitHub schedules start running.
+
 ## 2026-12-16 — 503 on stembird.com / www.stembird.com (RESOLVED 07:26 UTC)
 
 Symptom: both `stembird.com` and `www.stembird.com` served the Coolify error page

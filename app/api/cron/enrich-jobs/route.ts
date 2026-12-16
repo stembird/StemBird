@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { enrichJobsNeedingEnrichment } from '@/lib/enrichJobById'
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient'
+import { heavyScrapeBlocked } from '@/lib/scrapeInWebGuard'
 
 /** Pro plan: AI-enrich sparse active jobs. Career tips backfill is disabled. */
 export const maxDuration = 300
@@ -27,6 +28,9 @@ function intParam(
 }
 
 async function handle(request: NextRequest) {
+  const blocked = heavyScrapeBlocked()
+  if (blocked) return blocked
+
   if (!authorize(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }

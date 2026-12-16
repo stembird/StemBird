@@ -73,7 +73,7 @@ export default function ToolkitPage() {
             </div>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link href="/cv-maker">
+            <Link href="/dashboard/career-tools?tab=cv-builder">
               <Button size="sm" className="bg-[#0A66C2] text-white hover:bg-[#004182]">
                 Build it free with the CV Maker <ArrowRight className="ml-1 h-3 w-3" />
               </Button>

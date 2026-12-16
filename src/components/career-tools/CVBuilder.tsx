@@ -13,6 +13,12 @@ import { Plus, FileText, Download, Star, Trash2, Copy, Edit, RefreshCw, ArrowLef
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import CVTemplatePreview from '@/components/cv/CVTemplatePreview';
+import {
+  CVMakerHero,
+  CVMakerSteps,
+  CVMakerClosingCta,
+  CVMakerFloatingCta,
+} from '@/components/cv/CVMakerSections';
 import CVTemplateSelectionDialog from '@/components/cv/CVTemplateSelectionDialog';
 import CVEditor from '@/components/cv/CVEditor';
 import CVDownloadDialog from '@/components/cv/CVDownloadDialog';
@@ -142,7 +148,7 @@ export default function CVBuilder({
     }
   }, [loading, cvs, initialCvId, initialJobId]);
 
-  // Deep link from /cv-maker ("Use this template"): open the chosen template's
+  // Deep link (`?tab=cv-builder&template=<id|name>`): open the chosen template's
   // dialog once the templates have loaded.
   useEffect(() => {
     if (loading || initialTemplateOpenedRef.current || !initialTemplateId || templates.length === 0) return;
@@ -598,16 +604,13 @@ export default function CVBuilder({
     );
   }
 
+  const scrollToTemplates = () => {
+    document.getElementById('cv-templates')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className="space-y-8">
-      <div className="space-y-1 text-center">
-        <h2 className="text-xl font-semibold tracking-tight text-[#0A66C2] sm:text-2xl">
-          CV Templates
-        </h2>
-        <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
-          ATS-friendly designs for the Kenyan job market. Build and preview for free — pay when you download, share, or apply.
-        </p>
-      </div>
+      <CVMakerHero onStart={scrollToTemplates} />
 
       <JobTargetingPanel
         cvs={cvs}
@@ -743,7 +746,17 @@ export default function CVBuilder({
         </section>
       )}
 
-      <div className="space-y-10">
+      <div id="cv-templates" className="scroll-mt-24 space-y-10">
+        <div className="text-center">
+          <h3 className="text-xl font-bold tracking-tight text-[#002e58] sm:text-2xl">
+            Pick a CV template
+          </h3>
+          <p className="mx-auto mt-1 max-w-2xl text-sm text-slate-600">
+            Every design is ATS-friendly and previews with real content — you can switch templates later without
+            losing what you typed.
+          </p>
+        </div>
+
         {TEMPLATE_SECTIONS.map((section) => {
           const sectionTemplates = templates.filter((t) =>
             (section.names as readonly string[]).includes(t.name)
@@ -776,6 +789,10 @@ export default function CVBuilder({
           Your saved CVs will show up here once you pick a template above.
         </p>
       )}
+
+      <CVMakerSteps onStepClick={scrollToTemplates} />
+      <CVMakerClosingCta onStart={scrollToTemplates} />
+      <CVMakerFloatingCta onStart={scrollToTemplates} />
 
       {/* CV Download Dialog */}
       {downloadCV && (

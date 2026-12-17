@@ -55,9 +55,7 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         {/* Google Search Console Verification */}
-        <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE_HERE" />
-        {/* Bing Webmaster Tools Verification */}
-        <meta name="msvalidate.01" content="YOUR_BING_WEBMASTER_TOOLS_VERIFICATION_CODE_HERE" />
+        <meta name="google-site-verification" content="Efk9ouB4vrKm_feogOWKtH_y43vtoejGcW0uQ3GkX44" />
       </head>
       <body className={inter.className} suppressHydrationWarning>
         <Providers>

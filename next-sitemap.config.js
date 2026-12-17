@@ -9,12 +9,38 @@ export default {
     '/_next/*',
     '/_app/*',
     '/_document/*',
+    // Private / auth / account / employer-dashboard routes — never index.
+    '/auth',
+    '/dashboard',
+    '/dashboard/*',
+    '/post-job',
+    '/post-job/*',
+    '/blog/create',
+    '/blog/edit/*',
+    '/cv/*',
+    '/payments/*',
+    '/newsletter/confirmed',
+    '/newsletter/unsubscribed',
+    '/thumbnail-test',
   ],
   robotsTxtOptions: {
     policies: [
       {
         userAgent: '*',
         allow: '/',
+        disallow: [
+          '/api/',
+          '/dashboard/',
+          '/auth',
+          '/post-job',
+          '/blog/create',
+          '/blog/edit/',
+          '/cv/',
+          '/payments/',
+          '/newsletter/confirmed',
+          '/newsletter/unsubscribed',
+          '/thumbnail-test',
+        ],
       },
     ],
   },
@@ -127,6 +153,27 @@ export default {
       });
     } catch (error) {
       console.error('Error generating company URLs for sitemap:', error);
+    }
+
+    try {
+      // Published blog posts
+      const posts = await fetchAllPaginated(
+        'slug, updated_at',
+        'blog_posts',
+        'updated_at',
+        ['status', 'published']
+      );
+      posts.forEach((post) => {
+        if (!post.slug) return;
+        result.push({
+          loc: `/blog/${post.slug}`,
+          lastmod: post.updated_at,
+          changefreq: 'weekly',
+          priority: 0.7,
+        });
+      });
+    } catch (error) {
+      console.error('Error generating blog URLs for sitemap:', error);
     }
 
     try {

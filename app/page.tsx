@@ -8,6 +8,11 @@ import { getActiveJobsByFunction } from "@/lib/jobsByFunction";
 import { getActiveJobsByIndustry } from "@/lib/jobsByIndustry";
 import { getLatestJobCards, getRecentBlogPosts } from "@/lib/latestJobs";
 import { getCareerPathCounts } from "@/lib/careerPathCounts";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export const revalidate = 300;
 

@@ -125,6 +125,7 @@ export async function generateJobMetadata(id: string): Promise<Metadata> {
     return {
       title,
       description,
+      alternates: { canonical: url },
       openGraph: {
         title,
         description,

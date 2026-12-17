@@ -53,7 +53,7 @@ export function getDefaultPopupNewsletterWelcomeHtml(): string {
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
 <body style="font-family:Arial,sans-serif;line-height:1.6;color:#333;background:#f5f5f5;margin:0;padding:0;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:white;">
-    <tr><td style="background:#0A66C2;color:white;padding:30px;text-align:center;">
+    <tr><td style="background:#0D968B;color:white;padding:30px;text-align:center;">
       <img src="{{site_url}}/logo.png" alt="StemBird" style="width:60px;height:60px;margin-bottom:10px;" />
       <h1 style="margin:0;font-size:24px;">Welcome to StemBird!</h1>
       <p style="margin:8px 0 0;opacity:0.9;font-size:16px;">Your free toolkit is ready — no strings attached</p>
@@ -67,22 +67,22 @@ export function getDefaultPopupNewsletterWelcomeHtml(): string {
         <li><strong>Career tips from hiring managers</strong> — the advice that actually gets you shortlisted</li>
       </ul>
 
-      <div style="background:linear-gradient(135deg,#f0f7ff,#e8f4ff);border:2px solid #0A66C2;border-radius:12px;padding:24px;margin:24px 0;">
-        <p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0A66C2;">🎁 Your Free Job Seeker's Toolkit</p>
+      <div style="background:linear-gradient(135deg,#E6F7F5,#CFF0EC);border:2px solid #0D968B;border-radius:12px;padding:24px;margin:24px 0;">
+        <p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0D968B;">🎁 Your Free Job Seeker's Toolkit</p>
         <p style="margin:0 0 14px;color:#555;">Everything you need to land more interviews, in one place:</p>
         <table cellspacing="0" cellpadding="4" style="width:100%;">
-          <tr><td style="color:#0A66C2;font-weight:bold;">✓</td><td>Professional CV template (ATS-friendly)</td></tr>
-          <tr><td style="color:#0A66C2;font-weight:bold;">✓</td><td>Cover letter template that gets read</td></tr>
-          <tr><td style="color:#0A66C2;font-weight:bold;">✓</td><td>Interview prep checklist</td></tr>
-          <tr><td style="color:#0A66C2;font-weight:bold;">✓</td><td>Salary negotiation script</td></tr>
+          <tr><td style="color:#0D968B;font-weight:bold;">✓</td><td>Professional CV template (ATS-friendly)</td></tr>
+          <tr><td style="color:#0D968B;font-weight:bold;">✓</td><td>Cover letter template that gets read</td></tr>
+          <tr><td style="color:#0D968B;font-weight:bold;">✓</td><td>Interview prep checklist</td></tr>
+          <tr><td style="color:#0D968B;font-weight:bold;">✓</td><td>Salary negotiation script</td></tr>
         </table>
         <p style="text-align:center;margin:20px 0 0;">
-          <a href="{{toolkit_url}}" style="display:inline-block;padding:14px 36px;background:#0A66C2;color:white;text-decoration:none;border-radius:8px;font-weight:bold;font-size:16px;">Access My Free Toolkit →</a>
+          <a href="{{toolkit_url}}" style="display:inline-block;padding:14px 36px;background:#0D968B;color:white;text-decoration:none;border-radius:8px;font-weight:bold;font-size:16px;">Access My Free Toolkit →</a>
         </p>
       </div>
 
       <p style="color:#666;font-size:14px;">If the button above doesn't work, copy this link into your browser:<br>
-      <a href="{{toolkit_url}}" style="color:#0A66C2;">{{toolkit_url}}</a></p>
+      <a href="{{toolkit_url}}" style="color:#0D968B;">{{toolkit_url}}</a></p>
     </td></tr>
     <tr><td style="padding:20px;text-align:center;font-size:12px;color:#666;border-top:1px solid #eee;">
       <p>&copy; {{year}} StemBird. All rights reserved.</p>
@@ -287,10 +287,31 @@ export async function upsertEmailTemplate(
   return fromPageContentRow(pageRow as PageContentRow);
 }
 
+/**
+ * A row saved from the old Careersasa-era template (or one whose emoji/symbols
+ * were flattened to "?" on save) must not override the canonical default.
+ */
+function isLegacyOrMangledWelcomeTemplate(template: EmailTemplateRecord): boolean {
+  const html = template.html_body || "";
+  const subject = template.subject || "";
+  return (
+    /CareerSasa/i.test(subject) ||
+    /CareerSasa/i.test(html) ||
+    html.includes("?? Your Free Job Seeker") ||
+    html.includes("Access My Free Toolkit ?<") ||
+    /font-weight:bold;">\?<\/td>/.test(html)
+  );
+}
+
 export async function ensurePopupNewsletterWelcomeSeeded(): Promise<EmailTemplateRecord> {
   const existing = await getEmailTemplate(POPUP_NEWSLETTER_WELCOME_SLUG);
-  // Replace placeholder/test seed with real default if content looks like a stub
-  if (existing && existing.html_body.trim().length > 80) {
+  // Replace placeholder/test seed (or a legacy Careersasa / ASCII-mangled copy)
+  // with the real default.
+  if (
+    existing &&
+    existing.html_body.trim().length > 80 &&
+    !isLegacyOrMangledWelcomeTemplate(existing)
+  ) {
     return existing;
   }
   const defaults = getDefaultPopupNewsletterWelcome();

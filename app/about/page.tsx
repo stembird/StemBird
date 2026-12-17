@@ -5,6 +5,10 @@ import { fetchPageContentMap, fetchPageSeo } from "@/lib/fetchPageContent";
 import { getContentValue } from "@/lib/pageContent";
 import { resolveSiteUrl } from "@/lib/siteUrl";
 
+// CMS-driven page: revalidate like the other public content pages so admin
+// edits (page_content) appear without a rebuild.
+export const revalidate = 300;
+
 const FALLBACK_TITLE =
   "About StemBird | STEM Careers and Employers in Kenya";
 const FALLBACK_DESCRIPTION =

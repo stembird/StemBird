@@ -3,6 +3,10 @@ import { ContactPage } from "@/components/ContactPage";
 import { fetchPageContentMap, fetchPageSeo } from "@/lib/fetchPageContent";
 import { resolveSiteUrl } from "@/lib/siteUrl";
 
+// CMS-driven page: revalidate like the other public content pages so admin
+// edits (page_content) appear without a rebuild.
+export const revalidate = 300;
+
 const FALLBACK_TITLE = "Contact StemBird | Support for Job Seekers and Employers";
 const FALLBACK_DESCRIPTION =
   "Get in touch with StemBird. Email hello@stembird.com or send a message — we typically respond within 24 hours on business days.";

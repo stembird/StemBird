@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://stembird.com
-
-# Sitemaps
-Sitemap: https://stembird.com/sitemap.xml

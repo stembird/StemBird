@@ -74,7 +74,7 @@ async function main() {
   let errors = 0
 
   // Drain in bounded batches. Local run has no Vercel limit, so give a large
-  // time budget; maxJobs is clamped to 25 inside runScrapeProcessBatch.
+  // time budget; maxJobs is clamped to 50 inside runScrapeProcessBatch.
   while (true) {
     const { processed, results } = await runScrapeProcessBatch(supabase, {
       maxJobs: 25,

@@ -1086,6 +1086,13 @@ export interface ScrapeProcessBatchOptions {
   budgetMs?: number
 }
 
+/**
+ * Hard ceiling for one process batch. The Coolify worker task runs up to
+ * WORKER_PROCESS_BATCH (50) items per execution; the time budget still stops
+ * the loop early, so a big batch cannot overrun the task timeout.
+ */
+const MAX_PROCESS_BATCH = 50
+
 /** Process up to maxJobs pending queue items (one at a time). */
 export async function runScrapeProcessBatch(
   supabase: SupabaseClient,
@@ -1094,7 +1101,7 @@ export async function runScrapeProcessBatch(
   const options: ScrapeProcessBatchOptions =
     typeof maxJobsOrOptions === 'number' ? { maxJobs: maxJobsOrOptions } : maxJobsOrOptions
 
-  const maxJobs = Math.min(Math.max(1, Math.floor(options.maxJobs ?? 10)), 25)
+  const maxJobs = Math.min(Math.max(1, Math.floor(options.maxJobs ?? 10)), MAX_PROCESS_BATCH)
   const budgetMs = options.budgetMs ?? 270_000
   const startedAt = Date.now()
 

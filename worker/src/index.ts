@@ -30,12 +30,16 @@ async function main() {
       console.log(`[worker] processing batch of ${batch}`)
       const result = await runProcess(batch)
       console.log(JSON.stringify(result, null, 2))
-      // Fail loudly when the batch produced nothing (all items errored with no
-      // publishes/duplicates), so outages show as red X instead of green no-ops.
-      const madeProgress =
-        (result.results || []).some(r => r.success || r.published || r.duplicates) ||
-        (result.results || []).some(r => r.message === 'No pending jobs in queue')
-      if (!madeProgress && (result.results || []).length > 0) process.exit(1)
+      // Fail loudly only when EVERY attempted item errored — a real outage
+      // shows as a red X instead of a green no-op. Healthy outcomes that
+      // publish nothing (duplicate / stale / expired / outside-STEM skips) are
+      // progress too: runScrapeProcessOne returns them without a `success`
+      // flag, so the old `some(success || published || duplicates)` check made
+      // a batch of skipped postings exit 1 and Coolify reported the task as
+      // failed even though the queue rows were handled correctly.
+      const results = result.results || []
+      const allErrored = results.length > 0 && results.every(r => !!r.error)
+      if (allErrored) process.exit(1)
       break
     }
 

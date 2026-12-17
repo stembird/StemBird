@@ -27,7 +27,7 @@ Three scrape workflows plus social auto-queue are committed in `.github/workflow
 | Workflow | Schedule (UTC) | Effective cadence | What it does |
 |----------|----------------|-------------------|--------------|
 | `discover.yml` | manual / admin only | — | Sweep all active sources, queue new job links (10-min budget) |
-| `process.yml` | manual / admin only | — | Drain the queue — fetch details, AI-enrich, publish (batch up to 25) |
+| `process.yml` | manual / admin only | — | Drain the queue — fetch details, AI-enrich, publish (batch up to 50) |
 | `enrich.yml` | manual / admin only | — | AI-enrich sparse active jobs; also supports re-enriching published scraped jobs |
 | `social.yml` | manual only | — | Dry-run / one-off Buffer refill. Production cadence is Vercel Cron |
 

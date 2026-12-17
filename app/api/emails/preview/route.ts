@@ -248,6 +248,7 @@ const TEMPLATES: Record<string, () => string> = {
     <body style="font-family:Arial,sans-serif;line-height:1.6;color:#333;background:#f5f5f5;margin:0;padding:0;">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:white;">
         <tr><td style="background:#0D968B;color:white;padding:30px;text-align:center;">
+          <img src="${siteUrl}/logo.png" alt="StemBird" style="width:60px;height:60px;margin-bottom:10px;" />
           <h1 style="margin:0;font-size:24px;">Your Job Alert</h1>
           <p style="margin:5px 0 0;opacity:0.8;">4 new jobs matching your search</p>
         </td></tr>
@@ -273,6 +274,7 @@ const TEMPLATES: Record<string, () => string> = {
     <body style="font-family:Arial,sans-serif;line-height:1.6;color:#333;background:#f5f5f5;margin:0;padding:0;">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:white;">
         <tr><td style="background:#0D968B;color:white;padding:30px;text-align:center;">
+          <img src="${siteUrl}/logo.png" alt="StemBird" style="width:60px;height:60px;margin-bottom:10px;" />
           <h1 style="margin:0;font-size:24px;">StemBird Weekly Digest</h1>
           <p style="margin:5px 0 0;opacity:0.8;">Your weekly career roundup</p>
         </td></tr>
@@ -312,9 +314,11 @@ const TEMPLATES: Record<string, () => string> = {
   },
 
   test: () => {
+    const siteUrl = getSiteUrl();
     return `
     <body style="font-family:Arial,sans-serif;line-height:1.6;color:#333;">
       <div style="max-width:600px;margin:0 auto;background:white;padding:30px;">
+        <img src="${siteUrl}/logo.png" alt="StemBird" style="width:60px;height:60px;margin-bottom:10px;" />
         <h1 style="color:#0D968B;">StemBird Email Test</h1>
         <p>If you're reading this, the email system is working correctly!</p>
         <div style="background:#f8f9fa;padding:20px;border-radius:8px;margin:20px 0;">

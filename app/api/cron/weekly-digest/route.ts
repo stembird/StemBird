@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient';
 import { sendWeeklyDigest } from '@/lib/email';
 import { SITE_URL } from '@/lib/siteUrl';
+import { getAuthEmailMap } from '@/lib/authUserEmails';
 
 /**
  * GET /api/cron/weekly-digest
@@ -20,12 +21,11 @@ export async function GET(request: NextRequest) {
 
     const supabase = createServiceRoleClient();
 
-    // Get users who opted into weekly digest
+    // Get users who opted into weekly digest (user_profiles has no email column)
     const { data: profiles, error: profilesError } = await supabase
       .from('user_profiles')
-      .select('id, full_name, email')
-      .eq('weekly_digest', true)
-      .not('email', 'is', null);
+      .select('id, full_name')
+      .eq('weekly_digest', true);
 
     if (profilesError) {
       console.error('[Cron:WeeklyDigest] Error fetching profiles:', profilesError);
@@ -35,6 +35,12 @@ export async function GET(request: NextRequest) {
     if (!profiles || profiles.length === 0) {
       return NextResponse.json({ success: true, message: 'No users opted in', sent: 0 });
     }
+
+    // user_profiles has no email column — addresses live on auth.users.
+    const emailMap = await getAuthEmailMap(
+      supabase,
+      profiles.map(p => p.id as string)
+    );
 
     // Get featured jobs from the last week
     const weekAgo = new Date();
@@ -76,11 +82,12 @@ export async function GET(request: NextRequest) {
 
     // Send to each opted-in user
     for (const profile of profiles) {
-      if (!profile.email) continue;
+      const email = emailMap.get(profile.id);
+      if (!email) continue;
 
       try {
         const result = await sendWeeklyDigest(
-          profile.email,
+          email,
           profile.full_name || 'there',
           jobs,
           tips,
@@ -93,7 +100,7 @@ export async function GET(request: NextRequest) {
           failed++;
         }
       } catch (err) {
-        console.error(`[Cron:WeeklyDigest] Failed to send to ${profile.email}:`, err);
+        console.error(`[Cron:WeeklyDigest] Failed to send to ${email}:`, err);
         failed++;
       }
 

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient';
 import { sendJobAlertDigest } from '@/lib/email';
 import { callAI, hasAIConfigured } from '@/lib/aiProviders';
+import { getAuthEmailMap } from '@/lib/authUserEmails';
 
 /**
  * GET /api/cron/job-alerts
@@ -22,18 +23,26 @@ export async function GET(request: NextRequest) {
 
     const supabase = createServiceRoleClient();
 
-    // Get all saved searches with email alerts enabled
+    // Get all saved searches with email alerts enabled.
+    // Live saved_searches columns: search_name / keywords / location /
+    // alert_enabled / alert_frequency / last_alert_sent_at (see
+    // supabase/migrations/20260301_create_job_recommendations.sql).
     const { data: searches, error: searchError } = await supabase
       .from('saved_searches')
       .select(`
         id,
         user_id,
-        search_query,
-        search_location,
-        search_filters,
-        alert_frequency
+        search_name,
+        keywords,
+        location,
+        employment_type,
+        experience_level,
+        job_function,
+        industry,
+        alert_frequency,
+        last_alert_sent_at
       `)
-      .eq('email_alerts_enabled', true);
+      .eq('alert_enabled', true);
 
     if (searchError) {
       console.error('[Cron:JobAlerts] Error fetching searches:', searchError);
@@ -66,8 +75,11 @@ export async function GET(request: NextRequest) {
 
     const { data: profiles } = await supabase
       .from('user_profiles')
-      .select('id, full_name, email, job_alert_emails')
+      .select('id, full_name, job_alert_emails')
       .in('id', userIds);
+
+    // user_profiles has no email column — addresses live on auth.users.
+    const emailMap = await getAuthEmailMap(supabase, userIds);
 
     const profileMap = new Map(
       (profiles || []).map(p => [p.id, p])
@@ -94,7 +106,8 @@ export async function GET(request: NextRequest) {
       if (processedUsers >= MAX_USERS_PER_RUN) break;
 
       const profile = profileMap.get(userId);
-      if (!profile || !profile.email) {
+      const email = emailMap.get(userId);
+      if (!profile || !email) {
         skipped++;
         continue;
       }
@@ -105,13 +118,30 @@ export async function GET(request: NextRequest) {
         continue;
       }
 
+      // Respect per-search alert_frequency: 'weekly' alerts skip until the
+      // stored last_alert_sent_at is at least 6 days old; daily runs each tick.
+      const eligible = userSearchList.filter(s => {
+        if (s.alert_frequency !== 'weekly') return true;
+        if (!s.last_alert_sent_at) return true;
+        return Date.now() - new Date(s.last_alert_sent_at).getTime() >= 6 * 24 * 60 * 60 * 1000;
+      });
+      if (eligible.length === 0) {
+        skipped++;
+        continue;
+      }
+
       processedUsers++;
 
       // Build a summary of user's searches for AI
-      const searchSummaries = userSearchList.map(s => ({
-        query: s.search_query || '',
-        location: s.search_location || '',
-        filters: s.search_filters || {},
+      const searchSummaries = eligible.map(s => ({
+        query: s.keywords || s.search_name || '',
+        location: s.location || '',
+        filters: {
+          employment_type: s.employment_type,
+          experience_level: s.experience_level,
+          job_function: s.job_function,
+          industry: s.industry,
+        },
       }));
 
       const jobsList = (recentJobs || []).map(j => ({
@@ -167,9 +197,9 @@ Include at most 10 job IDs. Only include truly relevant matches.`;
 
       // Fallback: simple text matching if AI failed or is not configured
       if (matchedJobs.length === 0) {
-        for (const search of userSearchList) {
-          const query = (search.search_query || '').toLowerCase();
-          const location = (search.search_location || '').toLowerCase();
+        for (const search of eligible) {
+          const query = (search.keywords || search.search_name || '').toLowerCase();
+          const location = (search.location || '').toLowerCase();
 
           for (const job of (recentJobs || [])) {
             const titleMatch = !query || job.title.toLowerCase().includes(query);
@@ -198,7 +228,7 @@ Include at most 10 job IDs. Only include truly relevant matches.`;
       // Send digest email
       try {
         const result = await sendJobAlertDigest(
-          profile.email,
+          email,
           profile.full_name || 'there',
           matchedJobs.slice(0, 10), // Limit to 10 jobs per email
           userId
@@ -206,11 +236,15 @@ Include at most 10 job IDs. Only include truly relevant matches.`;
 
         if (result.success) {
           sent++;
+          await supabase
+            .from('saved_searches')
+            .update({ last_alert_sent_at: new Date().toISOString() })
+            .in('id', eligible.map(s => s.id));
         } else {
           failed++;
         }
       } catch (err) {
-        console.error(`[Cron:JobAlerts] Failed to send to ${profile.email}:`, err);
+        console.error(`[Cron:JobAlerts] Failed to send to ${email}:`, err);
         failed++;
       }
 

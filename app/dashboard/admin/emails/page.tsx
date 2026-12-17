@@ -124,14 +124,22 @@ export default function AdminEmailsPage() {
   const [editSubject, setEditSubject] = useState("");
   const [editHtml, setEditHtml] = useState("");
   const [savingTemplate, setSavingTemplate] = useState(false);
+  const [emailConfig, setEmailConfig] = useState<{
+    provider: string;
+    fromEmail: string;
+    fromEmailValid: boolean;
+    apiKeyConfigured: boolean;
+    webhookSecretConfigured: boolean;
+  } | null>(null);
 
   const fetchAll = useCallback(async () => {
     try {
       setLoading(true);
-      await Promise.all([fetchStats(), fetchLogs(), fetchSubscribers(), fetchCampaigns()]);
+      await Promise.all([fetchStats(), fetchLogs(), fetchSubscribers(), fetchCampaigns(), fetchEmailConfig()]);
     } finally {
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -180,6 +188,15 @@ export default function AdminEmailsPage() {
       .order("created_at", { ascending: false })
       .limit(50);
     if (!error && data) setCampaigns(data);
+  }
+
+  async function fetchEmailConfig() {
+    try {
+      const res = await fetch("/api/emails/config", { headers: await getAuthHeaders() });
+      if (res.ok) setEmailConfig(await res.json());
+    } catch {
+      // Non-fatal: the Configuration card falls back to defaults.
+    }
   }
 
   // ---- Auth helper ----
@@ -808,7 +825,33 @@ export default function AdminEmailsPage() {
               </div>
               <div className="flex justify-between items-center py-2 border-b">
                 <span className="text-sm text-muted-foreground">From Email</span>
-                <code className="text-sm">{process.env.NEXT_PUBLIC_SITE_URL ? process.env.NEXT_PUBLIC_SITE_URL : "onboarding@resend.dev"}</code>
+                <code className="text-sm">{emailConfig?.fromEmail ?? "info@stembird.com"}</code>
+              </div>
+              <div className="flex justify-between items-center py-2 border-b">
+                <span className="text-sm text-muted-foreground">RESEND_API_KEY</span>
+                {emailConfig === null ? (
+                  <Badge variant="outline">Checking…</Badge>
+                ) : emailConfig.apiKeyConfigured ? (
+                  <Badge>Configured</Badge>
+                ) : (
+                  <Badge variant="destructive">Not set</Badge>
+                )}
+              </div>
+              {emailConfig && !emailConfig.fromEmailValid && (
+                <div className="flex justify-between items-center py-2 border-b">
+                  <span className="text-sm text-muted-foreground">From address</span>
+                  <Badge variant="destructive">Must be @stembird.com</Badge>
+                </div>
+              )}
+              <div className="flex justify-between items-center py-2 border-b">
+                <span className="text-sm text-muted-foreground">Webhook secret</span>
+                {emailConfig === null ? (
+                  <Badge variant="outline">Checking…</Badge>
+                ) : emailConfig.webhookSecretConfigured ? (
+                  <Badge>Verified (svix)</Badge>
+                ) : (
+                  <Badge variant="outline">Not set — unsigned webhooks accepted</Badge>
+                )}
               </div>
               <div className="flex justify-between items-center py-2 border-b">
                 <span className="text-sm text-muted-foreground">Free Tier Limit</span>

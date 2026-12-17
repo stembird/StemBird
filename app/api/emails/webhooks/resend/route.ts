@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'node:crypto';
 import { createServiceRoleClient } from '@/lib/supabaseServiceClient';
 
 /**
@@ -20,7 +21,39 @@ import { createServiceRoleClient } from '@/lib/supabaseServiceClient';
  * Setup: Go to Resend Dashboard > Webhooks > Add webhook
  * URL: https://stembird.com/api/emails/webhooks/resend
  * Events: email.bounced, email.complained, email.delivered, email.opened
+ *
+ * Signing: Resend signs webhooks with Svix (`svix-id`, `svix-timestamp`,
+ * `svix-signature` headers). Set RESEND_WEBHOOK_SECRET (`whsec_…`, from the
+ * webhook's signing secret in Resend) to require a valid signature; when the
+ * secret is unset the endpoint keeps accepting unsigned payloads so an
+ * existing deployment does not break before the secret is configured.
  */
+
+const MAX_WEBHOOK_SKEW_S = 5 * 60;
+
+function verifySvixSignature(params: {
+  secret: string;
+  svixId: string;
+  svixTimestamp: string;
+  svixSignature: string;
+  rawBody: string;
+}): boolean {
+  const { secret, svixId, svixTimestamp, svixSignature, rawBody } = params;
+  const key = Buffer.from(secret.replace(/^whsec_/, ''), 'base64');
+  const expected = crypto
+    .createHmac('sha256', key)
+    .update(`${svixId}.${svixTimestamp}.${rawBody}`)
+    .digest('base64');
+  const expectedBuf = Buffer.from(expected);
+
+  // Header is a space-separated list of "v1,<base64>" entries (supports key rotation).
+  return svixSignature.split(' ').some((entry) => {
+    const [version, sig] = entry.split(',');
+    if (version !== 'v1' || !sig) return false;
+    const sigBuf = Buffer.from(sig);
+    return sigBuf.length === expectedBuf.length && crypto.timingSafeEqual(sigBuf, expectedBuf);
+  });
+}
 
 function getAdminClient() {
   return createServiceRoleClient();
@@ -28,7 +61,34 @@ function getAdminClient() {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const rawBody = await request.text();
+
+    const webhookSecret = process.env.RESEND_WEBHOOK_SECRET?.trim();
+    if (webhookSecret) {
+      const svixId = request.headers.get('svix-id') || '';
+      const svixTimestamp = request.headers.get('svix-timestamp') || '';
+      const svixSignature = request.headers.get('svix-signature') || '';
+      const ts = Number(svixTimestamp);
+      const fresh = Number.isFinite(ts) && Math.abs(Date.now() / 1000 - ts) <= MAX_WEBHOOK_SKEW_S;
+      if (
+        !svixId ||
+        !svixSignature ||
+        !fresh ||
+        !verifySvixSignature({ secret: webhookSecret, svixId, svixTimestamp, svixSignature, rawBody })
+      ) {
+        console.warn('[Webhook] Rejected Resend webhook: invalid or stale signature');
+        return NextResponse.json({ error: 'Invalid webhook signature' }, { status: 401 });
+      }
+    } else {
+      console.warn('[Webhook] RESEND_WEBHOOK_SECRET not set — accepting unsigned Resend webhook');
+    }
+
+    let body: { type?: string; data?: Record<string, unknown> };
+    try {
+      body = rawBody ? JSON.parse(rawBody) : {};
+    } catch {
+      return NextResponse.json({ error: 'Invalid webhook payload' }, { status: 400 });
+    }
     const { type, data } = body;
 
     if (!type || !data) {

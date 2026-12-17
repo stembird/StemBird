@@ -26,6 +26,45 @@ function getFromEmail(): string {
   return configuredEmail;
 }
 
+/** RESEND_FROM_EMAIL may already carry a display name ("StemBird <info@stembird.com>"). */
+function formatFromHeader(from: string): string {
+  return from.includes('<') ? from : `StemBird <${from}>`;
+}
+
+export interface EmailConfigStatus {
+  provider: 'resend';
+  fromEmail: string;
+  fromEmailValid: boolean;
+  apiKeyConfigured: boolean;
+  webhookSecretConfigured: boolean;
+}
+
+/**
+ * Non-throwing view of the Resend configuration for admin status displays.
+ * Never exposes the API key or webhook secret itself — only whether they are set.
+ */
+export function getEmailConfigStatus(): EmailConfigStatus {
+  const apiKeyConfigured = Boolean(process.env.RESEND_API_KEY?.trim());
+  const webhookSecretConfigured = Boolean(process.env.RESEND_WEBHOOK_SECRET?.trim());
+  const rawFrom = process.env.RESEND_FROM_EMAIL?.trim();
+
+  let fromEmail = rawFrom || 'info@stembird.com';
+  let fromEmailValid = true;
+  try {
+    fromEmail = getFromEmail();
+  } catch {
+    fromEmailValid = false;
+  }
+
+  return {
+    provider: 'resend',
+    fromEmail,
+    fromEmailValid,
+    apiKeyConfigured,
+    webhookSecretConfigured,
+  };
+}
+
 function getSiteUrl(): string {
   return SITE_URL;
 }
@@ -92,7 +131,7 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
     const from = getFromEmail();
 
     const { data, error } = await resend.emails.send({
-      from: `StemBird <${from}>`,
+      from: formatFromHeader(from),
       to: Array.isArray(to) ? to : [to],
       subject,
       html,

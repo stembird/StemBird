@@ -101,6 +101,8 @@ export interface SendEmailParams {
   userId?: string;
   campaignId?: string;
   metadata?: Record<string, unknown>;
+  /** Reply-To address (e.g. the visitor's email on contact-form notifications). */
+  replyTo?: string;
 }
 
 export interface SendEmailResult {
@@ -124,7 +126,7 @@ export interface EmailPreferences {
  * Send an email via Resend and log it to the database.
  */
 export async function sendEmail(params: SendEmailParams): Promise<SendEmailResult> {
-  const { to, subject, html, text, emailType, userId, campaignId, metadata } = params;
+  const { to, subject, html, text, emailType, userId, campaignId, metadata, replyTo } = params;
 
   try {
     const resend = getResendClient();
@@ -136,6 +138,7 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
       subject,
       html,
       text: text || undefined,
+      replyTo: replyTo || undefined,
     });
 
     if (error) {

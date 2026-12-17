@@ -129,10 +129,10 @@ SET seo_canonical_url = regexp_replace(
 WHERE seo_canonical_url IS NOT NULL;
 
 UPDATE public.page_content
-SET content_value = 'support@stembird.com'
+SET content_value = 'hello@stembird.com'
 WHERE page_slug = 'contact' AND section_key = 'email_value';
 
 UPDATE public.page_content
-SET seo_meta_description = 'Get in touch with StemBird at support@stembird.com or send a message through our contact form.'
+SET seo_meta_description = 'Get in touch with StemBird at hello@stembird.com or send a message through our contact form.'
 WHERE page_slug = 'contact' AND section_key = 'hero_title';
 

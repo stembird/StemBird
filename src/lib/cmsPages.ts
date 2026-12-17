@@ -393,7 +393,7 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
       content_value: "Contact Us",
       seo_title: "Contact StemBird | Support for Job Seekers and Employers",
       seo_meta_description:
-        "Get in touch with StemBird at support@stembird.com or send a message through our contact form.",
+        "Get in touch with StemBird at hello@stembird.com or send a message through our contact form.",
       seo_url_slug: "/contact",
       seo_canonical_url: `${SITE_URL}/contact`,
       seo_h1_title: "Contact Us",
@@ -431,7 +431,7 @@ export const DEFAULT_PAGE_CONTENT: Record<string, DefaultSection[]> = {
     {
       section_key: "email_value",
       content_type: "text",
-      content_value: "support@stembird.com",
+      content_value: "hello@stembird.com",
     },
     {
       section_key: "hours_label",

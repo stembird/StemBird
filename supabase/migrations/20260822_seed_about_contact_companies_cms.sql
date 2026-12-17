@@ -31,14 +31,14 @@ INSERT INTO page_content (page_slug, section_key, content_type, content_value, m
 ON CONFLICT (page_slug, section_key) DO NOTHING;
 
 INSERT INTO page_content (page_slug, section_key, content_type, content_value, metadata, seo_title, seo_meta_description, seo_url_slug, seo_canonical_url, seo_h1_title, seo_index, seo_follow) VALUES
-  ('contact', 'hero_title', 'text', 'Contact Us', '{}'::jsonb, 'Contact StemBird | Support for Job Seekers and Employers', 'Get in touch with StemBird. Email support@stembird.com or send a message — we typically respond within 24 hours on business days.', '/contact', 'https://stembird.com/contact', 'Contact Us', true, true),
+  ('contact', 'hero_title', 'text', 'Contact Us', '{}'::jsonb, 'Contact StemBird | Support for Job Seekers and Employers', 'Get in touch with StemBird. Email hello@stembird.com or send a message — we typically respond within 24 hours on business days.', '/contact', 'https://stembird.com/contact', 'Contact Us', true, true),
   ('contact', 'hero_subtitle', 'text', 'We''re here to help. Reach out with any questions or concerns.', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
   ('contact', 'form_title', 'text', 'Send Us a Message', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
   ('contact', 'form_subtitle', 'text', 'Fill out the form below and we''ll get back to you soon.', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
   ('contact', 'form_button', 'text', 'Send Message', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
   ('contact', 'info_title', 'text', 'Contact Information', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
   ('contact', 'email_label', 'text', 'Email', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
-  ('contact', 'email_value', 'text', 'support@stembird.com', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
+  ('contact', 'email_value', 'text', 'hello@stembird.com', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
   ('contact', 'hours_label', 'text', 'Business Hours', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
   ('contact', 'hours_weekday', 'text', 'Monday - Friday: 8:00 AM - 6:00 PM', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),
   ('contact', 'hours_saturday', 'text', 'Saturday: 9:00 AM - 2:00 PM', '{}'::jsonb, NULL, NULL, NULL, NULL, NULL, true, true),

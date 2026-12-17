@@ -22,10 +22,29 @@ export function ContactPage({ content }: ContactPageProps) {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Thank you for contacting us! We'll respond within 24 hours.");
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(data.error || "Could not send your message. Please try again.");
+        return;
+      }
+      toast.success("Thank you for contacting us! We'll respond within 24 hours.");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      toast.error("Could not send your message. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const heroTitle = getContentValue(content, "hero_title", "Contact Us");
@@ -37,7 +56,7 @@ export function ContactPage({ content }: ContactPageProps) {
   const emailValue = getContentValue(
     content,
     "email_value",
-    "support@stembird.com"
+    "hello@stembird.com"
   );
 
   return (
@@ -117,8 +136,8 @@ export function ContactPage({ content }: ContactPageProps) {
                   />
                 </div>
 
-                <Button type="submit" className="w-full" size="lg">
-                  {getContentValue(content, "form_button", "Send Message")}
+                <Button type="submit" className="w-full" size="lg" disabled={sending}>
+                  {sending ? "Sending..." : getContentValue(content, "form_button", "Send Message")}
                 </Button>
               </form>
             </section>

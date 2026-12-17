@@ -125,6 +125,26 @@ Also confirmed again that the GitHub Actions **watchdog schedule has never
 fired** — only the 07:43 UTC `workflow_dispatch` run exists. Needs a different
 trigger (external uptime cron) until GitHub schedules start running.
 
+### Root cause of the spin (found 16:10 UTC, fixed in `6165f77`)
+
+The web/worker containers were not "busy" — they were in an **infinite loop**:
+`extractApplicationDeadline()` in `src/lib/scraperDeadline.ts` loops
+`while ((match = pattern.exec(text)) !== null)` over six regexes that had **no
+`g` flag**. A description containing a deadline phrase that does not parse to a
+date (MyJobMag "Deadline: …" prose) makes `exec()` return the same match
+forever at 100% CPU. That one bug explains both the 11:10 web wedge (the admin
+Process clicked 2 MyJobMag items in the web container) and the worker hanging
+when draining.
+
+Fix: all six patterns are now `/gi`, with a zero-length-match guard and a
+regression test (`npm run test:scraper-deadline`). Both apps auto-deployed
+`6165f77` (worker rebuilt ~16:14 UTC, web rolling update in progress). A
+temporary Coolify task `__drain_scrape_queue` on the worker then drained the
+queue with `bash -c 'for i in $(seq 1 60); do WORKER_PROCESS_BUDGET_MS=900000
+npm run worker:process >/tmp/d.log 2>&1; grep -Eq "processed.: 0" /tmp/d.log &&
+break; echo ROUND$i; done'` (batch capped at 25 per run by
+`runScrapeProcessBatch`). Delete that task once the queue is empty.
+
 ## 2026-12-16 — 503 on stembird.com / www.stembird.com (RESOLVED 07:26 UTC)
 
 Symptom: both `stembird.com` and `www.stembird.com` served the Coolify error page

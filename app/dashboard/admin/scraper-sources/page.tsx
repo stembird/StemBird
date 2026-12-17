@@ -509,9 +509,10 @@ export default function AdminScraperSourcesPage() {
             Kenyan government portals and employer ATS feeds ingested into StemBird.
           </p>
           <p className="text-muted-foreground mt-1 max-w-2xl text-xs">
-            Discover, process and enrich run on the worker container (Coolify scheduled tasks) — the
-            buttons on this page return 503 here unless the web app is deployed with
-            SCRAPE_IN_WEB_ENABLED=true, because heavy work in the web container blocks the site.
+            Discover, process and enrich run on the worker container (Coolify → worker app →
+            Scheduled Tasks → Execute: Discover daily 05:00 UTC / 08:00 EAT, Process 05:30 UTC /
+            08:30 EAT). The buttons on this page return 503 here unless the web app is deployed
+            with SCRAPE_IN_WEB_ENABLED=true, because heavy work in the web container blocks the site.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2">
@@ -656,8 +657,10 @@ export default function AdminScraperSourcesPage() {
             <CardHeader>
               <CardTitle>Configured sources</CardTitle>
               <CardDescription>
-                Active sources are discovered on a Vercel cron (every 6 hours) and the
-                queue is processed every 30 minutes. Flow: discover → queue → process → publish.
+                Does not run in this app. Coolify Scheduled Tasks on the worker app run Discover
+                daily at 05:00 UTC (08:00 EAT) and Process at 05:30 UTC (08:30 EAT). Flow: discover
+                → queue → process → publish. To run either now: Coolify → worker app → Scheduled
+                Tasks → Execute.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -901,7 +904,7 @@ export default function AdminScraperSourcesPage() {
           <p><strong>Employers:</strong> Inkomoko (Workable), SALIX Data Africa, Digital Divide Data (SmartRecruiters, Kenya filter)</p>
           <p><strong>Batch A (verified):</strong> PowerGen Renewable Energy, iHub (SmartRecruiters). Workable pipeline (paused): Tala, Branch, KCB, Komaza, Sanergy, Copia, Apollo</p>
           <p><strong>Job boards:</strong> BrighterMonday Kenya, Fuzu Kenya, and MyJobMag Kenya (JSON-LD / HTML). Employer apply link/email from the posting is preferred; the board listing URL is only used as a last resort. Fuzu and MyJobMag also copy hiring-company logo, about, website, size, and location from the portal company tab into StemBird company pages when those fields are empty. MyJobMag discover also walks <code className="text-xs">/jobs-by-date/today</code> and <code className="text-xs">/yesterday</code> so same-day posts are not missed between main-listing bumps.</p>
-          <p><strong>Discover tip:</strong> Toast &quot;scanned&quot; is listings seen on the board; only <em>queued</em> rows enable Process. Already-known URLs (in queue or published) are skipped — expected after a backlog drain. If Process stays disabled after a successful queue toast, click Refresh (stats now page past the 1000-row Supabase cap). Cron discover runs every 6 hours — for a large MyJobMag wave, run Discover on <code className="text-xs">myjobmag-kenya</code> manually, then Process / drain the queue.</p>
+          <p><strong>Discover tip:</strong> Toast &quot;scanned&quot; is listings seen on the board; only <em>queued</em> rows enable Process. Already-known URLs (in queue or published) are skipped — expected after a backlog drain. If Process stays disabled after a successful queue toast, click Refresh (stats now page past the 1000-row Supabase cap). Worker discover runs daily at 05:00 UTC — for a large MyJobMag wave, execute the worker Discover and Process tasks from Coolify (worker app → Scheduled Tasks → Execute), or in the worker terminal run <code className="text-xs">npm run worker:discover myjobmag-kenya</code> then <code className="text-xs">npm run worker:process</code> to drain the queue.</p>
         </CardContent>
       </Card>
     </div>

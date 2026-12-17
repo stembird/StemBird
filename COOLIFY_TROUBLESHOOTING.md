@@ -151,6 +151,17 @@ running the worker's **Process jobs** scheduled task (Coolify → worker →
 Scheduled Tasks → Execute) instead. Only set `SCRAPE_IN_WEB_ENABLED=true` on the
 web app for a deliberate, short one-off.
 
+The web process was not just "busy" — it was **stuck in an infinite loop**.
+`extractApplicationDeadline()` (`src/lib/scraperDeadline.ts`) ran
+`while ((match = pattern.exec(text)) !== null)` over patterns **without the `g`
+flag**, so a description with a deadline phrase that does not parse to a date
+(e.g. MyJobMag "Deadline: …" prose) returned the same first match forever at
+100% CPU. The same loop hung the worker on every affected item. Fixed in
+`6165f77` (all six patterns are `/gi`, plus a zero-length-match guard and a
+regression test in `scraperDeadline.test.ts`). If any scrape job ever pins a
+container at 100% CPU again, look for an `exec()` loop on a non-global regex
+first: `grep -rn "while ((.*= .*\\.exec(" src/lib`.
+
 ---
 
 ## Cause B — a cold ISR cache plus a crawler stampede after the DNS cutover

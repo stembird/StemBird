@@ -20,16 +20,37 @@ confirmation / password recovery), which should be pointed at Resend SMTP too
 The worker container does **not** send email; only the web app needs the
 Resend env vars.
 
-## Current status (checked 2026-12-17)
+## Current status (configured 2026-12-17 — email is live)
 
-- `RESEND_API_KEY` is **not set** on either Coolify app → every send fails and
-  logs `RESEND_API_KEY environment variable is not set` in `email_logs`
-  (11 failed welcome emails, newest 2026-12-17 09:16 UTC).
-- `stembird.com` DNS is hosted on **Vercel DNS** (`ns1/ns2.vercel-dns.com`),
-  and has **no TXT (SPF), no DMARC, no `resend._domainkey`, no MX** yet — the
-  domain is not verified in Resend.
-- Web app has **zero Coolify Scheduled Tasks**, so the email cron routes
-  (`email-automations` was a Vercel cron at 08:00 UTC) currently never run.
+- Resend: API key **"StemBird transactional email"** (Full access) stored as
+  `RESEND_API_KEY` on the Coolify **web** app; sender
+  `StemBird <noreply@stembird.com>` (`RESEND_FROM_EMAIL`).
+- Domain `stembird.com` **verified** in Resend (region `eu-west-1`). DNS lives
+  in **Vercel DNS** (`stem-bird` team): TXT `resend._domainkey` (DKIM),
+  MX `send` → `feedback-smtp.eu-west-1.amazonses.com` (prio 10),
+  TXT `send` → `v=spf1 include:amazonses.com ~all`,
+  CNAME `rsend` → `send.forge.rmta.net`.
+- Webhook `https://stembird.com/api/emails/webhooks/resend`
+  (bounced/complained/delivered/opened) → `RESEND_WEBHOOK_SECRET` set (Svix
+  signature verification enforced). Verified end-to-end: a digest send was
+  logged `delivered` via the webhook.
+- Supabase Auth: Custom SMTP enabled (`smtp.resend.com:465`, user `resend`,
+  password = Resend API key, sender `noreply@stembird.com`, name StemBird).
+  **Confirm email is ON** → signup confirmations go out through Resend.
+- Email template branding: mails use the StemBird palette — teal `#0D968B`
+  (header/links/accents), amber `#F4B943` with navy `#102A42` text
+  (secondary CTA), and the navy-and-teal `/logo.png`. The popup newsletter
+  welcome template in `page_content` (`email_templates` /
+  `popup_newsletter_welcome`) was re-seeded on 2026-12-17 — it still had the
+  old Careersasa subject and `?` where 🎁 / ✓ / → had been mangled on save.
+- Coolify Scheduled Tasks on the **web** app (all enabled; each runs
+  `node -e fetch(...)` against localhost with `Bearer CRON_SECRET` and exits
+  non-zero on HTTP ≥ 400):
+  - `Email automations` — `0 8 * * *` → `/api/cron/email-automations`
+  - `Job alerts digest` — `0 7 * * *` → `/api/cron/job-alerts`
+  - `Weekly digest` — `0 7 * * 1` → `/api/cron/weekly-digest`
+- DMARC: **not added yet** — optional `_dmarc` TXT
+  `v=DMARC1; p=none; rua=mailto:<admin email>`.
 
 ## Step 1 — Resend account + API key
 
@@ -123,20 +144,25 @@ Local `supabase/config.toml` has `enable_confirmations = false`; the hosted
 project's **Authentication → Providers → Email → Confirm email** toggle is the
 one that decides whether confirmation emails are sent in production.
 
-## Step 7 — Schedule the email cron routes (optional, web app tasks)
+## Step 7 — Email cron routes (web app tasks)
 
-`vercel.json` crons are dead after the Coolify migration and the web app has
-no Coolify Scheduled Tasks. If job alerts / weekly digest / automation rules
-should run, add Coolify Scheduled Tasks on the **web** app (lightweight
-routes; `CRON_SECRET` is already set on the web env):
+`vercel.json` crons are dead after the Coolify migration. The three routes are
+scheduled as Coolify Scheduled Tasks on the **web** app (see Current status);
+task command:
 
 ```bash
-node -e "fetch('http://127.0.0.1:3000/api/cron/email-automations',{headers:{authorization:'Bearer '+process.env.CRON_SECRET}}).then(r=>r.text()).then(t=>console.log(t.slice(0,500)))"
+node -e "fetch('http://127.0.0.1:3000/api/cron/email-automations',{headers:{authorization:'Bearer '+process.env.CRON_SECRET}}).then(async r=>{const t=await r.text();console.log('HTTP',r.status,t.slice(0,400));if(!r.ok)process.exit(2)})"
 ```
 
 - `email-automations` — daily 08:00 UTC (`0 8 * * *`, as in `vercel.json`)
-- `job-alerts` — daily (e.g. `0 7 * * *`)
-- `weekly-digest` — weekly (e.g. `0 7 * * 1`)
+- `job-alerts` — daily `0 7 * * *`
+- `weekly-digest` — weekly `0 7 * * 1`
+
+Note: `/api/cron/job-alerts` and `/api/cron/weekly-digest` were fixed on
+2026-12-17 to match the live schema (`saved_searches` uses
+`search_name/keywords/location/alert_enabled/alert_frequency/last_alert_sent_at`;
+`user_profiles` has no `email` column — addresses come from `auth.users` via
+`src/lib/authUserEmails.ts`).
 
 Transactional emails (welcome, application confirmation/status, employer new
 application, new message) are sent inline by the app actions and need no cron.
